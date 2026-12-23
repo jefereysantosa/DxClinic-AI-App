@@ -1,0 +1,60 @@
+# Arsitektur DxClinic
+
+## Komponen
+
+| Komponen | Tanggung jawab |
+| --- | --- |
+| Flutter (`apps/mobile`) | Consent, intake longitudinal, koreksi ekstraksi, pertanyaan aktif, hasil dual-pass, uncertainty display, dan second-opinion brief |
+| FastAPI (`backend`) | Autentikasi berikutnya, validasi kontrak, orkestrasi alur, persistensi kasus/model/audit, serta batas akses ke penyedia model |
+| Learning core (`ai`) | Baseline dan challenger model, dual-pass scoring, active question selection, conformal prediction, OOD, evaluasi, dan ablation |
+| LLM gateway | Ekstraksi bahasa alami, structured output, function calling, dan penyusunan teks berbasis bukti; bukan sumber probabilitas klinis |
+| PostgreSQL | Data kasus, versi model, hasil analisis, dan audit log |
+| RAG corpus | Pedoman resmi yang dikurasi dan dibekukan per versi evaluasi; bukan sumber probabilitas otomatis |
+
+Qwen4-35B-A3B adalah kandidat LLM orkestrasi sesuai proposal. MedGemma 2 hanya menjadi pembanding domain medis pada evaluasi. Model akhir diferensial dipilih setelah evaluasi pada split yang sama, dengan prioritas keselamatan dan kalibrasi.
+
+## Kontrak AI inti
+
+- **Dual-pass reflection:** blinded pass dibentuk tanpa diagnosis awal, sedangkan anchored pass memasukkan diagnosis awal dan menilai bukti pendukung/penentang. Untuk kandidat `d`, sensitivitas dihitung sebagai `Δd = z_anchored,d − z_blinded,d`. Nilai ini bukan bukti kesalahan dokter; disagreement besar memicu klarifikasi atau abstention.
+- **Active questions:** pilih pertanyaan yang memaksimalkan `(IG(q) + λ·DR(q) + μ·RF(q)) / (Cost(q) + ε)`, dengan information gain, penyelesaian disagreement, relevansi red flag, dan beban pengguna. Parameter ditetapkan sebelum test set dievaluasi.
+- **Conformal prediction:** prediction set `Cα(x) = {d | s(x,d) ≤ q}` dibentuk dari nonconformity scores pada calibration set. Coverage dan ukuran himpunan dievaluasi; jaminan tidak dianggap otomatis berlaku pada distribution shift.
+- **Sumber probabilitas:** parameter dipelajari dari data atau elisitasi ahli yang terdokumentasi, bukan diambil langsung dari teks pedoman. Pedoman berversi digunakan untuk grounding RAG.
+
+Perumusan PEAS dan enam properti task environment—partially observable, single-agent, stochastic, sequential, dynamic, dan discrete—ditetapkan tetap untuk pengembangan serta evaluasi DDXPlus dalam [`ai/configs/environment/ddxplus.yaml`](../ai/configs/environment/ddxplus.yaml).
+
+## Urutan alur utama
+
+```text
+Tujuan dan consent
+  → intake longitudinal dan diagnosis awal opsional
+  → red-flag gate
+  → ekstraksi terstruktur dan koreksi pengguna
+  → blinded pass tanpa diagnosis awal
+  → active questions berdasarkan manfaat informasi dan keselamatan
+  → anchored pass dengan diagnosis awal
+  → uncertainty/OOD/abstention gate
+  → second-opinion brief dan audit
+```
+
+Red-flag override dapat menghentikan alur pada setiap tahap yang relevan. Perubahan skor atau peringkat antara blinded dan anchored pass merupakan sinyal sensitivitas framing, bukan bukti kesalahan dokter.
+
+## Batas integrasi
+
+- Mobile hanya berkomunikasi dengan backend melalui REST JSON `/api/v1`.
+- API key model berada di backend dan tidak pernah disertakan dalam aplikasi Flutter.
+- Backend memanggil learning core melalui antarmuka internal yang akan ditetapkan bersama kontrak model; hasil dan versi model dicatat.
+- Dokumen yang benar-benar diambil oleh retrieval harus dapat ditelusuri dari laporan melalui ID sumber dan versi korpus.
+- Feedback profesional disimpan untuk evaluasi atau retraining offline setelah persetujuan, bukan online learning otomatis.
+
+## Model data awal
+
+Entitas yang akan diimplementasikan bertahap di `backend/app/models`:
+
+- `Case`: intake, consent, status alur, dan diagnosis awal opsional.
+- `Extraction`: temuan terstruktur serta koreksi pengguna.
+- `AnalysisRun`: mode blinded/anchored/full, versi prompt/model/korpus, hasil, dan status abstention.
+- `Question`: kandidat, jawaban, skor akuisisi, dan urutan pertanyaan.
+- `ModelVersion`: identitas, checksum/artefak, parameter, dan metadata kalibrasi.
+- `AuditLog`: peristiwa, aktor, waktu, dan referensi objek tanpa rahasia.
+
+Skema database dan migrasi dibuat bersama implementasi use case agar kontrak tidak dikunci sebelum kebutuhan alur dikonfirmasi.

@@ -1,0 +1,15 @@
+corpus_version: null
+status: template
+frozen_for_evaluation: false
+sources:
+  - source_id: replace_me
+    title: null
+    publisher: null
+    url: null
+    published_at: null
+    accessed_at: null
+    language: id
+    license_or_permission: null
+    checksum_sha256: null
+    reviewer: null
+    review_status: pending

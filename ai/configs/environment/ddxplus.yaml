@@ -1,0 +1,51 @@
+name: ddxplus_task_environment
+status: fixed_for_development_and_evaluation
+peas:
+  performance:
+    - top_k_recall
+    - macro_f1
+    - brier_score
+    - calibration
+    - prediction_set_coverage_and_size
+    - red_flag_sensitivity
+    - selective_risk
+    - question_efficiency
+    - citation_accuracy
+  environment:
+    - synthetic_public_or_deidentified_cases
+    - local_indonesian_vignettes
+    - user_devices
+    - curated_guidelines
+    - model_services_through_backend
+  actuators:
+    - clarification_request
+    - next_question
+    - differential_card
+    - safety_warning
+    - abstention_status
+    - second_opinion_brief
+  sensors:
+    - text_symptoms_and_history
+    - uploaded_examination_results
+    - optional_initial_diagnosis
+    - user_answers
+    - extraction_corrections
+properties:
+  partially_observable:
+    fixed: true
+    rationale: Informasi pasien tidak lengkap.
+  single_agent:
+    fixed: true
+    rationale: Hanya DxClinic yang bertindak sebagai agen; pihak lain menjadi bagian lingkungan.
+  stochastic:
+    fixed: true
+    rationale: Respons pengguna dan hasil tindakan mengandung ketidakpastian.
+  sequential:
+    fixed: true
+    rationale: Setiap pertanyaan memengaruhi keputusan berikutnya.
+  dynamic:
+    fixed: true
+    rationale: Informasi kasus berubah melalui jawaban, pembaruan keluhan, atau hasil pemeriksaan.
+  discrete:
+    fixed: true
+    rationale: Pertanyaan dan tindakan dipilih dari himpunan diskret.

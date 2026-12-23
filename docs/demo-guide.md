@@ -1,0 +1,38 @@
+# Panduan demo DxClinic
+
+Dokumen ini adalah template persiapan demo. Demo dijalankan setelah full pipeline dapat digunakan end-to-end dan seluruh versi eksperimen telah dibekukan.
+
+## Prasyarat
+
+- Gunakan kasus uji sintetis/deidentified yang telah direview; jangan gunakan data pasien nyata.
+- Jalankan backend, PostgreSQL, learning core, dan aplikasi Flutter dengan versi yang tercatat.
+- Siapkan split manifest, dataset card, model/prompt/calibration version, serta korpus yang sama dengan evaluasi.
+- Siapkan skenario normal, disagreement, OOD/abstention, dan red-flag override.
+
+## Alur demonstrasi
+
+1. Tunjukkan tujuan penggunaan, batas decision support, dan consent.
+2. Isi gejala, onset, durasi, perubahan keluhan, riwayat, obat, hasil pemeriksaan, dan diagnosis awal opsional.
+3. Tunjukkan red-flag gate dan prioritas safety override.
+4. Koreksi hasil ekstraksi sebelum analisis dilanjutkan.
+5. Jalankan blinded pass tanpa diagnosis awal.
+6. Tunjukkan active questions dan alasan pemilihan pertanyaan.
+7. Jalankan anchored pass serta bandingkan bukti, peringkat, dan `Δd` tanpa menyimpulkan bahwa dokter salah.
+8. Tunjukkan prediction set, OOD warning, dan kondisi abstention.
+9. Buka second-opinion brief dan telusuri sitasi ke dokumen yang benar-benar diambil.
+10. Tutup dengan hasil baseline/ablation, failure taxonomy, hasil negatif, dan batas generalisasi.
+
+## Log reproduksibilitas
+
+| Field | Nilai yang harus diisi saat demo |
+| --- | --- |
+| Case dan vignette version | `pending` |
+| Dataset dan split manifest | `pending` |
+| Model dan artefak checksum | `pending` |
+| Prompt version | `pending` |
+| Calibration version dan alpha | `pending` |
+| Corpus manifest/checksum | `pending` |
+| Backend/mobile commit | Diisi manual oleh koordinator |
+| Hasil pemeriksaan keselamatan | `pending` |
+
+Demo dianggap siap jika aplikasi berjalan end-to-end, learning pipeline dapat direproduksi, dan full system menunjukkan manfaat terukur terhadap sedikitnya satu baseline tanpa menurunkan metrik keselamatan. Demo bersifat proof-of-concept dan evaluasi pengguna bersifat formatif, bukan clinical trial.

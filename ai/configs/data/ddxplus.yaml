@@ -1,0 +1,18 @@
+dataset: DDXPlus
+status: pending_inventory
+synthetic: true
+pathology_count: 49
+approximate_case_count: 1300000
+dataset_card: data/manifests/ddxplus.dataset-card.yaml
+task_environment: ai/configs/environment/ddxplus.yaml
+split:
+  unit: case
+  seed: 2026
+  manifest: data/splits/ddxplus-v1.yaml
+  train_partition: train
+  calibration_partition: calibration
+  test_partition: test
+rules:
+  calibration_for_model_selection: false
+  test_for_training_or_tuning: false
+notes: Proof-of-concept only; no clinical safety or Indonesia generalization claim.

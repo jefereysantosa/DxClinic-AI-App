@@ -1,0 +1,50 @@
+dataset:
+  name: DDXPlus
+  status: draft_pending_inventory_and_license_review
+  role: primary_synthetic_development_dataset
+  approximate_case_count: 1300000
+  synthetic: true
+  citation_doi: https://doi.org/10.52202/068431-2270
+  version: null
+  checksum_sha256: null
+  license: pending_verification
+  local_path: data/raw/ddxplus
+fields:
+  - symptoms
+  - antecedents
+  - ground_truth_pathology
+  - differentials
+scope:
+  pathology_count: 49
+  associated_findings:
+    - cough
+    - sore_throat
+    - respiratory_disorder
+provenance_and_limitations:
+  knowledge_base: proprietary_medical_knowledge
+  evidence_assumption: independence_between_evidence
+  sociodemographic_distribution: US Census 2010-2015 for New York State
+  differential_source: commercial_rule_based_automated_diagnosis
+  real_patient_clinical_verification: false
+  incidence_or_prevalence_rate_range_percent: [10, 100]
+  ground_truth_must_appear_in_differential: true
+  complete_relevant_negative_evidence_guaranteed: false
+  interpretation: technical_feasibility_on_synthetic_distribution_only
+split_policy:
+  unit: case
+  manifest: data/splits/ddxplus-v1.yaml
+  partitions:
+    train: learn_symptom_and_diagnosis_relationships
+    calibration: probability_calibration_and_conformal_threshold
+    test: held_out_evaluation
+  calibration_for_final_model_selection: false
+  test_for_training_or_tuning: false
+usage_boundaries:
+  clinical_safety_claim_allowed: false
+  automatic_generalization_to_indonesia_allowed: false
+  automatic_generalization_beyond_49_pathologies_allowed: false
+  real_world_effectiveness_claim_allowed: false
+review:
+  inventory_status: pending
+  license_status: pending
+  reviewer: null

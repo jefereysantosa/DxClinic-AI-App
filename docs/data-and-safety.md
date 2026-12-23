@@ -1,0 +1,33 @@
+# Tata kelola data dan keselamatan
+
+## Sumber dan pembagian data
+
+- DDXPlus adalah data pengembangan utama untuk proof-of-concept pada 49 patologi terkait batuk, nyeri tenggorokan, atau gangguan pernapasan. Hasilnya tidak dapat digeneralisasi sebagai keamanan klinis atau performa pada pasien Indonesia. Asumsi pembentukan data dan batas diferensialnya dirinci pada `data/manifests/ddxplus.dataset-card.yaml`.
+- Pemisahan train, calibration, dan test dilakukan pada tingkat kasus. Calibration tidak digunakan untuk memilih model akhir; test tidak digunakan untuk pelatihan maupun penyetelan.
+- MIMIC-CDM hanya digunakan setelah credentialing PhysioNet dan pemeriksaan lisensi selesai. Evaluasi 2.400 kasus pada appendicitis, cholecystitis, diverticulitis, dan pancreatitis dilaporkan sebagai domain tambahan, tidak digabung dengan klaim performa DDXPlus.
+- Vignette lokal berbahasa Indonesia harus sintetis/deidentified. Jumlah akhir dan prosedur review didokumentasikan sesuai ketersediaan reviewer yang kompeten.
+- Data Singapura/Malaysia tetap berstatus pendukung untuk konteks atau validasi tambahan. Kenaikan menjadi data utama mensyaratkan akses sah, unit analisis per pasien, variabel, label, lisensi, dan transferability yang sesuai; keberadaan data sintetis tidak otomatis mengubah status tersebut.
+- Data agregat tidak diperlakukan sebagai data pelatihan per pasien. Studi Korean Triage and Acuity Scale (KTAS) hanya menjadi pembanding urgensi/triase, bukan ground truth differential diagnosis.
+
+Manifest split dan metadata dataset disimpan di `data/splits` serta `data/manifests`. Isi dataset besar disimpan lokal pada direktori yang diabaikan Git.
+
+## Privasi
+
+- Gunakan data sintetis selama pengembangan dan demo.
+- Hapus identitas sebelum pengiriman ke penyedia eksternal dan gunakan koneksi terenkripsi.
+- Simpan API key hanya di konfigurasi backend lokal/secret manager; jangan memasukkannya ke Flutter, log, atau Git.
+- Audit log harus mencatat kejadian penting tanpa menyalin prompt berisi identitas atau rahasia.
+- Tidak ada online learning otomatis dari data pengguna. Feedback profesional hanya untuk evaluasi atau retraining offline setelah persetujuan yang sesuai.
+
+## Hierarki keselamatan
+
+1. Red-flag rules dan emergency override.
+2. Validasi input, koreksi ekstraksi, OOD warning, dan abstention.
+3. Kalibrasi serta conformal prediction dengan batas distribution shift.
+4. Diferensial dan penjelasan berbasis sumber.
+
+Sistem tidak memberikan resep, dosis, instruksi menghentikan pengobatan, atau keputusan klinis mandiri. Ketidaksepakatan dua lintasan adalah alasan untuk klarifikasi atau abstention, bukan klaim bahwa diagnosis awal salah.
+
+## Korpus pengetahuan
+
+Setiap dokumen RAG harus memiliki sumber resmi, versi/tanggal, lisensi atau izin penggunaan, checksum, dan status review. Bekukan manifest korpus selama evaluasi. Sitasi laporan hanya boleh merujuk dokumen yang benar-benar diambil.

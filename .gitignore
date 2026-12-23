@@ -1,0 +1,57 @@
+# Credentials and local configuration
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Flutter and Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local databases and generated artifacts
+*.sqlite
+*.sqlite3
+artifacts/
+*.joblib
+*.onnx
+*.safetensors
+
+# Dataset contents; manifests and synthetic vignettes remain trackable
+/data/raw/*
+!/data/raw/.gitkeep
+/data/interim/*
+!/data/interim/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Retrieved source documents; keep versioned manifests instead
+/knowledge_base/corpus/*
+!/knowledge_base/corpus/.gitkeep
+
+# Temporary proposal extraction
+/.proposal-extract*.txt

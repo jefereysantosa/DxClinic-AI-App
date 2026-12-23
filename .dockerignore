@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*
+apps
+data
+docs
+knowledge_base/corpus
+proposal*.pdf
+.proposal-extract*.txt

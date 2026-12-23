@@ -1,0 +1,41 @@
+experiment: full_system
+status: template
+seed: 2026
+split_manifest: data/splits/ddxplus-v1.yaml
+model_version: null
+prompt_version: null
+corpus_version: null
+components:
+  dual_pass: true
+  active_learning: true
+  conformal_gate: true
+  ood_gate: true
+  rag: true
+  safety_override: true
+active_learning:
+  information_gain_weight: 1.0
+  disagreement_weight: null
+  red_flag_weight: null
+  epsilon: null
+uncertainty:
+  alpha: null
+ablations:
+  - without_dual_pass
+  - without_active_learning
+  - without_conformal_gate
+  - without_rag
+  - without_safety_override
+  - without_extraction_confirmation
+question_selection_baselines:
+  - random
+  - uncertainty_only
+  - information_gain_without_safety
+evaluation:
+  bootstrap_unit: case
+  confidence_level: 0.95
+  paired_comparison: true
+  top_k: [1, 3]
+  success_criteria:
+    - application_runs_end_to_end
+    - reproducible_learning_pipeline
+    - benefit_at_least_one_baseline_without_safety_regression

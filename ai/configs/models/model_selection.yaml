@@ -1,0 +1,18 @@
+status: template
+candidates:
+  - naive_bayes
+  - bayesian_network
+  - xgboost
+  - neural_classifier
+  - direct_llm
+selection_order:
+  - safety_and_calibration_thresholds
+  - top_k_recall
+  - macro_f1
+  - brier_score
+  - computational_efficiency
+prefer_simpler_auditable_model_on_tie: true
+shared_split_manifest: data/splits/ddxplus-v1.yaml
+thresholds:
+  safety: null
+  calibration: null
