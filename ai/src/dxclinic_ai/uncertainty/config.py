@@ -27,6 +27,14 @@ class UncertaintySettings:
     development_audit_fraction: float
     artifact_dir: str
     manifest_path: str
+    ood_model_name: str
+    latent_components: int
+    warning_quantile: float
+    fit_case_limit: int
+    stress_fixture_count: int
+    ood_artifact_dir: str
+    ood_manifest_path: str
+    scale_floor: float
 
 
 def load_uncertainty_settings(
@@ -61,6 +69,29 @@ def load_uncertainty_settings(
         raise ValueError("development_audit_fraction must be numeric")
     if not 0 < fraction < 1:
         raise ValueError("development_audit_fraction must be between 0 and 1")
+    if config["ood"]["enabled"] and config["ood"]["method"] != "hybrid_diagonal_mahalanobis":
+        raise ValueError("Unsupported OOD method")
+    latent_components = config["ood"]["latent_components"]
+    if isinstance(latent_components, bool) or not isinstance(latent_components, int):
+        raise ValueError("ood.latent_components must be an integer")
+    if latent_components < 1:
+        raise ValueError("ood.latent_components must be positive")
+    warning_quantile = config["ood"]["warning_quantile"]
+    if not 0 < warning_quantile < 1:
+        raise ValueError("ood.warning_quantile must be between 0 and 1")
+    fit_case_limit = config["ood"]["fit_case_limit"]
+    if isinstance(fit_case_limit, bool) or not isinstance(fit_case_limit, int):
+        raise ValueError("ood.fit_case_limit must be an integer")
+    if fit_case_limit < 1:
+        raise ValueError("ood.fit_case_limit must be positive")
+    scale_floor = config["ood"]["scale_floor"]
+    if not 0 < scale_floor <= 1:
+        raise ValueError("ood.scale_floor must be between 0 and 1")
+    stress_fixture_count = config["evaluation"]["stress_fixture_count"]
+    if isinstance(stress_fixture_count, bool) or not isinstance(stress_fixture_count, int):
+        raise ValueError("evaluation.stress_fixture_count must be an integer")
+    if stress_fixture_count < 1:
+        raise ValueError("evaluation.stress_fixture_count must be positive")
     return UncertaintySettings(
         model_name=config["model_name"],
         training_pipeline_version=config["training_pipeline_version"],
@@ -82,4 +113,12 @@ def load_uncertainty_settings(
         development_audit_fraction=fraction,
         artifact_dir=config["training"]["artifact_dir"],
         manifest_path=config["training"]["manifest_path"],
+        ood_model_name=config["ood"]["model_name"],
+        latent_components=latent_components,
+        warning_quantile=warning_quantile,
+        fit_case_limit=fit_case_limit,
+        stress_fixture_count=stress_fixture_count,
+        ood_artifact_dir=config["training"]["ood_artifact_dir"],
+        ood_manifest_path=config["training"]["ood_manifest_path"],
+        scale_floor=scale_floor,
     )

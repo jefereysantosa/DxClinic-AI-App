@@ -1,0 +1,108 @@
+{
+  "artifacts": {
+    "development_indices": {
+      "path": "artifacts/models/ood-v1/development-indices.npz",
+      "sha256": "2fce203ab43b0d1b4e6d1b3dcba2d1a1c11f2231625b9fcd7cb10b05ebc8470c",
+      "size_bytes": 168217
+    },
+    "development_ood_model": {
+      "path": "artifacts/models/ood-v1/development_ood.joblib",
+      "sha256": "39467663bc2cdc7a5d3e92d99f7c1f8eec0b8b1079ff0cad0e0b0f2a31bc5a71",
+      "size_bytes": 267954
+    },
+    "metrics": {
+      "path": "artifacts/models/ood-v1/metrics.json",
+      "sha256": "bbe59d9699937acd5c9fa67898bcc65d821f5b4fae46a775d3cc547a54e75cfb",
+      "size_bytes": 1154
+    },
+    "ood_model": {
+      "path": "artifacts/models/ood-v1/ood.joblib",
+      "sha256": "f7627c9b98afacc329a1fe9f18e254bd7ee5f406087c659dd0d168a9e64b9a5a",
+      "size_bytes": 267944
+    }
+  },
+  "created_at": "2026-12-26T15:42:06.619322+00:00",
+  "data_lineage": {
+    "baseline_training_cache_key": "772d68c5667421254ab4118a3a8fb3c1810e5c4841f1a3be5aef4d8a32702960",
+    "conformal_training_cache_key": "6cf94565439646b45363522cff57925c8a63491e08078b848476cc163a8d3355",
+    "dataset": "DDXPlus",
+    "preprocessing_cache_key": "b0ffb550911b391599f9c86375b215152069ee375d61c29e7e23b86f8a373c2f"
+  },
+  "detector_metadata": {
+    "age_range_guard": {
+      "feature_index": 972,
+      "max": 1.09,
+      "min": 0.0
+    },
+    "calibration_case_count": 132448,
+    "calibration_version": "ood-v1",
+    "latent_components": 32,
+    "method": "hybrid_diagonal_mahalanobis",
+    "model_version": "naive-bayes-v1",
+    "raw_feature_distance": true,
+    "scale_floor": 0.001,
+    "threshold": 1.3264349938163897,
+    "training_case_count": 200000,
+    "warning_quantile": 0.95
+  },
+  "development_age_shift": {
+    "case_count": 100,
+    "max_score": 2.389516757319058,
+    "mean_score": 1.3373584447340847,
+    "score_quantile_95": 1.352699903488945,
+    "threshold": 1.3234150371420754,
+    "warning_quantile": 0.95,
+    "warning_rate": 1.0
+  },
+  "development_evidence_shift": {
+    "case_count": 100,
+    "max_score": 1.49040346371149,
+    "mean_score": 1.487774858808361,
+    "score_quantile_95": 1.4882879453478477,
+    "threshold": 1.3234150371420754,
+    "warning_quantile": 0.95,
+    "warning_rate": 1.0
+  },
+  "development_in_distribution": {
+    "case_count": 51281,
+    "max_score": 32.04173803865362,
+    "mean_score": 0.9952331385436949,
+    "score_quantile_95": 1.3220601525038838,
+    "threshold": 1.3234150371420754,
+    "warning_quantile": 0.95,
+    "warning_rate": 0.049375012187749846
+  },
+  "evaluation_protocol": {
+    "final_test_status": "locked",
+    "path": "ai/configs/evaluation/protocol.yaml",
+    "sha256": "6d57c00251e8724b6c7937c302448486b194f202136723e822bd8cb1a3d2fac4"
+  },
+  "limitations": [
+    "Latent OOD uses diagonal covariance rather than a full covariance estimate.",
+    "The 0.95 calibration quantile is a nominal warning setting, not clinical OOD sensitivity or specificity.",
+    "Synthetic stress fixtures are implementation checks, not ground-truth OOD cases.",
+    "No held-out test evaluation was performed."
+  ],
+  "model_name": "ood-v1",
+  "model_type": "hybrid_diagonal_mahalanobis",
+  "official_calibration_diagnostics": {
+    "case_count": 132448,
+    "max_score": 45.538726163727794,
+    "mean_score": 0.9997344435672775,
+    "score_quantile_95": 1.3264340055835628,
+    "threshold": 1.3264349938163897,
+    "warning_quantile": 0.95,
+    "warning_rate": 0.0500045300797294
+  },
+  "status": "development_ood_complete",
+  "training_cache_key": "cb46a31c5acee43ddafe77fed88a8781ddd7773aebbdc6014d04f6db9ba77f08",
+  "training_config": {
+    "fit_case_limit": 200000,
+    "latent_components": 32,
+    "path": "ai/configs/models/uncertainty.yaml",
+    "scale_floor": 0.001,
+    "sha256": "5db42cc5b64606af254d7ee2d79bc7821467fefc79f3a0e637f4ec486b0d02db",
+    "stress_fixture_count": 100,
+    "warning_quantile": 0.95
+  }
+}

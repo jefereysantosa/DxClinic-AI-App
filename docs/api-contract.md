@@ -216,7 +216,7 @@ Response analisis perlu menyediakan struktur berikut ketika fitur diimplementasi
 
 - `differentials`: kandidat, probabilitas ternormalisasi, peringkat, bukti pendukung, dan bukti penentang.
 - `reflection`: hasil blinded/anchored, delta skor, dan indikasi disagreement.
-- `uncertainty`: objek yang berisi `prediction_set` (`labels`, `size`, `alpha`, `threshold`), `ood` (`score`, `threshold`, `status`), `abstained`, `reason`, `model_version`, dan `calibration_version`. Nilai `reason` yang didukung oleh fondasi learning core adalah `out_of_distribution`, `empty_prediction_set`, dan `prediction_set_too_large`.
+- `uncertainty`: objek yang berisi `prediction_set` (`labels`, `size`, `alpha`, `threshold`), `ood` (`score`, `threshold`, `status`), `abstained`, `reason`, `model_version`, dan `calibration_version`. Nilai `reason` yang didukung oleh fondasi learning core adalah `out_of_distribution`, `empty_prediction_set`, dan `prediction_set_too_large`. Status OOD menggunakan `in_distribution` atau `out_of_distribution`.
 - `safety`: red-flag status serta tindakan sistem; safety override tidak boleh ditimpa narasi LLM.
 - `provenance`: versi model, prompt, kalibrasi, korpus, dan sitasi sumber yang benar-benar diambil.
 - `disclaimer`: batas decision support dan anjuran penilaian profesional.

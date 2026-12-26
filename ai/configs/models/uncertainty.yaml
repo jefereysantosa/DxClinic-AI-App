@@ -1,5 +1,5 @@
 model_name: uncertainty-v1
-training_pipeline_version: 2
+training_pipeline_version: 5
 seed: 2026
 dataset_config: ai/configs/data/ddxplus.yaml
 baseline_model_manifest: data/manifests/model-versions/naive-bayes-v1.json
@@ -13,13 +13,21 @@ conformal:
   allow_empty_prediction_set: true
 ood:
   enabled: true
-  method: null
+  model_name: ood-v1
+  method: hybrid_diagonal_mahalanobis
+  latent_components: 32
+  scale_floor: 0.001
+  warning_quantile: 0.95
+  fit_case_limit: 200000
 abstention:
   on_empty_prediction_set: true
   on_ood: true
 evaluation:
   development_audit_fraction: 0.5
+  stress_fixture_count: 100
 training:
   artifact_dir: artifacts/models/uncertainty-v1
   manifest_path: data/manifests/model-versions/uncertainty-v1.json
-notes: AI-4b implements split-conformal calibration. The OOD method is implemented separately in AI-4c.
+  ood_artifact_dir: artifacts/models/ood-v1
+  ood_manifest_path: data/manifests/model-versions/ood-v1.json
+notes: AI-4c implements latent OOD detection with a 0.95 calibration-score threshold.

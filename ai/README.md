@@ -146,6 +146,33 @@ Target coverage adalah 0.90. Development coverage diukur pada kasus audit yang t
 
 Artefak berada di `artifacts/models/uncertainty-v1/`, dan manifest terlacak di `data/manifests/model-versions/uncertainty-v1.json`. Model final serta development calibrator dan metrik identik byte-for-byte pada training ulang. OOD detector tetap menjadi pekerjaan AI-4c dan held-out test tetap terkunci.
 
+## AI-4c: out-of-distribution detection
+
+OOD detector tersedia di `src/dxclinic_ai/uncertainty/ood.py` dengan orchestrator di `src/dxclinic_ai/models/ood_training.py`.
+
+```bash
+dxclinic-train --model ood         # Gunakan cache jika valid
+dxclinic-train --model ood --force # Latih ulang untuk reproduksi
+```
+
+Metode `hybrid_diagonal_mahalanobis` menggabungkan:
+
+- 32 komponen TruncatedSVD untuk pola latent global.
+- Raw-feature diagonal distance untuk penyimpangan evidence lokal.
+- Range guard untuk umur di luar rentang train.
+- Scale floor `0.001` untuk stabilitas fitur dengan variance kecil.
+- Threshold dari quantile `0.95` skor calibration.
+
+| Hasil | Development | Official calibration diagnostics |
+| --- | ---: | ---: |
+| In-distribution warning rate | 0.049375 | 0.050005 |
+| Age-shift warning rate | 1.000000 | N/A |
+| Evidence-shift warning rate | 1.000000 | N/A |
+
+Latent-only detector sebelumnya gagal mendeteksi perubahan pola evidence. Penambahan raw-feature distance memperbaiki kelemahan tersebut, sedangkan range guard menangani umur di luar distribusi train. Stress fixture adalah pemeriksaan implementasi, bukan ground-truth OOD atau bukti sensitivitas/spesifisitas klinis.
+
+Artefak berada di `artifacts/models/ood-v1/`, dan manifest terlacak di `data/manifests/model-versions/ood-v1.json`. Model serta metrik identik byte-for-byte setelah training ulang. Official calibration diagnostics bukan evaluasi OOD independen dan held-out test tetap terkunci.
+
 ## Aturan eksperimen
 
 - Split dilakukan pada tingkat kasus dan manifest disimpan sebelum pelatihan.

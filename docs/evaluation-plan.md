@@ -78,6 +78,21 @@ Development coverage diperoleh pada audit split yang tidak membentuk quantile. O
 
 Calibrator final, development calibrator, dan metrik identik byte-for-byte setelah training ulang. Detail artefak tersedia di `data/manifests/model-versions/uncertainty-v1.json`. Held-out test belum dijalankan.
 
+## Hasil OOD detection AI-4c
+
+AI-4c menggunakan `hybrid_diagonal_mahalanobis`: 32 latent components, raw-feature diagonal distance, range guard untuk umur di luar rentang train, scale floor `0.001`, dan threshold quantile `0.95` pada calibration.
+
+| Kondisi evaluasi | Warning rate |
+| --- | ---: |
+| Development in-distribution | 0.049375 |
+| Development age shift | 1.000000 |
+| Development evidence shift | 1.000000 |
+| Official calibration diagnostics | 0.050005 |
+
+Latent-only detector gagal mendeteksi perubahan pola evidence; raw-feature distance kemudian ditambahkan untuk menangani anomali lokal. Range guard mendeteksi umur di luar rentang train secara deterministik. Stress fixture adalah implementation check dan bukan ground-truth OOD, sehingga angka tersebut tidak boleh dilaporkan sebagai sensitivitas atau spesifisitas klinis. Official calibration diagnostics bukan evaluasi OOD independen.
+
+Model dan metrik identik byte-for-byte setelah training ulang. Detail detector tersedia di `data/manifests/model-versions/ood-v1.json`. Held-out test belum dijalankan.
+
 ## Parameter awal yang ditetapkan
 
 Parameter berikut disetujui koordinator pada 2026-12-26 untuk proof-of-concept pada data sintetis. Nilai ini merupakan acceptance criteria yang dapat menghasilkan kegagalan evaluasi, bukan klaim bahwa sistem telah memenuhi keselamatan klinis.

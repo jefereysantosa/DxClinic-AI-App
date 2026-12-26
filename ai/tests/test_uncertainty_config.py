@@ -24,7 +24,15 @@ def test_current_uncertainty_config_uses_the_approved_protocol():
     assert settings.manifest_path == "data/manifests/model-versions/uncertainty-v1.json"
     assert settings.calibration_partition == "calibration"
     assert settings.ood_enabled is True
-    assert settings.ood_method is None
+    assert settings.ood_method == "hybrid_diagonal_mahalanobis"
+    assert settings.ood_model_name == "ood-v1"
+    assert settings.latent_components == 32
+    assert settings.warning_quantile == 0.95
+    assert settings.fit_case_limit == 200000
+    assert settings.scale_floor == 0.001
+    assert settings.stress_fixture_count == 100
+    assert settings.ood_artifact_dir == "artifacts/models/ood-v1"
+    assert settings.ood_manifest_path == "data/manifests/model-versions/ood-v1.json"
     assert settings.abstain_on_ood is True
 
 

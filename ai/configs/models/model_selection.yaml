@@ -1,4 +1,4 @@
-status: conformal_reproduced
+status: ood_reproduced
 candidates:
   - naive_bayes
   - bayesian_network
@@ -31,4 +31,12 @@ conformal:
   development_status: reproduced
   development_coverage: 0.8996899436438447
   target_coverage: 0.90
+  final_test_status: locked
+ood:
+  model_name: ood-v1
+  manifest: data/manifests/model-versions/ood-v1.json
+  development_status: reproduced
+  in_distribution_warning_rate: 0.049375012187749846
+  age_shift_warning_rate: 1.0
+  evidence_shift_warning_rate: 1.0
   final_test_status: locked
