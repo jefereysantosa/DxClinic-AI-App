@@ -3,6 +3,7 @@ from uuid import UUID
 from fastapi import APIRouter, status
 
 from app.schemas.case import (
+    AnalysisRun,
     CaseCreate,
     CaseIntake,
     CaseState,
@@ -39,3 +40,12 @@ def next_question(case_id: UUID) -> NextQuestion:
 @router.post("/cases/{case_id}/questions/{question_id}/answer", response_model=CaseState)
 def answer_question(case_id: UUID, question_id: UUID, body: QuestionAnswer) -> CaseState:
     return cases.answer_question(case_id, question_id, body.answer)
+
+
+@router.post(
+    "/cases/{case_id}/analysis-runs",
+    response_model=AnalysisRun,
+    status_code=status.HTTP_201_CREATED,
+)
+def run_analysis(case_id: UUID) -> AnalysisRun:
+    return cases.run_analysis(case_id)

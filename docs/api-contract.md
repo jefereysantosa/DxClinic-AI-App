@@ -171,6 +171,35 @@ Response `200`:
 }
 ```
 
+### `POST /api/v1/cases/{case_id}/analysis-runs`
+
+Menjalankan analisis akhir setelah pertanyaan selesai. Tanpa body, dan aman dipanggil ulang.
+
+Response `201`:
+
+```json
+{
+  "case_id": "7f9c2f0e-6a0b-4c53-9d0a-2f1f5f0c7a11",
+  "status": "done",
+  "differentials": [
+    {
+      "disease": "Tuberkulosis",
+      "score": 0.46,
+      "evidence_for": ["Batuk 3 minggu", "Berat badan turun"],
+      "evidence_against": ["Tidak demam"]
+    }
+  ],
+  "reflection": [{ "disease": "Tuberkulosis", "blinded": 0.46, "anchored": 0.35 }],
+  "provenance": { "model_version": "sample" }
+}
+```
+
+- `differentials` urut dari skor tertinggi. Skor adalah skor model, bukan peluang pengguna sakit.
+- `reflection` membandingkan skor tanpa diagnosis awal (`blinded`) dan dengan diagnosis awal (`anchored`). Isinya `null` bila tidak ada diagnosis awal.
+- Status `abstained` berarti sistem tidak cukup yakin. `differentials` kosong dan `reflection` `null`.
+- Response `409` bila pertanyaan lanjutan belum selesai.
+- **Sementara hasilnya contoh (`model_version` berisi `sample`).** Skornya tetap, diagnosis awal yang cocok diberi bobot dua kali, dan sistem ragu bila gejala yang ada kurang dari dua. Bukti diambil dari gejala dan jawaban yang dikonfirmasi pengguna. Ronde awal sebelum pertanyaan, `uncertainty`, dan ronde yang tersimpan ditambahkan bersama model.
+
 ## Kontrak yang direncanakan
 
 Endpoint berikut adalah arah integrasi untuk pembagian kerja; implementasinya belum tersedia.
@@ -178,7 +207,6 @@ Endpoint berikut adalah arah integrasi untuk pembagian kerja; implementasinya be
 | Method dan path | Tujuan |
 | --- | --- |
 | `GET /api/v1/cases/{case_id}` | Membaca status alur dan data kasus yang diizinkan |
-| `POST /api/v1/cases/{case_id}/analysis-runs` | Menjalankan mode `blinded`, `anchored`, atau `full` dengan versi yang tercatat |
 | `GET /api/v1/cases/{case_id}/analysis-runs/{run_id}` | Membaca diferensial, bukti pendukung/penentang, delta skor, dan status gate |
 | `GET /api/v1/cases/{case_id}/second-opinion-brief` | Mengambil laporan berbasis hasil dan sumber yang dapat ditelusuri |
 

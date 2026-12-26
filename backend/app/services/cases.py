@@ -2,6 +2,7 @@ from uuid import UUID, uuid4
 
 from app.core.errors import ApiError
 from app.schemas.case import (
+    AnalysisRun,
     Answer,
     CaseIntake,
     CaseState,
@@ -10,6 +11,7 @@ from app.schemas.case import (
     NextQuestion,
     Question,
 )
+from app.services.analysis import sample_analysis
 from app.services.extraction import sample_findings
 from app.services.question_selection import next_sample_question
 
@@ -50,7 +52,7 @@ def save_intake(case_id: UUID, intake: CaseIntake) -> IntakeResult:
 
 
 def confirm_findings(case_id: UUID, findings: list[Finding]) -> CaseState:
-    if _get_case(case_id).status not in ("review", "analysis", "question"):
+    if _get_case(case_id).status in ("intake", "safety_exit"):
         raise ApiError(409, "INVALID_STATE", "Keluhan dan tanda bahaya belum selesai diperiksa.")
     _findings[case_id] = findings
     _clear_questions(case_id)
@@ -85,3 +87,15 @@ def answer_question(case_id: UUID, question_id: UUID, answer: Answer) -> CaseSta
     _answers[case_id][question_id] = answer
     _cases[case_id] = CaseState(case_id=case_id, status="question")
     return _cases[case_id]
+
+
+def run_analysis(case_id: UUID) -> AnalysisRun:
+    if _get_case(case_id).status not in ("analysis", "done", "abstained"):
+        raise ApiError(409, "INVALID_STATE", "Pertanyaan lanjutan belum selesai.")
+    answers = {
+        item.feature_code: _answers[case_id][item.question_id] for item in _questions[case_id]
+    }
+    result = sample_analysis(_findings[case_id], answers, _intakes[case_id].initial_diagnosis)
+    status = "done" if result.differentials else "abstained"
+    _cases[case_id] = CaseState(case_id=case_id, status=status)
+    return AnalysisRun(case_id=case_id, status=status, **dict(result))

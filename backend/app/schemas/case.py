@@ -20,7 +20,7 @@ class CaseCreate(BaseModel):
 
 class CaseState(BaseModel):
     case_id: UUID
-    status: Literal["intake", "review", "analysis", "question", "safety_exit"]
+    status: Literal["intake", "review", "analysis", "question", "done", "abstained", "safety_exit"]
 
 
 class Finding(BaseModel):
@@ -80,3 +80,30 @@ Answer = Literal["yes", "no", "unknown"]
 
 class QuestionAnswer(BaseModel):
     answer: Answer
+
+
+class Differential(BaseModel):
+    disease: str
+    score: float
+    evidence_for: list[str]
+    evidence_against: list[str]
+
+
+class Reflection(BaseModel):
+    disease: str
+    blinded: float
+    anchored: float
+
+
+class Provenance(BaseModel):
+    model_version: str
+
+
+class AnalysisResult(BaseModel):
+    differentials: list[Differential]
+    reflection: list[Reflection] | None
+    provenance: Provenance
+
+
+class AnalysisRun(CaseState, AnalysisResult):
+    pass
