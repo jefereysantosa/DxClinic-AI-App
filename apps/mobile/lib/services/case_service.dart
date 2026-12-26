@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:dxclinic_mobile/models/analysis_result.dart';
 import 'package:dxclinic_mobile/models/case_intake.dart';
 import 'package:dxclinic_mobile/models/clinic_case.dart';
 import 'package:dxclinic_mobile/models/finding.dart';
@@ -93,9 +94,22 @@ class CaseService {
     _checkSaved(response);
   }
 
-  void _checkSaved(http.Response response) {
+  Future<AnalysisResult> runAnalysis(String caseId) async {
+    final response = await _client
+        .post(
+          Uri.parse('${ApiConfig.baseUrl}/cases/$caseId/analysis-runs'),
+          headers: _headers,
+        )
+        .timeout(_timeout);
+    _checkSaved(response, expected: 201);
+    return AnalysisResult.fromJson(
+      jsonDecode(response.body) as Map<String, dynamic>,
+    );
+  }
+
+  void _checkSaved(http.Response response, {int expected = 200}) {
     if (response.statusCode == 404) throw CaseNotFoundException();
-    if (response.statusCode != 200) {
+    if (response.statusCode != expected) {
       throw http.ClientException('HTTP ${response.statusCode}');
     }
   }

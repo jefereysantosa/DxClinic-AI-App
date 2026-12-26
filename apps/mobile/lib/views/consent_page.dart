@@ -36,6 +36,7 @@ class _ConsentPageState extends State<ConsentPage> {
     if (clinicCase == null || !mounted) return;
     await Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
+        settings: const RouteSettings(name: ComplaintPage.routeName),
         builder: (_) =>
             ComplaintPage(clinicCase: clinicCase, service: widget.service),
       ),

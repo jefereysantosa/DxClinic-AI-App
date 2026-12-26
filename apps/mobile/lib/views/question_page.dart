@@ -40,8 +40,12 @@ class _QuestionPageState extends State<QuestionPage> {
 
   Future<void> _next() async {
     if (!await _viewModel.next() || !mounted) return;
-    await Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => const ResultPage()));
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            ResultPage(service: widget.service, clinicCase: widget.clinicCase),
+      ),
+    );
   }
 
   @override

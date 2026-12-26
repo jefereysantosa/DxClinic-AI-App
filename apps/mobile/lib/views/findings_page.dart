@@ -52,7 +52,7 @@ class _FindingsPageState extends State<FindingsPage> {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => question == null
-            ? const ResultPage()
+            ? ResultPage(service: widget.service, clinicCase: widget.clinicCase)
             : QuestionPage(
                 service: widget.service,
                 clinicCase: widget.clinicCase,

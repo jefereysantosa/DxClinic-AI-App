@@ -11,6 +11,8 @@ import 'package:material_ui/material_ui.dart';
 class ComplaintPage extends StatefulWidget {
   const ComplaintPage({required this.clinicCase, this.service, super.key});
 
+  static const routeName = 'keluhan';
+
   final ClinicCase clinicCase;
   final CaseService? service;
 
