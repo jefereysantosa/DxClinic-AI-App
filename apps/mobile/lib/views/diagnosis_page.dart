@@ -4,6 +4,7 @@ import 'package:dxclinic_mobile/views/red_flag_page.dart';
 import 'package:dxclinic_mobile/views/widgets/check_row.dart';
 import 'package:dxclinic_mobile/views/widgets/labeled_field.dart';
 import 'package:dxclinic_mobile/views/widgets/step_page.dart';
+import 'package:dxclinic_mobile/views/widgets/why_box.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DiagnosisPage extends StatelessWidget {
@@ -13,8 +14,6 @@ class DiagnosisPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
     return ListenableBuilder(
       listenable: viewModel,
       builder: (context, _) {
@@ -49,31 +48,12 @@ class DiagnosisPage extends StatelessWidget {
               value: noDiagnosis,
               onChanged: viewModel.setNoDiagnosis,
             ),
-            ColoredBox(
-              color: AppColors.tealPale,
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Kenapa ditanya?',
-                      style: textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      noDiagnosis
-                          ? 'Kalau belum ada, keluhan Anda tetap ditelaah, '
-                                'tetapi tidak ada yang dibandingkan.'
-                          : 'Keluhan Anda ditelaah dua kali: tanpa dan dengan '
-                                'diagnosis ini. Lalu hasilnya dibandingkan.',
-                      style: textTheme.bodyLarge,
-                    ),
-                  ],
-                ),
-              ),
+            WhyBox(
+              noDiagnosis
+                  ? 'Kalau belum ada, keluhan Anda tetap ditelaah, tetapi '
+                        'tidak ada yang dibandingkan.'
+                  : 'Keluhan Anda ditelaah dua kali: tanpa dan dengan '
+                        'diagnosis ini. Lalu hasilnya dibandingkan.',
             ),
           ],
         );

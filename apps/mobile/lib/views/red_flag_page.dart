@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:dxclinic_mobile/app/app_theme.dart';
 import 'package:dxclinic_mobile/models/case_intake.dart';
 import 'package:dxclinic_mobile/viewmodels/intake_view_model.dart';
 import 'package:dxclinic_mobile/views/emergency_page.dart';
 import 'package:dxclinic_mobile/views/findings_page.dart';
 import 'package:dxclinic_mobile/views/widgets/check_row.dart';
+import 'package:dxclinic_mobile/views/widgets/choice_group.dart';
 import 'package:dxclinic_mobile/views/widgets/step_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -48,46 +48,31 @@ class RedFlagPage extends StatelessWidget {
         errorMessage: viewModel.errorMessage,
         onNext: () => _next(context),
         children: [
-          FormField<void>(
-            validator: (_) => viewModel.validateRedFlags(),
-            builder: (field) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final flag in RedFlag.values) ...[
-                  const Divider(height: 1, color: AppColors.tealSoft),
-                  CheckRow(
-                    label: flag.label,
-                    value: viewModel.redFlags.contains(flag),
-                    onChanged: viewModel.isLoading
-                        ? null
-                        : (value) {
-                            viewModel.setRedFlag(flag, selected: value);
-                            field.didChange(null);
-                          },
-                  ),
-                ],
-                const Divider(height: 1, color: AppColors.tealSoft),
+          ChoiceGroup(
+            validator: viewModel.validateRedFlags,
+            builder: (changed) => [
+              for (final flag in RedFlag.values)
                 CheckRow(
-                  label: 'Tidak ada',
-                  value: viewModel.noRedFlags,
+                  label: flag.label,
+                  value: viewModel.redFlags.contains(flag),
                   onChanged: viewModel.isLoading
                       ? null
                       : (value) {
-                          viewModel.setNoRedFlags(value);
-                          field.didChange(null);
+                          viewModel.setRedFlag(flag, selected: value);
+                          changed();
                         },
                 ),
-                const Divider(height: 1, color: AppColors.tealSoft),
-                if (field.errorText case final message?)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-                    child: Text(
-                      message,
-                      style: Theme.of(context).inputDecorationTheme.errorStyle,
-                    ),
-                  ),
-              ],
-            ),
+              CheckRow(
+                label: 'Tidak ada',
+                value: viewModel.noRedFlags,
+                onChanged: viewModel.isLoading
+                    ? null
+                    : (value) {
+                        viewModel.setNoRedFlags(value);
+                        changed();
+                      },
+              ),
+            ],
           ),
         ],
       ),
