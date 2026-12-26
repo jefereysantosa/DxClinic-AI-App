@@ -1,5 +1,6 @@
 import 'package:dxclinic_mobile/models/clinic_case.dart';
 import 'package:dxclinic_mobile/models/finding.dart';
+import 'package:dxclinic_mobile/models/question.dart';
 import 'package:dxclinic_mobile/services/case_service.dart';
 import 'package:dxclinic_mobile/viewmodels/save_error.dart';
 import 'package:flutter/foundation.dart';
@@ -16,6 +17,9 @@ class FindingsViewModel extends ChangeNotifier {
   bool isLoading = false;
   String? errorMessage;
 
+  /// Terisi setelah [confirm] berhasil, null bila tidak ada yang perlu ditanyakan.
+  Question? firstQuestion;
+
   void replace(int index, Finding finding) {
     findings[index] = finding;
     notifyListeners();
@@ -29,6 +33,7 @@ class FindingsViewModel extends ChangeNotifier {
     notifyListeners();
     try {
       await _service.confirmFindings(_clinicCase.id, findings);
+      firstQuestion = await _service.nextQuestion(_clinicCase.id);
       return true;
     } on Exception catch (error) {
       errorMessage = saveErrorMessage(error);

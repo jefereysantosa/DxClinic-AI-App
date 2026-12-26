@@ -43,8 +43,8 @@ void main() {
   testWidgets('gejala bisa diperbaiki lalu dikirim', (tester) async {
     late http.Request sent;
     await openFindings(tester, (request) async {
-      sent = request;
-      return http.Response('{}', 200);
+      if (request.method == 'PUT') sent = request;
+      return http.Response('{"question":null}', 200);
     });
 
     await tap(tester, 'Batuk');
@@ -77,7 +77,7 @@ void main() {
         },
       ],
     });
-    expect(find.text('Pertanyaan'), findsOneWidget);
+    expect(find.text('Hasil telaah'), findsOneWidget);
   });
 
   testWidgets('menutup lembar tanpa Simpan tidak mengubah gejala', (

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dxclinic_mobile/models/case_intake.dart';
 import 'package:dxclinic_mobile/models/clinic_case.dart';
 import 'package:dxclinic_mobile/models/finding.dart';
+import 'package:dxclinic_mobile/models/question.dart';
 import 'package:dxclinic_mobile/services/api_config.dart';
 import 'package:http/http.dart' as http;
 
@@ -56,6 +57,37 @@ class CaseService {
           body: jsonEncode({
             'findings': [for (final finding in findings) finding.toJson()],
           }),
+        )
+        .timeout(_timeout);
+    _checkSaved(response);
+  }
+
+  /// Mengembalikan null bila pertanyaan sudah cukup.
+  Future<Question?> nextQuestion(String caseId) async {
+    final response = await _client
+        .post(
+          Uri.parse('${ApiConfig.baseUrl}/cases/$caseId/questions/next'),
+          headers: _headers,
+        )
+        .timeout(_timeout);
+    _checkSaved(response);
+    final body = jsonDecode(response.body) as Map<String, dynamic>;
+    final question = body['question'] as Map<String, dynamic>?;
+    return question == null ? null : Question.fromJson(question);
+  }
+
+  Future<void> answerQuestion(
+    String caseId,
+    String questionId,
+    Answer answer,
+  ) async {
+    final response = await _client
+        .post(
+          Uri.parse(
+            '${ApiConfig.baseUrl}/cases/$caseId/questions/$questionId/answer',
+          ),
+          headers: _headers,
+          body: jsonEncode({'answer': answer.name}),
         )
         .timeout(_timeout);
     _checkSaved(response);

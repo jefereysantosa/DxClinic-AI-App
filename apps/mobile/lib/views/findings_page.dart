@@ -5,6 +5,7 @@ import 'package:dxclinic_mobile/services/case_service.dart';
 import 'package:dxclinic_mobile/viewmodels/findings_view_model.dart';
 import 'package:dxclinic_mobile/views/finding_sheet.dart';
 import 'package:dxclinic_mobile/views/question_page.dart';
+import 'package:dxclinic_mobile/views/result_page.dart';
 import 'package:dxclinic_mobile/views/widgets/step_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -47,8 +48,18 @@ class _FindingsPageState extends State<FindingsPage> {
 
   Future<void> _confirm() async {
     if (!await _viewModel.confirm() || !mounted) return;
-    await Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => const QuestionPage()));
+    final question = _viewModel.firstQuestion;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => question == null
+            ? const ResultPage()
+            : QuestionPage(
+                service: widget.service,
+                clinicCase: widget.clinicCase,
+                question: question,
+              ),
+      ),
+    );
   }
 
   @override
