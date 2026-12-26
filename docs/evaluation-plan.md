@@ -58,6 +58,10 @@ Uncertainty memilih `E_54`–`E_58` pada seluruh kasus, sedangkan full lebih ban
 
 Model aktif dan metrik identik byte-for-byte setelah training ulang. Detail hasil dan contoh reflection tersimpan di `data/manifests/model-versions/dual-pass-active-v1.json`.
 
+## Fondasi uncertainty AI-4a
+
+AI-4a menetapkan nonconformity score `1 − probability[kelas benar]`, prediction-set size, coverage, empty-set rate, dan selective risk sebagai top-1 error pada kasus yang tidak abstain. Kontrak hasil tersedia di `ai/src/dxclinic_ai/uncertainty/types.py`, metrik di `metrics.py`, dan konfigurasi di `ai/configs/models/uncertainty.yaml`. Unit test memvalidasi formula dan batas input tanpa membuka held-out test. Kalibrasi split-conformal dan OOD detector dikerjakan pada tahap berikutnya sehingga belum ada klaim coverage dari fondasi ini.
+
 ## Parameter awal yang ditetapkan
 
 Parameter berikut disetujui koordinator pada 2026-12-26 untuk proof-of-concept pada data sintetis. Nilai ini merupakan acceptance criteria yang dapat menghasilkan kegagalan evaluasi, bukan klaim bahwa sistem telah memenuhi keselamatan klinis.

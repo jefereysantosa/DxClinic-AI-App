@@ -20,7 +20,9 @@ Dari root repository, dengan Python environment aktif:
 python -m ruff check backend ai
 python -m ruff format --check backend ai
 python -m compileall -q backend/app ai/src
+python -m pytest ai/tests backend/tests
 cd apps/mobile
+flutter test
 flutter analyze
 flutter build apk --debug
 ```

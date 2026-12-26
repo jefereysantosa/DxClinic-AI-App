@@ -23,9 +23,10 @@ Proposal final “Proposal Project ALP AI App DxClinic - Group 8” adalah acuan
 python -m ruff check backend ai
 python -m ruff format --check backend ai
 python -m compileall -q backend/app ai/src
+python -m pytest ai/tests backend/tests
 dxclinic-data check-config
 dxclinic-train --help
-cd apps/mobile && flutter analyze
+cd apps/mobile && flutter test && flutter analyze
 ```
 
 Perintah commit/push tidak boleh ditambahkan ke script, hook, atau otomasi agen.

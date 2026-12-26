@@ -1,0 +1,19 @@
+model_name: uncertainty-v1
+training_pipeline_version: 1
+seed: 2026
+dataset_config: ai/configs/data/ddxplus.yaml
+baseline_model_manifest: data/manifests/model-versions/naive-bayes-v1.json
+dual_pass_active_manifest: data/manifests/model-versions/dual-pass-active-v1.json
+conformal:
+  method: split
+  nonconformity: one_minus_true_probability
+  quantile_method: higher
+  calibration_partition: calibration
+  allow_empty_prediction_set: true
+ood:
+  enabled: true
+  method: null
+abstention:
+  on_empty_prediction_set: true
+  on_ood: true
+notes: AI-4a foundation contracts only. Calibration is implemented in AI-4b and the OOD method in AI-4c.

@@ -110,6 +110,18 @@ Uncertainty memilih lima pertanyaan multi-choice/kategorikal `E_54`–`E_58`, se
 
 Model aktif dan metrik evaluasi identik byte-for-byte setelah perbaikan determinisme urutan evidence. Artefak berada di `artifacts/models/dual-pass-active-v1/`, dan manifest terlacak di `data/manifests/model-versions/dual-pass-active-v1.json`.
 
+## AI-4a: fondasi uncertainty
+
+Konfigurasi awal berada di `configs/models/uncertainty.yaml`. Fondasi ini menyediakan:
+
+- `PredictionSet`, `OODAssessment`, `UncertaintyAssessment`, dan alasan abstention yang dapat diserialisasi untuk integrasi API berikutnya.
+- Nonconformity score `1 − probability[kelas benar]`.
+- Prediction-set size, coverage, empty-set rate, dan selective risk berbasis top-1 error pada kasus yang tidak abstain.
+- Validasi konfigurasi yang mengambil `alpha=0.10` dan target coverage `0.90` dari protokol evaluasi serta membatasi partisi kalibrasi ke official calibration.
+- Unit test di `ai/tests/` yang dapat dijalankan dengan `python -m pytest ai/tests`.
+
+AI-4a hanya berisi kontrak dan metric primitives. Kalibrasi quantile split-conformal dikerjakan pada AI-4b, sedangkan metode OOD dikerjakan pada AI-4c. Belum ada klaim coverage atau keamanan klinis dari fondasi ini.
+
 ## Aturan eksperimen
 
 - Split dilakukan pada tingkat kasus dan manifest disimpan sebelum pelatihan.

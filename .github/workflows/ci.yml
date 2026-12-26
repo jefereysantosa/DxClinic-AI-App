@@ -22,6 +22,8 @@ jobs:
         run: python -c "import math; import numpy as np; from dxclinic_ai.evaluation.classification import multiclass_brier_score; assert math.isclose(multiclass_brier_score(np.array([0, 1]), np.array([[0.8, 0.2], [0.4, 0.6]])), 0.2)"
       - name: Verify dual-pass anchor normalization
         run: python -c "import numpy as np; from dxclinic_ai.reflection.dual_pass import AnchorModel, apply_anchor; model = AnchorModel(('A', 'B'), 0.75, 3.0, 100, 75, 'ci'); result = apply_anchor(np.array([0.6, 0.4]), 'A', model); assert np.allclose(result, [0.6 * 3 / 2.2, 0.4 / 2.2])"
+      - name: Run Python tests
+        run: python -m pytest ai/tests backend/tests
       - name: Lint Python
         run: python -m ruff check backend ai
       - name: Check Python formatting
@@ -43,6 +45,9 @@ jobs:
       - name: Resolve Flutter dependencies
         working-directory: apps/mobile
         run: flutter pub get
+      - name: Run Flutter tests
+        working-directory: apps/mobile
+        run: flutter test
       - name: Analyze Flutter sources
         working-directory: apps/mobile
         run: flutter analyze

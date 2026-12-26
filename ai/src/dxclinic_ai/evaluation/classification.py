@@ -3,21 +3,9 @@ from typing import Any
 import numpy as np
 from sklearn.metrics import classification_report, f1_score, log_loss
 
-
-def _validate_inputs(y_true: np.ndarray, probabilities: np.ndarray) -> None:
-    if y_true.ndim != 1 or probabilities.ndim != 2:
-        raise ValueError("Expected 1D labels and a 2D probability matrix")
-    if len(y_true) != len(probabilities) or len(y_true) == 0:
-        raise ValueError("Labels and probabilities must have the same nonzero row count")
-    if not np.issubdtype(y_true.dtype, np.integer):
-        raise ValueError("Labels must be integer class indices")
-    if y_true.min() < 0 or y_true.max() >= probabilities.shape[1]:
-        raise ValueError("Label index exceeds the probability matrix")
-    if not np.isfinite(probabilities).all() or (probabilities < 0).any():
-        raise ValueError("Probabilities must be finite and nonnegative")
-    row_sums = probabilities.sum(axis=1)
-    if not np.allclose(row_sums, 1.0, atol=1e-6):
-        raise ValueError("Each probability row must sum to one")
+from dxclinic_ai.evaluation.probability import (
+    validate_probability_inputs as _validate_inputs,
+)
 
 
 def top_k_recall(y_true: np.ndarray, probabilities: np.ndarray, k: int) -> float:
