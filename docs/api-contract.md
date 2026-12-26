@@ -16,13 +16,33 @@ Response `200`:
 }
 ```
 
+### `POST /api/v1/cases`
+
+Membuat kasus setelah pengguna menyetujui penggunaan DxClinic. `consent` harus `true`.
+
+Request:
+
+```json
+{ "consent": true }
+```
+
+Response `201`:
+
+```json
+{
+  "case_id": "7f9c2f0e-6a0b-4c53-9d0a-2f1f5f0c7a11",
+  "status": "intake"
+}
+```
+
+Tanpa persetujuan, response `422`. Kasus sementara disimpan di memori server dan hilang saat server berhenti.
+
 ## Kontrak yang direncanakan
 
 Endpoint berikut adalah arah integrasi untuk pembagian kerja; implementasinya belum tersedia.
 
 | Method dan path | Tujuan |
 | --- | --- |
-| `POST /api/v1/cases` | Membuat kasus setelah tujuan dan consent dicatat |
 | `GET /api/v1/cases/{case_id}` | Membaca status alur dan data kasus yang diizinkan |
 | `PATCH /api/v1/cases/{case_id}/intake` | Memperbarui gejala, onset, durasi, riwayat, obat, pemeriksaan, dan diagnosis awal opsional |
 | `PUT /api/v1/cases/{case_id}/extraction` | Mengonfirmasi atau mengoreksi hasil ekstraksi sebelum analisis |

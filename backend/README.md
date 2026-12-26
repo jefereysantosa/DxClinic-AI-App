@@ -27,6 +27,8 @@ python -m pip install -e "./backend[dev]"
 uvicorn app.main:app --app-dir backend --reload
 ```
 
+Pengujian: `python -m pytest backend/tests`.
+
 Health check: `GET http://localhost:8000/api/v1/health`. OpenAPI: `http://localhost:8000/docs`.
 
 Konfigurasi dibaca dari environment dengan prefix `DXCLINIC_`. Lihat `infra/.env.example` untuk konfigurasi PostgreSQL lokal. Nilai default hanya untuk development.
