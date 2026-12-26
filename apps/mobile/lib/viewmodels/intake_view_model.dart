@@ -3,7 +3,7 @@ import 'package:dxclinic_mobile/models/clinic_case.dart';
 import 'package:dxclinic_mobile/services/case_service.dart';
 import 'package:flutter/foundation.dart';
 
-/// Menyimpan isian keluhan, riwayat, dan diagnosis awal selama tiga langkah.
+/// Menyimpan isian dari keluhan sampai tanda bahaya, lalu mengirimnya sekali.
 class IntakeViewModel extends ChangeNotifier {
   IntakeViewModel(this._service, this._clinicCase);
 
@@ -20,12 +20,29 @@ class IntakeViewModel extends ChangeNotifier {
   String diagnosis = '';
   String diagnosisWhen = '';
 
+  final Set<RedFlag> redFlags = {};
+
   bool noDiagnosis = false;
+  bool noRedFlags = false;
   bool isLoading = false;
   String? errorMessage;
 
   void setNoDiagnosis(bool value) {
     noDiagnosis = value;
+    notifyListeners();
+  }
+
+  bool get isEmergency => redFlags.isNotEmpty;
+
+  void setRedFlag(RedFlag flag, {required bool selected}) {
+    selected ? redFlags.add(flag) : redFlags.remove(flag);
+    if (selected) noRedFlags = false;
+    notifyListeners();
+  }
+
+  void setNoRedFlags(bool value) {
+    noRedFlags = value;
+    if (value) redFlags.clear();
     notifyListeners();
   }
 
@@ -44,6 +61,10 @@ class IntakeViewModel extends ChangeNotifier {
       ? 'Isi diagnosisnya, atau pilih "Belum ada diagnosis".'
       : null;
 
+  String? validateRedFlags() => !noRedFlags && redFlags.isEmpty
+      ? 'Pilih yang Anda alami, atau pilih "Tidak ada".'
+      : null;
+
   /// Mengembalikan true bila isian sudah tersimpan di server.
   Future<bool> submit() async {
     final age = int.tryParse(this.age);
@@ -59,6 +80,7 @@ class IntakeViewModel extends ChangeNotifier {
           age: age,
           sex: sex,
           story: story.trim(),
+          redFlags: {...redFlags},
           medicalHistory: _textOrNull(medicalHistory),
           medications: _textOrNull(medications),
           examResults: _textOrNull(examResults),

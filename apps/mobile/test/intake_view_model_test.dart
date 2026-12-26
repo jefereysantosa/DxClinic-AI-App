@@ -19,7 +19,8 @@ void main() {
         ..sex = Sex.male
         ..medications = '  '
         ..diagnosis = 'Bronkitis'
-        ..diagnosisWhen = '2 minggu lalu';
+        ..diagnosisWhen = '2 minggu lalu'
+        ..setNoRedFlags(true);
 
   test('isian kosong dikirim sebagai null', () async {
     late http.Request sent;
@@ -40,6 +41,7 @@ void main() {
       'exam_results': null,
       'initial_diagnosis': 'Bronkitis',
       'initial_diagnosis_when': '2 minggu lalu',
+      'red_flags': <String>[],
     });
   });
 
@@ -61,6 +63,22 @@ void main() {
     expect(await viewModel.submit(), isFalse);
     expect(viewModel.errorMessage, contains('Keluhan baru'));
     expect(viewModel.isLoading, isFalse);
+  });
+
+  test('tanda bahaya dan "Tidak ada" tidak bisa dipilih bersamaan', () {
+    final viewModel = filled((_) async => http.Response('{}', 200))
+      ..setNoRedFlags(false);
+    expect(viewModel.validateRedFlags(), isNotNull);
+
+    viewModel
+      ..setNoRedFlags(true)
+      ..setRedFlag(RedFlag.severeBreathlessness, selected: true);
+    expect(viewModel.noRedFlags, isFalse);
+    expect(viewModel.isEmergency, isTrue);
+
+    viewModel.setNoRedFlags(true);
+    expect(viewModel.isEmergency, isFalse);
+    expect(viewModel.validateRedFlags(), isNull);
   });
 
   test('usia di luar batas ditolak', () {
