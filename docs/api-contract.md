@@ -48,6 +48,39 @@ Response `201`:
 
 Tanpa persetujuan, response `422`. Kasus sementara disimpan di memori server dan hilang saat server berhenti.
 
+### `PATCH /api/v1/cases/{case_id}/intake`
+
+Menyimpan keluhan, riwayat, dan diagnosis awal. Kiriman terbaru menggantikan isian sebelumnya, jadi semua field dikirim setiap kali.
+
+Request:
+
+```json
+{
+  "age": 45,
+  "sex": "male",
+  "story": "Batuk sudah tiga minggu dan berat badan turun.",
+  "medical_history": null,
+  "medications": "Obat batuk",
+  "exam_results": null,
+  "initial_diagnosis": "Bronkitis",
+  "initial_diagnosis_when": "2 minggu lalu"
+}
+```
+
+- Wajib: `age` (0-120), `sex` (`male` atau `female`), dan `story` (maksimal 5.000 karakter).
+- Boleh `null`: field lainnya. `initial_diagnosis` maksimal 150 karakter, `initial_diagnosis_when` 100, sisanya 1.000. Teks kosong dikirim sebagai `null`.
+- Lama keluhan tidak dikirim terpisah, karena diambil dari `story` pada tahap ekstraksi.
+- `red_flags` belum diterima. Field itu ditambahkan bersama pemeriksaan tanda bahaya, dan status kasus tetap `intake` sampai pemeriksaan tersebut selesai.
+
+Response `200`:
+
+```json
+{
+  "case_id": "7f9c2f0e-6a0b-4c53-9d0a-2f1f5f0c7a11",
+  "status": "intake"
+}
+```
+
 ## Kontrak yang direncanakan
 
 Endpoint berikut adalah arah integrasi untuk pembagian kerja; implementasinya belum tersedia.
@@ -55,7 +88,6 @@ Endpoint berikut adalah arah integrasi untuk pembagian kerja; implementasinya be
 | Method dan path | Tujuan |
 | --- | --- |
 | `GET /api/v1/cases/{case_id}` | Membaca status alur dan data kasus yang diizinkan |
-| `PATCH /api/v1/cases/{case_id}/intake` | Memperbarui gejala, onset, durasi, riwayat, obat, pemeriksaan, dan diagnosis awal opsional |
 | `PUT /api/v1/cases/{case_id}/extraction` | Mengonfirmasi atau mengoreksi hasil ekstraksi sebelum analisis |
 | `POST /api/v1/cases/{case_id}/analysis-runs` | Menjalankan mode `blinded`, `anchored`, atau `full` dengan versi yang tercatat |
 | `GET /api/v1/cases/{case_id}/analysis-runs/{run_id}` | Membaca diferensial, bukti pendukung/penentang, delta skor, dan status gate |

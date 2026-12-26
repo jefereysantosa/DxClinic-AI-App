@@ -1,12 +1,22 @@
-from uuid import uuid4
+from uuid import UUID, uuid4
 
-from app.schemas.case import CaseCreated
+from app.core.errors import ApiError
+from app.schemas.case import CaseIntake, CaseState
 
 # shortcut: kasus hilang saat server berhenti, ganti dengan PostgreSQL saat model database dibuat.
-_cases: dict[str, CaseCreated] = {}
+_cases: dict[UUID, CaseState] = {}
+_intakes: dict[UUID, CaseIntake] = {}
 
 
-def create_case() -> CaseCreated:
-    case = CaseCreated(case_id=uuid4(), status="intake")
-    _cases[str(case.case_id)] = case
+def create_case() -> CaseState:
+    case = CaseState(case_id=uuid4(), status="intake")
+    _cases[case.case_id] = case
+    return case
+
+
+def save_intake(case_id: UUID, intake: CaseIntake) -> CaseState:
+    case = _cases.get(case_id)
+    if case is None:
+        raise ApiError(404, "CASE_NOT_FOUND", "Kasus tidak ditemukan.")
+    _intakes[case_id] = intake
     return case
