@@ -30,6 +30,7 @@ dev = [
 
 [project.scripts]
 dxclinic-data = "dxclinic_ai.data.cli:main"
+dxclinic-train = "dxclinic_ai.models.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

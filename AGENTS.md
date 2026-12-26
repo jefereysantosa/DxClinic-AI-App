@@ -24,6 +24,7 @@ python -m ruff check backend ai
 python -m ruff format --check backend ai
 python -m compileall -q backend/app ai/src
 dxclinic-data check-config
+dxclinic-train --help
 cd apps/mobile && flutter analyze
 ```
 

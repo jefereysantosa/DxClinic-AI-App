@@ -27,6 +27,20 @@ Gunakan split yang sama, catat versi model/prompt, dan bekukan korpus retrieval 
 
 Implementasi AI-0 menggunakan DDXPlus English v2: partisi resmi `train` menjadi training, `validate` menjadi calibration, dan `test` menjadi held-out test. Model selection hanya menggunakan train/internal validation. Protokol mesin-baca di `ai/configs/evaluation/protocol.yaml` mengunci test sampai parameter conformal, active learning, ambang keselamatan, split manifest, dan versi eksperimen ditetapkan serta disetujui. Nilai numerik tidak boleh diisi secara arbitrer untuk sekadar membuka test.
 
+## Hasil baseline AI-2
+
+Baseline MultinomialNB dievaluasi menggunakan stratified case split dari train: 923.041 fit cases dan 102.561 internal-validation cases. Model final dilatih pada seluruh 1.025.602 train cases setelah evaluasi pengembangan.
+
+| Metrik | Train-only internal validation |
+| --- | ---: |
+| Top-1 recall | 0.996997 |
+| Top-3 recall | 1.000000 |
+| Macro-F1 | 0.996354 |
+| Multiclass Brier score | 0.005090 |
+| Top-label ECE (10 bin) | 0.001817 |
+
+Model, split, dan metrik berhasil direproduksi pada training ulang. Detail lineage dan artefak tercatat di `data/manifests/model-versions/naive-bayes-v1.json`. Hasil ini merupakan hasil pengembangan pada distribusi sintetis DDXPlus, bukan hasil held-out test atau bukti generalisasi klinis. Calibration/test tidak digunakan untuk fitting atau model selection.
+
 ## Parameter awal yang ditetapkan
 
 Parameter berikut disetujui koordinator pada 2026-12-26 untuk proof-of-concept pada data sintetis. Nilai ini merupakan acceptance criteria yang dapat menghasilkan kegagalan evaluasi, bukan klaim bahwa sistem telah memenuhi keselamatan klinis.

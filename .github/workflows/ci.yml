@@ -16,6 +16,10 @@ jobs:
         run: python -m pip install -e "./backend[dev]" -e "./ai[data,dev]"
       - name: Validate AI-0 configuration
         run: dxclinic-data check-config
+      - name: Verify training CLI
+        run: dxclinic-train --help
+      - name: Verify multiclass Brier score
+        run: python -c "import math; import numpy as np; from dxclinic_ai.evaluation.classification import multiclass_brier_score; assert math.isclose(multiclass_brier_score(np.array([0, 1]), np.array([[0.8, 0.2], [0.4, 0.6]])), 0.2)"
       - name: Lint Python
         run: python -m ruff check backend ai
       - name: Check Python formatting

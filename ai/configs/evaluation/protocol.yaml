@@ -72,7 +72,7 @@ parameter_decision:
   scope: initial_synthetic_proof_of_concept
 release_readiness:
   split_manifest_verified: true
-  baseline_pipeline_reproduced: false
+  baseline_pipeline_reproduced: true
   model_prompt_calibration_and_corpus_versions_frozen: false
   parameter_values_approved_by_coordinator: true
   safety_review_decision_recorded: false

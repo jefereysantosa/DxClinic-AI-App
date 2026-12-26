@@ -1,0 +1,433 @@
+{
+  "artifacts": {
+    "internal_validation_split": {
+      "path": "artifacts/models/naive-bayes-v1/internal-validation-split.npz",
+      "sha256": "eabf968fcda3f67518573c79bb722c902576ae5f77d7a3c0d123af22e7722fa2",
+      "size_bytes": 4005133
+    },
+    "metrics": {
+      "path": "artifacts/models/naive-bayes-v1/metrics.json",
+      "sha256": "0a2de9d66f6e39a17cea2d4a52af34a27463879bd90f9682dadf93b1c9e13de9",
+      "size_bytes": 9381
+    },
+    "model": {
+      "path": "artifacts/models/naive-bayes-v1/model.joblib",
+      "sha256": "774ad941f2843f8ce7c8ac18dfd3ce8b39ec926310accea83ebd6177034f35ee",
+      "size_bytes": 780385
+    },
+    "validation_model": {
+      "path": "artifacts/models/naive-bayes-v1/validation_model.joblib",
+      "sha256": "201c87c40e0d508e9156859ac406749204ba9471c6da78f85c31ec00e0a2b916",
+      "size_bytes": 780401
+    }
+  },
+  "created_at": "2026-12-26T07:03:25.013795+00:00",
+  "data_lineage": {
+    "dataset": "DDXPlus",
+    "feature_schema_sha256": "22ee6f7e4db0ca3ec62ff66b483d97ec0fb4ec5f3776ac4883764cbe4a539ef4",
+    "preprocessing_cache_key": "b0ffb550911b391599f9c86375b215152069ee375d61c29e7e23b86f8a373c2f",
+    "split_manifest": {
+      "path": "data/splits/ddxplus-v1.yaml",
+      "sha256": "31d1194acd6d9852fc8b7512e8fa26d5d1a7caca20d9636403a659740d44dab0"
+    },
+    "train_arrays_sha256": "8079f250690fcc8bc797cebcd29ab2b67e99975337261a9caac66b3e4cf688e6",
+    "train_features_sha256": "99e5de5a2c3d7cb984d0ec48863390cd81b6a0865ec29f6f4b045ad11cc90ba2"
+  },
+  "development_metrics": {
+    "calibration": {
+      "bin_count": 10,
+      "bins": [
+        {
+          "accuracy": 0.35294117647058826,
+          "case_count": 34,
+          "lower": 0.5,
+          "mean_confidence": 0.5483008947017716,
+          "upper": 0.6
+        },
+        {
+          "accuracy": 0.6046511627906976,
+          "case_count": 43,
+          "lower": 0.6,
+          "mean_confidence": 0.6486173183770488,
+          "upper": 0.7
+        },
+        {
+          "accuracy": 0.7973199329983249,
+          "case_count": 597,
+          "lower": 0.7,
+          "mean_confidence": 0.7635575356024039,
+          "upper": 0.8
+        },
+        {
+          "accuracy": 0.926550598476605,
+          "case_count": 1838,
+          "lower": 0.8,
+          "mean_confidence": 0.8586987569246737,
+          "upper": 0.9
+        },
+        {
+          "accuracy": 0.9998700636688023,
+          "case_count": 100049,
+          "lower": 0.9,
+          "mean_confidence": 0.9995403415540589,
+          "upper": 1.0
+        }
+      ],
+      "expected_calibration_error": 0.0018173475198744774,
+      "method": "top_label_equal_width"
+    },
+    "case_count": 102561,
+    "classification_report": {
+      "Acute COPD exacerbation / infection": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1766.0
+      },
+      "Acute dystonic reactions": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2598.0
+      },
+      "Acute laryngitis": {
+        "f1-score": 0.9929048414023373,
+        "precision": 1.0,
+        "recall": 0.9859096560298384,
+        "support": 2413.0
+      },
+      "Acute otitis media": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2592.0
+      },
+      "Acute pulmonary edema": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1902.0
+      },
+      "Acute rhinosinusitis": {
+        "f1-score": 0.9061619009262988,
+        "precision": 1.0,
+        "recall": 0.8284241531664213,
+        "support": 1358.0
+      },
+      "Allergic sinusitis": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2620.0
+      },
+      "Anaphylaxis": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2772.0
+      },
+      "Anemia": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5067.0
+      },
+      "Atrial fibrillation": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2104.0
+      },
+      "Boerhaave": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1508.0
+      },
+      "Bronchiectasis": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1879.0
+      },
+      "Bronchiolitis": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 26.0
+      },
+      "Bronchitis": {
+        "f1-score": 0.9996212121212121,
+        "precision": 0.9996212121212121,
+        "recall": 0.9996212121212121,
+        "support": 2640.0
+      },
+      "Bronchospasm / acute asthma exacerbation": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1987.0
+      },
+      "Chagas": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 925.0
+      },
+      "Chronic rhinosinusitis": {
+        "f1-score": 0.9464244653943436,
+        "precision": 0.8982976865997381,
+        "recall": 1.0,
+        "support": 2058.0
+      },
+      "Cluster headache": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2080.0
+      },
+      "Croup": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 285.0
+      },
+      "Ebola": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 72.0
+      },
+      "Epiglottitis": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1721.0
+      },
+      "GERD": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2598.0
+      },
+      "Guillain-Barré syndrome": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2287.0
+      },
+      "HIV (initial infection)": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2901.0
+      },
+      "Influenza": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2681.0
+      },
+      "Inguinal hernia": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2024.0
+      },
+      "Larygospasm": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1100.0
+      },
+      "Localized edema": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2783.0
+      },
+      "Myasthenia gravis": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1857.0
+      },
+      "Myocarditis": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1107.0
+      },
+      "PSVT": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1878.0
+      },
+      "Pancreatic neoplasm": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1885.0
+      },
+      "Panic attack": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2502.0
+      },
+      "Pericarditis": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2279.0
+      },
+      "Pneumonia": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2576.0
+      },
+      "Possible NSTEMI / STEMI": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2126.0
+      },
+      "Pulmonary embolism": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2747.0
+      },
+      "Pulmonary neoplasm": {
+        "f1-score": 0.9996543380573799,
+        "precision": 0.9993089149965446,
+        "recall": 1.0,
+        "support": 1446.0
+      },
+      "SLE": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1187.0
+      },
+      "Sarcoidosis": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2129.0
+      },
+      "Scombroid food poisoning": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1853.0
+      },
+      "Spontaneous pneumothorax": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1016.0
+      },
+      "Spontaneous rib fracture": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 571.0
+      },
+      "Stable angina": {
+        "f1-score": 0.9886528949665406,
+        "precision": 0.977560414269275,
+        "recall": 1.0,
+        "support": 1699.0
+      },
+      "Tuberculosis": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1624.0
+      },
+      "URTI": {
+        "f1-score": 0.9999223180299852,
+        "precision": 1.0,
+        "recall": 0.99984464812801,
+        "support": 6437.0
+      },
+      "Unstable angina": {
+        "f1-score": 0.9907341411261582,
+        "precision": 1.0,
+        "recall": 0.981638418079096,
+        "support": 2124.0
+      },
+      "Viral pharyngitis": {
+        "f1-score": 0.9972496359812328,
+        "precision": 0.994514359470797,
+        "recall": 1.0,
+        "support": 6164.0
+      },
+      "Whooping cough": {
+        "f1-score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 607.0
+      },
+      "accuracy": 0.996996909156502,
+      "macro avg": {
+        "f1-score": 0.9963535866939897,
+        "precision": 0.9973327058664809,
+        "recall": 0.9958252670923384,
+        "support": 102561.0
+      },
+      "weighted avg": {
+        "f1-score": 0.996950851376466,
+        "precision": 0.9972383165699316,
+        "recall": 0.996996909156502,
+        "support": 102561.0
+      }
+    },
+    "fit_case_count": 923041,
+    "label_count": 49,
+    "log_loss": 0.009260684387129153,
+    "macro_f1": 0.9963535866939897,
+    "multiclass_brier_score": 0.005090297852082117,
+    "top_k_recall": {
+      "1": 0.996996909156502,
+      "3": 1.0
+    },
+    "validation_case_count": 102561
+  },
+  "efficiency": {
+    "final_fit_seconds": 0.5889074000006076,
+    "prediction_seconds": 0.15643269999418408,
+    "validation_cases_per_second": 655623.7922366172,
+    "validation_fit_seconds": 0.6357397999963723
+  },
+  "evaluation_protocol": {
+    "final_test_status": "locked",
+    "path": "ai/configs/evaluation/protocol.yaml",
+    "sha256": "5d2c275d52f91380d377892a8364577199a259380d325cd74dbffede4b991090"
+  },
+  "limitations": [
+    "Metrics are from train-only internal validation, not held-out test evaluation.",
+    "Calibration and test features were not used for fitting or model selection.",
+    "Red-flag sensitivity and selective-risk gates are evaluated in later AI stages."
+  ],
+  "model_name": "naive-bayes-v1",
+  "model_type": "multinomial_naive_bayes",
+  "status": "development_baseline_complete",
+  "training_cache_key": "772d68c5667421254ab4118a3a8fb3c1810e5c4841f1a3be5aef4d8a32702960",
+  "training_config": {
+    "internal_validation": {
+      "fraction": 0.1,
+      "random_state": 2026,
+      "strategy": "stratified_case_split"
+    },
+    "parameters": {
+      "alpha": 1.0,
+      "fit_prior": true
+    },
+    "path": "ai/configs/models/naive_bayes.yaml",
+    "sha256": "4a44f7229437078a7b86510cb68ef5da67c96803d2681d01a272766cc23e5ca4"
+  }
+}

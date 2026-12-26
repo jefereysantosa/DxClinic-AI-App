@@ -57,6 +57,29 @@ Preprocessing membaca ZIP secara streaming dalam batch, memvalidasi evidence/pat
 
 Dataset mentah dan output preprocessing diabaikan Git. Inventory di `data/manifests` serta split manifest di `data/splits` merupakan artefak reproduksibilitas yang dapat dilacak. Jalankan `dxclinic-data prepare --force` hanya jika ingin memproses ulang cache yang masih valid.
 
+## AI-2: baseline Naive Bayes
+
+Baseline pertama menggunakan **MultinomialNB** dengan `alpha=1.0` dan `fit_prior=true`, sesuai `configs/models/naive_bayes.yaml`. Model internal-validation dilatih pada 923.041 kasus dan dievaluasi pada 102.561 kasus stratified dari train. Model final kemudian dilatih ulang pada seluruh 1.025.602 kasus train.
+
+```bash
+dxclinic-train --model naive-bayes         # Gunakan cache jika valid
+dxclinic-train --model naive-bayes --force # Latih ulang untuk reproduksi
+```
+
+Hasil train-only internal validation:
+
+| Metrik | Nilai |
+| --- | ---: |
+| Top-1 recall | 0.996997 |
+| Top-3 recall | 1.000000 |
+| Macro-F1 | 0.996354 |
+| Multiclass Brier score | 0.005090 |
+| Top-label ECE (10 bin) | 0.001817 |
+
+Model final disimpan di `artifacts/models/naive-bayes-v1/model.joblib`; model internal-validation, split, dan metrik berada pada direktori yang sama. Manifest terlacak tersedia di `data/manifests/model-versions/naive-bayes-v1.json`. Training ulang menghasilkan file model dan metrik pengembangan yang identik secara byte-for-byte, dan metrik juga berhasil direproduksi dari model serta split tersimpan.
+
+Hasil ini bukan hasil held-out test atau klaim performa klinis. Calibration/test tidak digunakan untuk fitting maupun model selection. Evaluasi red flag dan selective risk dilakukan pada tahap berikutnya.
+
 ## Aturan eksperimen
 
 - Split dilakukan pada tingkat kasus dan manifest disimpan sebelum pelatihan.

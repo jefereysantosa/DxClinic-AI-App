@@ -1,4 +1,4 @@
-status: template
+status: naive_bayes_baseline_reproduced
 candidates:
   - naive_bayes
   - bayesian_network
@@ -14,3 +14,8 @@ selection_order:
 prefer_simpler_auditable_model_on_tie: true
 shared_split_manifest: data/splits/ddxplus-v1.yaml
 evaluation_protocol: ai/configs/evaluation/protocol.yaml
+baseline:
+  model_name: naive-bayes-v1
+  manifest: data/manifests/model-versions/naive-bayes-v1.json
+  development_status: reproduced
+  final_test_status: locked
