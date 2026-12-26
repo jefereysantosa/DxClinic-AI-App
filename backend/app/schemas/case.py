@@ -6,13 +6,21 @@ from pydantic import BaseModel, ConfigDict, Field
 OptionalText = Annotated[str, Field(min_length=1, max_length=1000)] | None
 
 
+RedFlag = Literal[
+    "severe_breathlessness",
+    "severe_chest_pain",
+    "heavy_blood_cough",
+    "confusion_or_fainting",
+]
+
+
 class CaseCreate(BaseModel):
     consent: Literal[True]
 
 
 class CaseState(BaseModel):
     case_id: UUID
-    status: Literal["intake"]
+    status: Literal["intake", "review", "safety_exit"]
 
 
 class CaseIntake(BaseModel):
@@ -27,3 +35,5 @@ class CaseIntake(BaseModel):
     exam_results: OptionalText = None
     initial_diagnosis: Annotated[str, Field(min_length=1, max_length=150)] | None = None
     initial_diagnosis_when: Annotated[str, Field(min_length=1, max_length=100)] | None = None
+    # Wajib dikirim, agar kasus tidak bisa lanjut tanpa pemeriksaan tanda bahaya.
+    red_flags: list[RedFlag]

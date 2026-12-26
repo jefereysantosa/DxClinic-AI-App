@@ -17,6 +17,7 @@ INTAKE = {
     "exam_results": None,
     "initial_diagnosis": "Bronkitis",
     "initial_diagnosis_when": "2 minggu lalu",
+    "red_flags": [],
 }
 
 
@@ -33,8 +34,23 @@ def test_intake_is_saved_and_can_be_corrected(case_id):
     response = client.patch(url, json=corrected)
 
     assert response.status_code == 200
-    assert response.json() == {"case_id": case_id, "status": "intake"}
+    assert response.json() == {"case_id": case_id, "status": "review"}
     assert cases._intakes[UUID(case_id)].model_dump() == corrected
+
+
+def test_red_flag_stops_the_case_until_corrected(case_id):
+    url = f"/api/v1/cases/{case_id}/intake"
+
+    flagged = client.patch(url, json={**INTAKE, "red_flags": ["severe_breathlessness"]})
+    assert flagged.json()["status"] == "safety_exit"
+
+    assert client.patch(url, json=INTAKE).json()["status"] == "review"
+
+
+def test_case_cannot_continue_without_red_flag_check(case_id):
+    unchecked = {key: value for key, value in INTAKE.items() if key != "red_flags"}
+
+    assert client.patch(f"/api/v1/cases/{case_id}/intake", json=unchecked).status_code == 422
 
 
 def test_unknown_case_returns_404():
@@ -51,7 +67,8 @@ def test_unknown_case_returns_404():
         ("sex", "x"),
         ("story", "   "),
         ("initial_diagnosis", "a" * 151),
-        ("red_flags", ["sesak"]),
+        ("red_flags", None),
+        ("duration_days", 21),
     ],
 )
 def test_invalid_intake_names_the_field_without_its_content(case_id, field, value):

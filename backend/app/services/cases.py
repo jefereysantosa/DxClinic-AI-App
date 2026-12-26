@@ -15,8 +15,9 @@ def create_case() -> CaseState:
 
 
 def save_intake(case_id: UUID, intake: CaseIntake) -> CaseState:
-    case = _cases.get(case_id)
-    if case is None:
+    if case_id not in _cases:
         raise ApiError(404, "CASE_NOT_FOUND", "Kasus tidak ditemukan.")
     _intakes[case_id] = intake
-    return case
+    status = "safety_exit" if intake.red_flags else "review"
+    _cases[case_id] = CaseState(case_id=case_id, status=status)
+    return _cases[case_id]

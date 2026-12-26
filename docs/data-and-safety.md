@@ -26,6 +26,21 @@ Manifest split dan metadata dataset disimpan di `data/splits` serta `data/manife
 3. Kalibrasi serta conformal prediction dengan batas distribution shift.
 4. Diferensial dan penjelasan berbasis sumber.
 
+### Tanda bahaya
+
+Pengguna wajib menjawab daftar ini sebelum analisis. Satu tanda saja menghentikan telaah dan memunculkan arahan ke IGD.
+
+| Kode | Label di aplikasi | Dasar |
+| --- | --- | --- |
+| `severe_breathlessness` | Sesak berat | Permenkes 47/2018 Pasal 3 (gangguan pernapasan), NHS *Shortness of breath* |
+| `severe_chest_pain` | Nyeri dada hebat atau dada terasa berat | NHS *Shortness of breath* (dada terasa berat, nyeri menjalar ke lengan, punggung, leher, atau rahang) |
+| `heavy_blood_cough` | Batuk darah banyak | NHS *Coughing up blood* (lebih dari beberapa bercak atau garis darah) |
+| `confusion_or_fainting` | Bingung mendadak atau pingsan | NHS *Shortness of breath* (bingung mendadak), Permenkes 47/2018 Pasal 3 (penurunan kesadaran) |
+
+Sumber: [Permenkes 47/2018](https://keslan.kemkes.go.id/unduhan/fileunduhan_1661490033_323814.pdf), [NHS Shortness of breath](https://www.nhs.uk/symptoms/shortness-of-breath), [NHS Coughing up blood](https://www.nhs.uk/symptoms/coughing-up-blood), dan [layanan 119 Kemenkes](https://www.kemkes.go.id/id/layanan-119-terobosan-baru-layanan-kegawatdaruratan-medik-di-indonesia).
+
+Daftar ini belum lengkap dan belum ditinjau tenaga medis.
+
 Sistem tidak memberikan resep, dosis, instruksi menghentikan pengobatan, atau keputusan klinis mandiri. Ketidaksepakatan dua lintasan adalah alasan untuk klarifikasi atau abstention, bukan klaim bahwa diagnosis awal salah.
 
 ## Korpus pengetahuan
