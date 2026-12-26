@@ -10,9 +10,9 @@ Direktori ini menyimpan data lokal dan metadata eksperimen. Jangan memasukkan da
 | `interim/` | Hasil pembersihan sementara dan cache | Diabaikan |
 | `processed/` | Fitur atau batch siap latih | Diabaikan |
 | `manifests/` | Dataset card, lisensi, checksum, dan lineage | Dapat dilacak |
-| `splits/` | Daftar ID train/calibration/test pada tingkat kasus | Dapat dilacak jika aman |
+| `splits/` | Manifest partisi, checksum sumber, peran split, dan aturan case ID | Dapat dilacak jika aman |
 | `vignettes/` | Vignette lokal sintetis/deidentified | Dapat dilacak setelah review |
 
 Simpan data mentah sebagai read-only dan turunkan data interim/processed melalui pipeline yang dapat direproduksi. Split manifest harus menyebut versi dataset, unit pemisahan, seed, dan waktu pembuatan. Calibration tidak dipakai untuk seleksi model akhir; test tidak dipakai untuk pelatihan atau penyetelan.
 
-DDXPlus dibatasi pada interpretasi proof-of-concept 49 patologi. MIMIC-CDM memerlukan credentialing dan pemeriksaan lisensi sebelum diunduh. Lihat `../docs/data-and-safety.md` untuk aturan lengkap.
+DDXPlus dibatasi pada interpretasi proof-of-concept 49 patologi. Rilis English v2 tersedia dengan lisensi CC BY 4.0; sumber, checksum, dan atribusi tercatat pada `manifests/ddxplus.dataset-card.yaml` serta `manifests/ddxplus.inventory.json`. Gunakan `dxclinic-data download`, `inventory`, dan `prepare` dari root repository untuk mengulang pipeline. MIMIC-CDM memerlukan credentialing dan pemeriksaan lisensi sebelum diunduh. Lihat `../docs/data-and-safety.md` untuk aturan lengkap.

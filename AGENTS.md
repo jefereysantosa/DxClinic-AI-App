@@ -23,6 +23,7 @@ Proposal final “Proposal Project ALP AI App DxClinic - Group 8” adalah acuan
 python -m ruff check backend ai
 python -m ruff format --check backend ai
 python -m compileall -q backend/app ai/src
+dxclinic-data check-config
 cd apps/mobile && flutter analyze
 ```
 

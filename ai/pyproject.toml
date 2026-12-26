@@ -12,6 +12,7 @@ dependencies = [
     "joblib>=1.4,<2.0",
     "numpy>=1.26,<3.0",
     "pyyaml>=6.0,<7.0",
+    "scipy>=1.12,<2.0",
     "scikit-learn>=1.5,<2.0",
 ]
 
@@ -26,6 +27,9 @@ boosting = [
 dev = [
     "ruff>=0.8,<1.0",
 ]
+
+[project.scripts]
+dxclinic-data = "dxclinic_ai.data.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -64,10 +64,14 @@ Pada emulator Android, gunakan `http://10.0.2.2:8000/api/v1` sebagai base URL. P
 Gunakan Python environment yang sama setelah backend terpasang:
 
 ```bash
-python -m pip install -e "./ai[dev]"
+python -m pip install -e "./ai[data,dev]"
+dxclinic-data check-config
+dxclinic-data download
+dxclinic-data inventory
+dxclinic-data prepare
 ```
 
-Dependensi opsional untuk data besar dan gradient boosting tersedia melalui extra `data` dan `boosting`. Unduhan DDXPlus/MIMIC-CDM tidak diotomatisasi; akses, lisensi, dan credentialing harus diselesaikan terlebih dahulu.
+`download` memverifikasi file yang sudah ada sebelum mengunduh ulang. Dataset dan hasil preprocessing tetap lokal serta diabaikan Git; inventory dan split manifest dapat dilacak. Dependensi gradient boosting tersedia melalui extra `boosting`. MIMIC-CDM tidak diunduh otomatis karena memerlukan credentialing PhysioNet.
 
 ## Alur kerja tim
 

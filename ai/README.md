@@ -26,10 +26,36 @@ ai/
 Dari root repository dengan Python environment aktif:
 
 ```bash
-python -m pip install -e "./ai[dev]"
-# Tambahkan sesuai kebutuhan:
-python -m pip install -e "./ai[data,boosting]"
+python -m pip install -e "./ai[data,dev]"
+# Tambahkan gradient boosting saat diperlukan:
+python -m pip install -e "./ai[data,boosting,dev]"
 ```
+
+## AI-0 dan AI-1: DDXPlus
+
+Rilis yang digunakan adalah **DDXPlus English v2** dari Figshare dengan lisensi **CC BY 4.0**. Sumber resmi dan checksum setiap file dipin pada `configs/data/ddxplus.yaml`.
+
+Jalankan dari root repository:
+
+```bash
+dxclinic-data check-config  # Validasi konfigurasi tanpa dataset
+dxclinic-data download      # Unduh file yang belum ada dan verifikasi MD5
+dxclinic-data verify        # Hitung ulang MD5/SHA-256 file lokal
+dxclinic-data inventory     # Tulis inventory dan split manifest
+dxclinic-data prepare       # Bangun sparse features dan labels
+```
+
+Partisi resmi dipetakan sebagai `train → train`, `validate → calibration`, dan `test → test`. Rilis ini berisi **1.292.579 kasus**: 1.025.602 train, 132.448 calibration, dan 134.529 test. Case ID dibentuk dari nama partisi dan nomor baris sumber. Calibration tidak boleh dipakai untuk model selection; test dikunci oleh `configs/evaluation/protocol.yaml` sampai parameter numerik dan persetujuan keselamatan ditetapkan.
+
+Preprocessing membaca ZIP secara streaming dalam batch, memvalidasi evidence/pathology/differential, membangun vocabulary dari metadata resmi, serta menghasilkan:
+
+- `features_{partition}.npz`: sparse CSR matrix berisi multi-hot evidence, `AGE/100`, dan one-hot sex.
+- `arrays_{partition}.npz`: case ID, label, label index, initial evidence, dan differential.
+- `feature_vocabulary.json`: urutan fitur dan label yang deterministik.
+- `metadata_{partition}.json`: jumlah kasus, distribusi label, statistik umur, dan checksum output.
+- `preprocessing-manifest.json`: cache key berdasarkan konfigurasi dan SHA-256 seluruh sumber.
+
+Dataset mentah dan output preprocessing diabaikan Git. Inventory di `data/manifests` serta split manifest di `data/splits` merupakan artefak reproduksibilitas yang dapat dilacak. Jalankan `dxclinic-data prepare --force` hanya jika ingin memproses ulang cache yang masih valid.
 
 ## Aturan eksperimen
 
@@ -41,4 +67,4 @@ python -m pip install -e "./ai[data,boosting]"
 - Probabilitas dipelajari dari data atau elisitasi ahli yang terdokumentasi, bukan dari teks pedoman.
 - Untuk data besar, gunakan sparse feature representation, caching hasil ekstraksi, batch processing, dan learning curve untuk menilai manfaat penambahan data.
 
-File konfigurasi saat ini adalah template awal. Isi versi dataset/artefak dan parameter final sebelum eksperimen dijalankan; jangan menganggap konfigurasi tersebut sebagai hasil pelatihan.
+Parameter numerik untuk conformal, active learning, dan ambang keselamatan masih menunggu persetujuan tim/reviewer. Kondisi ini sengaja mengunci final test evaluation; konfigurasi preprocessing bukan hasil pelatihan model.

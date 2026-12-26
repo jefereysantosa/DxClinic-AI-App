@@ -12,8 +12,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Install backend and tooling
-        run: python -m pip install -e "./backend[dev]"
+      - name: Install backend, learning core, and tooling
+        run: python -m pip install -e "./backend[dev]" -e "./ai[data,dev]"
+      - name: Validate AI-0 configuration
+        run: dxclinic-data check-config
       - name: Lint Python
         run: python -m ruff check backend ai
       - name: Check Python formatting

@@ -1,0 +1,42 @@
+dataset: DDXPlus
+language: en
+source_version: 2
+source_doi: 10.6084/m9.figshare.22687585.v2
+strategy: official_partitions
+unit: case
+seed: 2026
+created_at: '2026-12-26T05:47:51.759067+00:00'
+counts_pending_preprocessing: false
+total_case_count: 1292579
+case_id:
+  source: partition_and_source_row_number
+  format: '{partition}:{row_index:08d}'
+  numbering: zero_based
+rules:
+  calibration_for_model_selection: false
+  test_for_training_or_tuning: false
+partitions:
+  train:
+    source_file: release_train_patients.zip
+    source_partition: train
+    role: fit_models_and_internal_validation_only
+    source_md5: f75a78420ccb061951daa4db2d62139b
+    source_sha256: 174ae1d56f36a15b7144838ecd214e1e1748a5369fc90c559529b6dc6ecfb218
+    archive_member: release_train_patients
+    case_count: 1025602
+  calibration:
+    source_file: release_validate_patients.zip
+    source_partition: validate
+    role: probability_calibration_and_conformal_threshold_only
+    source_md5: e4db88e9082f18410de6fd0cb7e74d18
+    source_sha256: 625a96855becf0efe5da339fd3d440aa99597d48f784957a97dacc3fceaa7e40
+    archive_member: release_validate_patients
+    case_count: 132448
+  test:
+    source_file: release_test_patients.zip
+    source_partition: test
+    role: final_evaluation_after_protocol_unlock_only
+    source_md5: 6fd53d331cf19ed4439bf4f46b92ee94
+    source_sha256: ad3bb981f3453fd7abffb35cc595a1c02197e409c581bff97c1265c33eb00d23
+    archive_member: release_test_patients
+    case_count: 134529

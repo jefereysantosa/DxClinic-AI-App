@@ -1,0 +1,113 @@
+{
+  "counts": {
+    "case_count": 1292579,
+    "condition_count": 49,
+    "evidence_count": 223,
+    "partition_case_counts": {
+      "calibration": 132448,
+      "test": 134529,
+      "train": 1025602
+    }
+  },
+  "created_at": "2026-12-26T05:47:51.759067+00:00",
+  "dataset": "DDXPlus",
+  "files": [
+    {
+      "download_url": "https://ndownloader.figshare.com/files/40278013",
+      "file_id": 40278013,
+      "md5_actual": "0660962abe0bbf99e1fb77188c253597",
+      "md5_expected": "0660962abe0bbf99e1fb77188c253597",
+      "name": "release_evidences.json",
+      "sha256": "281c78b044ae60514e28ecc9052d08a8225dd3e2db3f00f8788b99c47b05e0c0",
+      "size_bytes": 120263
+    },
+    {
+      "download_url": "https://ndownloader.figshare.com/files/62561569",
+      "file_id": 62561569,
+      "md5_actual": "a992eadcff3099dd72e1820fbd2115aa",
+      "md5_expected": "a992eadcff3099dd72e1820fbd2115aa",
+      "name": "release_conditions.json",
+      "sha256": "56edf4682d8e86a4209fc3a33932e50ce03d1cc1fecc326c26d5ef8fa5c24890",
+      "size_bytes": 20889
+    },
+    {
+      "archive": {
+        "compressed_size_bytes": 140923588,
+        "header": [
+          "AGE",
+          "DIFFERENTIAL_DIAGNOSIS",
+          "SEX",
+          "PATHOLOGY",
+          "EVIDENCES",
+          "INITIAL_EVIDENCE"
+        ],
+        "member": "release_train_patients",
+        "uncompressed_size_bytes": 670584506
+      },
+      "download_url": "https://ndownloader.figshare.com/files/40278019",
+      "file_id": 40278019,
+      "md5_actual": "f75a78420ccb061951daa4db2d62139b",
+      "md5_expected": "f75a78420ccb061951daa4db2d62139b",
+      "name": "release_train_patients.zip",
+      "sha256": "174ae1d56f36a15b7144838ecd214e1e1748a5369fc90c559529b6dc6ecfb218",
+      "size_bytes": 140923730
+    },
+    {
+      "archive": {
+        "compressed_size_bytes": 18705905,
+        "header": [
+          "AGE",
+          "DIFFERENTIAL_DIAGNOSIS",
+          "SEX",
+          "PATHOLOGY",
+          "EVIDENCES",
+          "INITIAL_EVIDENCE"
+        ],
+        "member": "release_validate_patients",
+        "uncompressed_size_bytes": 87371169
+      },
+      "download_url": "https://ndownloader.figshare.com/files/40278022",
+      "file_id": 40278022,
+      "md5_actual": "e4db88e9082f18410de6fd0cb7e74d18",
+      "md5_expected": "e4db88e9082f18410de6fd0cb7e74d18",
+      "name": "release_validate_patients.zip",
+      "sha256": "625a96855becf0efe5da339fd3d440aa99597d48f784957a97dacc3fceaa7e40",
+      "size_bytes": 18706053
+    },
+    {
+      "archive": {
+        "compressed_size_bytes": 18986103,
+        "header": [
+          "AGE",
+          "DIFFERENTIAL_DIAGNOSIS",
+          "SEX",
+          "PATHOLOGY",
+          "EVIDENCES",
+          "INITIAL_EVIDENCE"
+        ],
+        "member": "release_test_patients",
+        "uncompressed_size_bytes": 88582473
+      },
+      "download_url": "https://ndownloader.figshare.com/files/40278016",
+      "file_id": 40278016,
+      "md5_actual": "6fd53d331cf19ed4439bf4f46b92ee94",
+      "md5_expected": "6fd53d331cf19ed4439bf4f46b92ee94",
+      "name": "release_test_patients.zip",
+      "sha256": "ad3bb981f3453fd7abffb35cc595a1c02197e409c581bff97c1265c33eb00d23",
+      "size_bytes": 18986243
+    }
+  ],
+  "source": {
+    "accessed_at": "2026-12-26",
+    "api_url": "https://api.figshare.com/v2/articles/22687585",
+    "article_id": 22687585,
+    "article_url": "https://figshare.com/articles/dataset/DDXPlus_Dataset_English_/22687585",
+    "citation": "Fansi Tchango et al. (2023). DDXPlus Dataset (English). figshare.",
+    "doi": "10.6084/m9.figshare.22687585.v2",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "repository_url": "https://github.com/mila-iqia/ddxplus",
+    "version": 2
+  },
+  "status": "verified"
+}

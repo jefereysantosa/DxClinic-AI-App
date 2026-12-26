@@ -25,6 +25,8 @@ Evaluasi menguji manfaat dual-pass diagnostic reflection, kualitas active questi
 
 Gunakan split yang sama, catat versi model/prompt, dan bekukan korpus retrieval selama evaluasi. Neural classifier hanya dipertahankan jika peningkatan validation membenarkan kompleksitasnya.
 
+Implementasi AI-0 menggunakan DDXPlus English v2: partisi resmi `train` menjadi training, `validate` menjadi calibration, dan `test` menjadi held-out test. Model selection hanya menggunakan train/internal validation. Protokol mesin-baca di `ai/configs/evaluation/protocol.yaml` mengunci test sampai parameter conformal, active learning, ambang keselamatan, split manifest, dan versi eksperimen ditetapkan serta disetujui. Nilai numerik tidak boleh diisi secara arbitrer untuk sekadar membuka test.
+
 ## Metrik
 
 - Diferensial: top-1/top-k recall, macro-F1, Brier score, dan efisiensi komputasi.

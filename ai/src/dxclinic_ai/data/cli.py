@@ -1,0 +1,86 @@
+import argparse
+from pathlib import Path
+
+from dxclinic_ai.data.config import DataConfig, load_yaml
+from dxclinic_ai.data.preprocessing import prepare_dataset
+from dxclinic_ai.data.source import build_inventory, download_dataset, verify_raw_files
+from dxclinic_ai.evaluation.protocol import (
+    pending_test_requirements,
+    validate_development_protocol,
+)
+
+
+def _config(args: argparse.Namespace) -> DataConfig:
+    config = DataConfig(args.config, args.root)
+    config.validate()
+    return config
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Reproducible DDXPlus data pipeline")
+    parser.add_argument("--root", type=Path, default=Path.cwd())
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=Path("ai/configs/data/ddxplus.yaml"),
+    )
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    download = subparsers.add_parser("download", help="Download and verify raw source files")
+    download.add_argument("--file", action="append", dest="files")
+    download.add_argument("--force", action="store_true")
+
+    subparsers.add_parser("verify", help="Verify raw files without modifying them")
+    subparsers.add_parser("inventory", help="Create source and split manifests")
+
+    prepare = subparsers.add_parser("prepare", help="Build sparse features and labels")
+    prepare.add_argument("--force", action="store_true")
+
+    subparsers.add_parser("check-config", help="Validate configs without requiring raw data")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    config = _config(args)
+
+    if args.command == "download":
+        selected = set(args.files) if args.files else None
+        records = download_dataset(config, selected, args.force)
+        print(f"Verified {len(records)} downloaded files")
+        return 0
+
+    if args.command == "verify":
+        records = verify_raw_files(config)
+        for record in records:
+            print(f"{record['name']}: sha256={record['sha256']}")
+        return 0
+
+    if args.command == "inventory":
+        inventory = build_inventory(config)
+        print(f"Inventory: {config.inventory_path}")
+        print(f"Split manifest: {config.split_manifest_path}")
+        print(f"Verified counts: {inventory['counts']}")
+        return 0
+
+    if args.command == "prepare":
+        manifest = prepare_dataset(config, args.force)
+        print(f"Preprocessing status: {manifest['status']}")
+        print(f"Total cases: {manifest['total_case_count']}")
+        return 0
+
+    if args.command == "check-config":
+        protocol = load_yaml(config.protocol_path)
+        validate_development_protocol(protocol)
+        pending = pending_test_requirements(protocol)
+        print("Dataset and development protocol configs are valid")
+        print("Test evaluation remains locked pending: " + ", ".join(pending))
+        return 0
+
+    parser.error(f"Unknown command: {args.command}")
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

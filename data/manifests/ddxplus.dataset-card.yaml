@@ -1,21 +1,30 @@
 dataset:
   name: DDXPlus
-  status: draft_pending_inventory_and_license_review
+  status: verified_and_preprocessed
   role: primary_synthetic_development_dataset
-  approximate_case_count: 1300000
+  language: en
+  case_count: 1292579
   synthetic: true
-  citation_doi: https://doi.org/10.52202/068431-2270
-  version: null
-  checksum_sha256: null
-  license: pending_verification
+  version: 2
+  paper_doi: https://doi.org/10.52202/068431-2270
+  dataset_doi: https://doi.org/10.6084/m9.figshare.22687585.v2
+  source_repository: https://github.com/mila-iqia/ddxplus
+  source_article: https://figshare.com/articles/dataset/DDXPlus_Dataset_English_/22687585
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  citation: Fansi Tchango et al. (2023). DDXPlus Dataset (English). figshare.
   local_path: data/raw/ddxplus
+  checksum_manifest: data/manifests/ddxplus.inventory.json
 fields:
-  - symptoms
-  - antecedents
+  - age
+  - sex
+  - symptoms_and_antecedents
+  - initial_evidence
   - ground_truth_pathology
   - differentials
 scope:
   pathology_count: 49
+  evidence_count: 223
   associated_findings:
     - cough
     - sore_throat
@@ -32,19 +41,39 @@ provenance_and_limitations:
   interpretation: technical_feasibility_on_synthetic_distribution_only
 split_policy:
   unit: case
+  strategy: official_partitions
   manifest: data/splits/ddxplus-v1.yaml
+  case_id_source: partition_and_source_row_number
   partitions:
-    train: learn_symptom_and_diagnosis_relationships
-    calibration: probability_calibration_and_conformal_threshold
-    test: held_out_evaluation
+    train:
+      source_file: release_train_patients.zip
+      case_count: 1025602
+      role: fit_models_and_internal_validation_only
+    calibration:
+      source_file: release_validate_patients.zip
+      case_count: 132448
+      role: probability_calibration_and_conformal_threshold_only
+    test:
+      source_file: release_test_patients.zip
+      case_count: 134529
+      role: final_evaluation_after_protocol_unlock_only
   calibration_for_final_model_selection: false
   test_for_training_or_tuning: false
+preprocessing:
+  pipeline_version: 1
+  status: complete
+  sparse_format: csr_npz
+  feature_count: 975
+  feature_vocabulary_sha256: 22ee6f7e4db0ca3ec62ff66b483d97ec0fb4ec5f3776ac4883764cbe4a539ef4
+  processed_manifest: data/processed/ddxplus/preprocessing-manifest.json
 usage_boundaries:
   clinical_safety_claim_allowed: false
   automatic_generalization_to_indonesia_allowed: false
   automatic_generalization_beyond_49_pathologies_allowed: false
   real_world_effectiveness_claim_allowed: false
 review:
-  inventory_status: pending
-  license_status: pending
-  reviewer: null
+  inventory_status: verified
+  license_status: verified_official_metadata
+  source_checksum_status: verified
+  preprocessing_status: complete
+  team_reviewer: null

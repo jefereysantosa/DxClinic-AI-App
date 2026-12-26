@@ -13,6 +13,4 @@ selection_order:
   - computational_efficiency
 prefer_simpler_auditable_model_on_tie: true
 shared_split_manifest: data/splits/ddxplus-v1.yaml
-thresholds:
-  safety: null
-  calibration: null
+evaluation_protocol: ai/configs/evaluation/protocol.yaml

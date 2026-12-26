@@ -1,18 +1,114 @@
 dataset: DDXPlus
-status: pending_inventory
+status: source_verified
+language: en
 synthetic: true
 pathology_count: 49
+evidence_count: 223
 approximate_case_count: 1300000
 dataset_card: data/manifests/ddxplus.dataset-card.yaml
 task_environment: ai/configs/environment/ddxplus.yaml
+evaluation_protocol: ai/configs/evaluation/protocol.yaml
+source:
+  repository_url: https://github.com/mila-iqia/ddxplus
+  article_url: https://figshare.com/articles/dataset/DDXPlus_Dataset_English_/22687585
+  api_url: https://api.figshare.com/v2/articles/22687585
+  article_id: 22687585
+  version: 2
+  doi: 10.6084/m9.figshare.22687585.v2
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  citation: Fansi Tchango et al. (2023). DDXPlus Dataset (English). figshare.
+  accessed_at: "2026-12-26"
+files:
+  - name: release_evidences.json
+    file_id: 40278013
+    url: https://ndownloader.figshare.com/files/40278013
+    size_bytes: 120263
+    md5: 0660962abe0bbf99e1fb77188c253597
+  - name: release_conditions.json
+    file_id: 62561569
+    url: https://ndownloader.figshare.com/files/62561569
+    size_bytes: 20889
+    md5: a992eadcff3099dd72e1820fbd2115aa
+  - name: release_train_patients.zip
+    file_id: 40278019
+    url: https://ndownloader.figshare.com/files/40278019
+    size_bytes: 140923730
+    md5: f75a78420ccb061951daa4db2d62139b
+  - name: release_validate_patients.zip
+    file_id: 40278022
+    url: https://ndownloader.figshare.com/files/40278022
+    size_bytes: 18706053
+    md5: e4db88e9082f18410de6fd0cb7e74d18
+  - name: release_test_patients.zip
+    file_id: 40278016
+    url: https://ndownloader.figshare.com/files/40278016
+    size_bytes: 18986243
+    md5: 6fd53d331cf19ed4439bf4f46b92ee94
+storage:
+  raw_dir: data/raw/ddxplus
+  processed_dir: data/processed/ddxplus
+  inventory_manifest: data/manifests/ddxplus.inventory.json
+  split_manifest: data/splits/ddxplus-v1.yaml
+download:
+  chunk_size_bytes: 1048576
+  timeout_seconds: 60
 split:
+  strategy: official_partitions
   unit: case
   seed: 2026
   manifest: data/splits/ddxplus-v1.yaml
-  train_partition: train
-  calibration_partition: calibration
-  test_partition: test
+  case_id:
+    source: partition_and_source_row_number
+    format: "{partition}:{row_index:08d}"
+    numbering: zero_based
+  partitions:
+    train:
+      source_file: release_train_patients.zip
+      source_partition: train
+      role: fit_models_and_internal_validation_only
+    calibration:
+      source_file: release_validate_patients.zip
+      source_partition: validate
+      role: probability_calibration_and_conformal_threshold_only
+    test:
+      source_file: release_test_patients.zip
+      source_partition: test
+      role: final_evaluation_after_protocol_unlock_only
 rules:
   calibration_for_model_selection: false
   test_for_training_or_tuning: false
+preprocessing:
+  pipeline_version: 1
+  csv:
+    encoding: utf-8-sig
+    chunksize: 100000
+  columns:
+    age: AGE
+    sex: SEX
+    target: PATHOLOGY
+    evidences: EVIDENCES
+    initial_evidence: INITIAL_EVIDENCE
+    differential: DIFFERENTIAL_DIAGNOSIS
+  evidence:
+    list_parser: ast_literal_eval
+    value_separator: "_@_"
+    vocabulary_source: release_evidences.json
+    unknown_token_policy: error
+  features:
+    include_age: true
+    age_scale: 100.0
+    include_sex: true
+    sex_categories: [F, M]
+  output:
+    sparse_format: csr_npz
+    features_file: "features_{partition}.npz"
+    arrays_file: "arrays_{partition}.npz"
+    metadata_file: "metadata_{partition}.json"
+    vocabulary_file: feature_vocabulary.json
+    cache_manifest: preprocessing-manifest.json
+  cache:
+    enabled: true
+    include_source_sha256: true
+    include_config_sha256: true
 notes: Proof-of-concept only; no clinical safety or Indonesia generalization claim.

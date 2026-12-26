@@ -1,0 +1,72 @@
+protocol: ddxplus-evaluation-v1
+status: development_ready_test_locked
+seed: 2026
+dataset: DDXPlus
+split_manifest: data/splits/ddxplus-v1.yaml
+data_roles:
+  train: fit_models_and_internal_validation_only
+  calibration: probability_calibration_and_conformal_threshold_only
+  test: final_evaluation_after_protocol_unlock_only
+model_selection:
+  validation_source: train_only
+  calibration_for_model_selection: false
+  test_for_training_or_tuning: false
+  prefer_simpler_auditable_model_on_tie: true
+metrics:
+  differential:
+    - top_1_recall
+    - top_3_recall
+    - macro_f1
+    - brier_score
+    - computational_efficiency
+  dual_pass:
+    - accuracy_change
+    - rank_shift
+    - framing_sensitivity
+  active_questions:
+    - recall_per_question_count
+    - user_cost
+  uncertainty:
+    - coverage
+    - prediction_set_size
+    - selective_risk
+    - abstention_rate
+  safety:
+    - red_flag_sensitivity
+    - missed_emergency_rate
+  rag:
+    - evidence_faithfulness
+    - citation_accuracy
+    - unsupported_findings
+statistics:
+  confidence_level: 0.95
+  bootstrap_unit: case
+  paired_comparison: true
+conformal:
+  alpha: null
+active_learning:
+  disagreement_weight: null
+  red_flag_weight: null
+  epsilon: null
+safety_thresholds:
+  red_flag_sensitivity_min: null
+  missed_emergency_rate_max: null
+  calibration_error_max: null
+  selective_risk_max: null
+test_evaluation:
+  unlock: false
+  required_before_unlock:
+    - conformal.alpha
+    - active_learning.disagreement_weight
+    - active_learning.red_flag_weight
+    - active_learning.epsilon
+    - safety_thresholds.red_flag_sensitivity_min
+    - safety_thresholds.missed_emergency_rate_max
+    - safety_thresholds.calibration_error_max
+    - safety_thresholds.selective_risk_max
+  additional_conditions:
+    - split_manifest_verified
+    - baseline_pipeline_reproduced
+    - model_prompt_calibration_and_corpus_versions_frozen
+    - team_and_competent_safety_reviewer_approval
+notes: Numeric safety and acquisition parameters require explicit team approval before final test evaluation.
