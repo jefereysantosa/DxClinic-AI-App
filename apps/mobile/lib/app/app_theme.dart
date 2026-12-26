@@ -41,5 +41,37 @@ abstract final class AppTheme {
         fontWeight: FontWeight.w700,
       ),
     ),
+    // Kesalahan isian memakai warna tinta, karena merah hanya untuk tanda bahaya.
+    inputDecorationTheme: const InputDecorationTheme(
+      filled: true,
+      fillColor: AppColors.tealPale,
+      contentPadding: EdgeInsets.all(16),
+      helperStyle: TextStyle(color: AppColors.inkSecondary, fontSize: 14),
+      helperMaxLines: 3,
+      errorStyle: TextStyle(
+        color: AppColors.ink,
+        fontSize: 14,
+        fontWeight: FontWeight.w700,
+      ),
+      errorMaxLines: 3,
+      enabledBorder: _fieldBorder,
+      focusedBorder: _activeFieldBorder,
+      errorBorder: _activeFieldBorder,
+      focusedErrorBorder: _activeFieldBorder,
+      disabledBorder: UnderlineInputBorder(
+        borderRadius: BorderRadius.zero,
+        borderSide: BorderSide(color: AppColors.tealSoft, width: 2),
+      ),
+    ),
+  );
+
+  static const _fieldBorder = UnderlineInputBorder(
+    borderRadius: BorderRadius.zero,
+    borderSide: BorderSide(color: AppColors.teal, width: 2),
+  );
+
+  static const _activeFieldBorder = UnderlineInputBorder(
+    borderRadius: BorderRadius.zero,
+    borderSide: BorderSide(color: AppColors.ink, width: 3),
   );
 }
