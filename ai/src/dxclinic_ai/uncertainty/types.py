@@ -42,6 +42,8 @@ class OODAssessment:
     score: float
     threshold: float
     is_out_of_distribution: bool
+    model_version: str | None = None
+    calibration_version: str | None = None
 
     def __post_init__(self) -> None:
         if not math.isfinite(self.score) or not math.isfinite(self.threshold):
@@ -56,11 +58,16 @@ class OODAssessment:
         return "out_of_distribution" if self.is_out_of_distribution else "in_distribution"
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        result = {
             "score": self.score,
             "threshold": self.threshold,
             "status": self.status,
         }
+        if self.model_version is not None:
+            result["model_version"] = self.model_version
+        if self.calibration_version is not None:
+            result["calibration_version"] = self.calibration_version
+        return result
 
 
 @dataclass(frozen=True)

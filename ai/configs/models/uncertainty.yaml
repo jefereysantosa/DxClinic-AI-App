@@ -1,6 +1,7 @@
 model_name: uncertainty-v1
-training_pipeline_version: 5
+training_pipeline_version: 6
 seed: 2026
+gate_model_name: uncertainty-gate-v1
 dataset_config: ai/configs/data/ddxplus.yaml
 baseline_model_manifest: data/manifests/model-versions/naive-bayes-v1.json
 dual_pass_active_manifest: data/manifests/model-versions/dual-pass-active-v1.json
@@ -30,4 +31,6 @@ training:
   manifest_path: data/manifests/model-versions/uncertainty-v1.json
   ood_artifact_dir: artifacts/models/ood-v1
   ood_manifest_path: data/manifests/model-versions/ood-v1.json
-notes: AI-4c implements latent OOD detection with a 0.95 calibration-score threshold.
+  gate_artifact_dir: artifacts/models/uncertainty-gate-v1
+  gate_manifest_path: data/manifests/model-versions/uncertainty-gate-v1.json
+notes: AI-4d combines split-conformal and OOD assessments through a deterministic abstention gate.

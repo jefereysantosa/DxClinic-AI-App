@@ -1,0 +1,89 @@
+{
+  "artifacts": {
+    "development_uncertainty_gate": {
+      "path": "artifacts/models/uncertainty-gate-v1/development_uncertainty_gate.joblib",
+      "sha256": "e6c071b658f7e13efab3cb830f8cdc799b8c3956bf719fdb59de0d18dea66a55",
+      "size_bytes": 269269
+    },
+    "metrics": {
+      "path": "artifacts/models/uncertainty-gate-v1/metrics.json",
+      "sha256": "2086f039ccbf8fa1088075e8960e7024b54955c2fea78a5c0b4288fe57135164",
+      "size_bytes": 1354
+    },
+    "uncertainty_gate": {
+      "path": "artifacts/models/uncertainty-gate-v1/uncertainty_gate.joblib",
+      "sha256": "0ec9c200c0dea94f1bdf7f286e25166b91c25cdea548b1df7c1ad05ffa2eb782",
+      "size_bytes": 269259
+    }
+  },
+  "calibration_fit_diagnostics": {
+    "abstention_rate": 0.1493718289441894,
+    "abstention_reason_counts": {
+      "empty_prediction_set": 13161,
+      "out_of_distribution": 6623
+    },
+    "alpha": 0.1,
+    "case_count": 132448,
+    "coverage": 0.9000135902391883,
+    "empty_prediction_set_rate": 0.09998640976081179,
+    "max_prediction_set_size": 1,
+    "mean_prediction_set_size": 0.9000135902391883,
+    "ood_warning_rate": 0.0500045300797294,
+    "selective_risk": {
+      "abstention_rate": 0.1493718289441894,
+      "coverage": 0.8506281710558106,
+      "covered_case_count": 112664,
+      "top_1_error": 0.0
+    },
+    "target_coverage": 0.9
+  },
+  "created_at": "2026-12-26T15:55:24.240863+00:00",
+  "data_lineage": {
+    "baseline_training_cache_key": "772d68c5667421254ab4118a3a8fb3c1810e5c4841f1a3be5aef4d8a32702960",
+    "conformal_training_cache_key": "6cf94565439646b45363522cff57925c8a63491e08078b848476cc163a8d3355",
+    "dataset": "DDXPlus",
+    "ood_training_cache_key": "cb46a31c5acee43ddafe77fed88a8781ddd7773aebbdc6014d04f6db9ba77f08",
+    "preprocessing_cache_key": "b0ffb550911b391599f9c86375b215152069ee375d61c29e7e23b86f8a373c2f"
+  },
+  "development_audit": {
+    "abstention_rate": 0.14908055615140112,
+    "abstention_reason_counts": {
+      "empty_prediction_set": 5113,
+      "out_of_distribution": 2532
+    },
+    "alpha": 0.1,
+    "case_count": 51281,
+    "coverage": 0.8996899436438447,
+    "empty_prediction_set_rate": 0.1003100563561553,
+    "max_prediction_set_size": 1,
+    "mean_prediction_set_size": 0.8996899436438447,
+    "ood_warning_rate": 0.049375012187749846,
+    "selective_risk": {
+      "abstention_rate": 0.14908055615140112,
+      "coverage": 0.8509194438485989,
+      "covered_case_count": 43636,
+      "top_1_error": 0.0
+    },
+    "target_coverage": 0.9
+  },
+  "evaluation_protocol": {
+    "final_test_status": "locked",
+    "path": "ai/configs/evaluation/protocol.yaml",
+    "sha256": "6d57c00251e8724b6c7937c302448486b194f202136723e822bd8cb1a3d2fac4"
+  },
+  "limitations": [
+    "Development metrics use the train-only audit split shared by conformal and OOD.",
+    "Official calibration diagnostics use cases that formed conformal and OOD thresholds and are not independent estimates.",
+    "No held-out test evaluation was performed."
+  ],
+  "model_name": "uncertainty-gate-v1",
+  "model_type": "conformal_and_ood_abstention_gate",
+  "status": "development_uncertainty_gate_complete",
+  "training_cache_key": "87c22672d8dff2f293c502d057783ff5640d4dfb88ff9b13805b531cbc91074e",
+  "training_config": {
+    "abstain_on_empty_prediction_set": true,
+    "abstain_on_ood": true,
+    "path": "ai/configs/models/uncertainty.yaml",
+    "sha256": "b29b7ec57d8c3bf2fd0ed441630bb05255bcc9270400ebd814517977920334b8"
+  }
+}

@@ -1,4 +1,4 @@
-status: ood_reproduced
+status: uncertainty_gate_reproduced
 candidates:
   - naive_bayes
   - bayesian_network
@@ -39,4 +39,11 @@ ood:
   in_distribution_warning_rate: 0.049375012187749846
   age_shift_warning_rate: 1.0
   evidence_shift_warning_rate: 1.0
+  final_test_status: locked
+uncertainty_gate:
+  model_name: uncertainty-gate-v1
+  manifest: data/manifests/model-versions/uncertainty-gate-v1.json
+  development_status: reproduced
+  development_coverage: 0.8996899436438447
+  development_abstention_rate: 0.14908055615140112
   final_test_status: locked

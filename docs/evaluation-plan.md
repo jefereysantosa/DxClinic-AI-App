@@ -93,6 +93,21 @@ Latent-only detector gagal mendeteksi perubahan pola evidence; raw-feature dista
 
 Model dan metrik identik byte-for-byte setelah training ulang. Detail detector tersedia di `data/manifests/model-versions/ood-v1.json`. Held-out test belum dijalankan.
 
+## Hasil abstention gate AI-4d
+
+Gate mengevaluasi OOD sebelum membentuk prediction set. Jika OOD dan empty set terjadi bersamaan, alasan abstain yang dicatat adalah `out_of_distribution`; `empty_prediction_set` digunakan bila OOD bukan penyebab.
+
+| Metrik | Development audit | Official calibration diagnostics |
+| --- | ---: | ---: |
+| Coverage | 0.899690 | 0.900014 |
+| OOD warning rate | 0.049375 | 0.050005 |
+| Abstention rate | 0.149081 | 0.149372 |
+| Selective risk pada covered cases | 0.0 | 0.0 |
+
+Development audit menggunakan 51.281 kasus train-only dan menghasilkan 5.113 abstain akibat empty prediction set serta 2.532 akibat OOD. Official calibration menghasilkan 13.161 dan 6.623 abstain untuk alasan yang sama. Angka official adalah diagnostik pada kasus yang juga membentuk threshold dan bukan estimasi independen. Selective risk nol pada covered cases tidak membuktikan keamanan klinis.
+
+Gate dan metrik identik byte-for-byte setelah training ulang. Detail hasil tersedia di `data/manifests/model-versions/uncertainty-gate-v1.json`. Held-out test belum dijalankan.
+
 ## Parameter awal yang ditetapkan
 
 Parameter berikut disetujui koordinator pada 2026-12-26 untuk proof-of-concept pada data sintetis. Nilai ini merupakan acceptance criteria yang dapat menghasilkan kegagalan evaluasi, bukan klaim bahwa sistem telah memenuhi keselamatan klinis.

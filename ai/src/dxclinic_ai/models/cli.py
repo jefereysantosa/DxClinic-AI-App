@@ -3,6 +3,7 @@ from pathlib import Path
 
 from dxclinic_ai.models.conformal_training import run_conformal_training
 from dxclinic_ai.models.dual_pass_training import run_dual_pass_active_training
+from dxclinic_ai.models.gate_training import run_uncertainty_gate_training
 from dxclinic_ai.models.ood_training import run_ood_training
 from dxclinic_ai.models.training import run_naive_bayes_training
 
@@ -13,7 +14,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--config", type=Path)
     parser.add_argument(
         "--model",
-        choices=["naive-bayes", "dual-pass-active", "conformal", "ood"],
+        choices=["naive-bayes", "dual-pass-active", "conformal", "ood", "uncertainty-gate"],
         default="naive-bayes",
     )
     parser.add_argument("--force", action="store_true", help="Retrain even if artifacts are valid")
@@ -59,6 +60,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Age-shift warning rate: {age_shift['warning_rate']:.6f}")
         print(f"Evidence-shift warning rate: {evidence_shift['warning_rate']:.6f}")
         print(f"OOD threshold: {development['threshold']:.6f}")
+    elif args.model == "uncertainty-gate":
+        config = args.config or Path("ai/configs/models/uncertainty.yaml")
+        manifest = run_uncertainty_gate_training(config, args.root, args.force)
+        metrics = manifest["development_audit"]
+        print(f"Development coverage: {metrics['coverage']:.6f}")
+        print(f"OOD warning rate: {metrics['ood_warning_rate']:.6f}")
+        print(f"Abstention rate: {metrics['abstention_rate']:.6f}")
+        print(f"Selective risk: {metrics['selective_risk']['top_1_error']}")
     else:
         raise ValueError(f"Unsupported model: {args.model}")
     print(f"Model status: {manifest['status']}")

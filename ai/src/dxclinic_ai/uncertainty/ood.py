@@ -115,6 +115,8 @@ class LatentOODDetector:
                 score=float(score),
                 threshold=self.threshold,
                 is_out_of_distribution=bool(score >= self.threshold),
+                model_version=self.model_version,
+                calibration_version=self.calibration_version,
             )
             for score in scores
         ]

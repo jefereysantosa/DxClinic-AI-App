@@ -173,6 +173,31 @@ Latent-only detector sebelumnya gagal mendeteksi perubahan pola evidence. Penamb
 
 Artefak berada di `artifacts/models/ood-v1/`, dan manifest terlacak di `data/manifests/model-versions/ood-v1.json`. Model serta metrik identik byte-for-byte setelah training ulang. Official calibration diagnostics bukan evaluasi OOD independen dan held-out test tetap terkunci.
 
+## AI-4d: abstention gate
+
+`UncertaintyGate` di `src/dxclinic_ai/uncertainty/gate.py` mengevaluasi OOD terlebih dahulu, lalu membentuk prediction set. Alasan abstain diprioritaskan sebagai berikut:
+
+1. `out_of_distribution` bila OOD terdeteksi.
+2. `empty_prediction_set` bila OOD tidak menjadi penyebab dan tidak ada kandidat dalam prediction set.
+
+Gate menyimpan prediction set, skor/threshold OOD, alasan abstain, serta versi model dan calibration untuk setiap komponen. Selective risk dihitung hanya pada kasus yang tidak abstain.
+
+```bash
+dxclinic-train --model uncertainty-gate         # Gunakan cache jika valid
+dxclinic-train --model uncertainty-gate --force # Evaluasi ulang untuk reproduksi
+```
+
+| Metrik | Development audit | Official calibration diagnostics |
+| --- | ---: | ---: |
+| Coverage | 0.899690 | 0.900014 |
+| OOD warning rate | 0.049375 | 0.050005 |
+| Abstention rate | 0.149081 | 0.149372 |
+| Selective risk pada covered cases | 0.0 | 0.0 |
+
+Development menggunakan 51.281 kasus audit train-only. Official calibration diagnostics bukan estimasi independen karena kasus tersebut juga digunakan untuk membentuk threshold conformal dan OOD. Selective risk nol pada covered cases tidak boleh dianggap sebagai bukti keamanan klinis.
+
+Artefak berada di `artifacts/models/uncertainty-gate-v1/`, dan manifest terlacak di `data/manifests/model-versions/uncertainty-gate-v1.json`. Gate dan metrik identik byte-for-byte setelah training ulang. Held-out test tetap terkunci.
+
 ## Aturan eksperimen
 
 - Split dilakukan pada tingkat kasus dan manifest disimpan sebelum pelatihan.

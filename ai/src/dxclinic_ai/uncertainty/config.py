@@ -35,6 +35,9 @@ class UncertaintySettings:
     ood_artifact_dir: str
     ood_manifest_path: str
     scale_floor: float
+    gate_artifact_dir: str
+    gate_manifest_path: str
+    gate_model_name: str
 
 
 def load_uncertainty_settings(
@@ -121,4 +124,7 @@ def load_uncertainty_settings(
         ood_artifact_dir=config["training"]["ood_artifact_dir"],
         ood_manifest_path=config["training"]["ood_manifest_path"],
         scale_floor=scale_floor,
+        gate_artifact_dir=config["training"]["gate_artifact_dir"],
+        gate_manifest_path=config["training"]["gate_manifest_path"],
+        gate_model_name=config["gate_model_name"],
     )
