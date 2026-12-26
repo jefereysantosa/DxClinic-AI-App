@@ -1,16 +1,38 @@
 import 'package:material_ui/material_ui.dart';
 
+abstract final class AppColors {
+  static const Color teal = Color(0xFF006D77);
+  static const Color tealSoft = Color(0xFFA9DAD6);
+  static const Color tealPale = Color(0xFFDDEFED);
+  static const Color ink = Color(0xFF0E2A2E);
+  static const Color inkSecondary = Color(0xFF3F5A5E);
+  static const Color trackNeutral = Color(0xFF6F8A8D);
+
+  /// Hanya untuk tanda bahaya dan arahan ke IGD.
+  static const Color danger = Color(0xFFC5162E);
+}
+
 abstract final class AppTheme {
   static final ThemeData light = ThemeData(
     useMaterial3: true,
     colorScheme: ColorScheme.fromSeed(
-      seedColor: const Color(0xFF006D77),
-      brightness: Brightness.light,
+      seedColor: AppColors.teal,
+      primary: AppColors.teal,
+      onPrimary: Colors.white,
+      primaryContainer: AppColors.tealPale,
+      onPrimaryContainer: AppColors.ink,
+      secondaryContainer: AppColors.tealSoft,
+      onSecondaryContainer: AppColors.ink,
+      surface: Colors.white,
+      onSurface: AppColors.ink,
+      onSurfaceVariant: AppColors.inkSecondary,
+      outline: AppColors.trackNeutral,
+      error: AppColors.danger,
     ),
-    scaffoldBackgroundColor: const Color(0xFFF8FAFA),
+    scaffoldBackgroundColor: Colors.white,
     appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFFF8FAFA),
-      foregroundColor: Color(0xFF17324D),
+      backgroundColor: Colors.white,
+      foregroundColor: AppColors.ink,
       elevation: 0,
     ),
   );
