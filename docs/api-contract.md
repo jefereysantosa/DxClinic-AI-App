@@ -11,6 +11,7 @@ Semua request dan response menggunakan JSON kecuali unggahan pemeriksaan yang ko
 | Status | `code` | Arti |
 | --- | --- | --- |
 | `404` | `CASE_NOT_FOUND` | `case_id` tidak ada di server |
+| `404` | `QUESTION_NOT_FOUND` | `question_id` tidak ada pada kasus ini |
 | `409` | `INVALID_STATE` | Langkah dipanggil di luar urutannya |
 | `422` | `VALIDATION_ERROR` | Isian kurang atau tidak sesuai. `message` hanya menyebut nama field, bukan isinya |
 
@@ -127,6 +128,49 @@ Response `200`:
 
 Response `409` bila keluhan belum dikirim atau kasus berhenti karena tanda bahaya.
 
+### `POST /api/v1/cases/{case_id}/questions/next`
+
+Mengambil satu pertanyaan lanjutan. Tanpa body. Pertanyaan yang belum dijawab dikirim ulang, jadi aman dipanggil lagi setelah koneksi putus.
+
+Response `200`:
+
+```json
+{
+  "case_id": "7f9c2f0e-6a0b-4c53-9d0a-2f1f5f0c7a11",
+  "status": "question",
+  "question": {
+    "question_id": "c34d1f3a-52f0-4e0c-8a53-0f7a3f1f9b20",
+    "order_no": 1,
+    "feature_code": "E_50",
+    "text": "Apakah Anda berkeringat jauh lebih banyak dari biasanya?"
+  }
+}
+```
+
+- Bila pertanyaan sudah cukup, `question` berisi `null` dan status menjadi `analysis`.
+- Response `409` bila gejala belum dikonfirmasi.
+- Mengirim ulang keluhan atau gejala menghapus pertanyaan dan jawaban sebelumnya.
+- **Sementara pertanyaannya adalah tiga contoh berurutan.** Active learning menggantikannya, dengan batas lima pertanyaan sesuai `ai/configs/models/dual_pass_active.yaml`. Saat itu jawaban yang menunjukkan tanda bahaya juga harus mengubah status menjadi `safety_exit`.
+
+### `POST /api/v1/cases/{case_id}/questions/{question_id}/answer`
+
+Menyimpan jawaban `yes`, `no`, atau `unknown`. Jawaban yang dikirim ulang menggantikan jawaban sebelumnya.
+
+Request:
+
+```json
+{ "answer": "yes" }
+```
+
+Response `200`:
+
+```json
+{
+  "case_id": "7f9c2f0e-6a0b-4c53-9d0a-2f1f5f0c7a11",
+  "status": "question"
+}
+```
+
 ## Kontrak yang direncanakan
 
 Endpoint berikut adalah arah integrasi untuk pembagian kerja; implementasinya belum tersedia.
@@ -136,8 +180,6 @@ Endpoint berikut adalah arah integrasi untuk pembagian kerja; implementasinya be
 | `GET /api/v1/cases/{case_id}` | Membaca status alur dan data kasus yang diizinkan |
 | `POST /api/v1/cases/{case_id}/analysis-runs` | Menjalankan mode `blinded`, `anchored`, atau `full` dengan versi yang tercatat |
 | `GET /api/v1/cases/{case_id}/analysis-runs/{run_id}` | Membaca diferensial, bukti pendukung/penentang, delta skor, dan status gate |
-| `POST /api/v1/cases/{case_id}/questions/next` | Memilih pertanyaan berikutnya berdasarkan information gain, disagreement, red-flag relevance, dan cost |
-| `POST /api/v1/cases/{case_id}/questions/{question_id}/answer` | Menyimpan jawaban dan memperbarui state kasus secara sekuensial |
 | `GET /api/v1/cases/{case_id}/second-opinion-brief` | Mengambil laporan berbasis hasil dan sumber yang dapat ditelusuri |
 
 ## Prinsip response analisis

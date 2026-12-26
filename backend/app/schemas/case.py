@@ -20,7 +20,7 @@ class CaseCreate(BaseModel):
 
 class CaseState(BaseModel):
     case_id: UUID
-    status: Literal["intake", "review", "analysis", "safety_exit"]
+    status: Literal["intake", "review", "analysis", "question", "safety_exit"]
 
 
 class Finding(BaseModel):
@@ -62,3 +62,21 @@ class CaseIntake(BaseModel):
     initial_diagnosis_when: Annotated[str, Field(min_length=1, max_length=100)] | None = None
     # Wajib dikirim, agar kasus tidak bisa lanjut tanpa pemeriksaan tanda bahaya.
     red_flags: list[RedFlag]
+
+
+class Question(BaseModel):
+    question_id: UUID
+    order_no: int
+    feature_code: str
+    text: str
+
+
+class NextQuestion(CaseState):
+    question: Question | None
+
+
+Answer = Literal["yes", "no", "unknown"]
+
+
+class QuestionAnswer(BaseModel):
+    answer: Answer

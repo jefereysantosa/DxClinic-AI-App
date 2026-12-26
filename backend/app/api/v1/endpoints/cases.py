@@ -2,7 +2,15 @@ from uuid import UUID
 
 from fastapi import APIRouter, status
 
-from app.schemas.case import CaseCreate, CaseIntake, CaseState, ExtractionUpdate, IntakeResult
+from app.schemas.case import (
+    CaseCreate,
+    CaseIntake,
+    CaseState,
+    ExtractionUpdate,
+    IntakeResult,
+    NextQuestion,
+    QuestionAnswer,
+)
 from app.services import cases
 
 router = APIRouter()
@@ -21,3 +29,13 @@ def save_intake(case_id: UUID, intake: CaseIntake) -> IntakeResult:
 @router.put("/cases/{case_id}/extraction", response_model=CaseState)
 def confirm_findings(case_id: UUID, update: ExtractionUpdate) -> CaseState:
     return cases.confirm_findings(case_id, update.findings)
+
+
+@router.post("/cases/{case_id}/questions/next", response_model=NextQuestion)
+def next_question(case_id: UUID) -> NextQuestion:
+    return cases.next_question(case_id)
+
+
+@router.post("/cases/{case_id}/questions/{question_id}/answer", response_model=CaseState)
+def answer_question(case_id: UUID, question_id: UUID, body: QuestionAnswer) -> CaseState:
+    return cases.answer_question(case_id, question_id, body.answer)

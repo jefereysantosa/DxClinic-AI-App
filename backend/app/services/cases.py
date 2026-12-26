@@ -1,13 +1,24 @@
 from uuid import UUID, uuid4
 
 from app.core.errors import ApiError
-from app.schemas.case import CaseIntake, CaseState, Finding, IntakeResult
+from app.schemas.case import (
+    Answer,
+    CaseIntake,
+    CaseState,
+    Finding,
+    IntakeResult,
+    NextQuestion,
+    Question,
+)
 from app.services.extraction import sample_findings
+from app.services.question_selection import next_sample_question
 
 # shortcut: kasus hilang saat server berhenti, ganti dengan PostgreSQL saat model database dibuat.
 _cases: dict[UUID, CaseState] = {}
 _intakes: dict[UUID, CaseIntake] = {}
 _findings: dict[UUID, list[Finding]] = {}
+_questions: dict[UUID, list[Question]] = {}
+_answers: dict[UUID, dict[UUID, Answer]] = {}
 
 
 def create_case() -> CaseState:
@@ -22,18 +33,55 @@ def _get_case(case_id: UUID) -> CaseState:
     return _cases[case_id]
 
 
+def _clear_questions(case_id: UUID) -> None:
+    # Pertanyaan dipilih dari gejala, jadi harus diulang saat gejalanya berubah.
+    _questions[case_id] = []
+    _answers[case_id] = {}
+
+
 def save_intake(case_id: UUID, intake: CaseIntake) -> IntakeResult:
     _get_case(case_id)
     _intakes[case_id] = intake
     _findings[case_id] = [] if intake.red_flags else sample_findings()
+    _clear_questions(case_id)
     status = "safety_exit" if intake.red_flags else "review"
     _cases[case_id] = CaseState(case_id=case_id, status=status)
     return IntakeResult(case_id=case_id, status=status, findings=_findings[case_id])
 
 
 def confirm_findings(case_id: UUID, findings: list[Finding]) -> CaseState:
-    if _get_case(case_id).status not in ("review", "analysis"):
+    if _get_case(case_id).status not in ("review", "analysis", "question"):
         raise ApiError(409, "INVALID_STATE", "Keluhan dan tanda bahaya belum selesai diperiksa.")
     _findings[case_id] = findings
+    _clear_questions(case_id)
     _cases[case_id] = CaseState(case_id=case_id, status="analysis")
+    return _cases[case_id]
+
+
+def next_question(case_id: UUID) -> NextQuestion:
+    if _get_case(case_id).status not in ("analysis", "question"):
+        raise ApiError(409, "INVALID_STATE", "Gejala belum dikonfirmasi.")
+    asked = _questions[case_id]
+    if asked and asked[-1].question_id not in _answers[case_id]:
+        question = asked[-1]
+    else:
+        known = {item.feature_code for item in [*_findings[case_id], *asked]}
+        question = None
+        if selected := next_sample_question(known):
+            code, text = selected
+            question = Question(
+                question_id=uuid4(), order_no=len(asked) + 1, feature_code=code, text=text
+            )
+            asked.append(question)
+    status = "question" if question else "analysis"
+    _cases[case_id] = CaseState(case_id=case_id, status=status)
+    return NextQuestion(case_id=case_id, status=status, question=question)
+
+
+def answer_question(case_id: UUID, question_id: UUID, answer: Answer) -> CaseState:
+    _get_case(case_id)
+    if not any(item.question_id == question_id for item in _questions.get(case_id, [])):
+        raise ApiError(404, "QUESTION_NOT_FOUND", "Pertanyaan tidak ditemukan.")
+    _answers[case_id][question_id] = answer
+    _cases[case_id] = CaseState(case_id=case_id, status="question")
     return _cases[case_id]
