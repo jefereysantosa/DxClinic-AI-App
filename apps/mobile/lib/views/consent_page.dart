@@ -3,6 +3,7 @@ import 'package:dxclinic_mobile/services/case_service.dart';
 import 'package:dxclinic_mobile/viewmodels/consent_view_model.dart';
 import 'package:dxclinic_mobile/views/complaint_page.dart';
 import 'package:dxclinic_mobile/views/widgets/action_row.dart';
+import 'package:dxclinic_mobile/views/widgets/error_banner.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ConsentPage extends StatefulWidget {
@@ -33,7 +34,10 @@ class _ConsentPageState extends State<ConsentPage> {
     final clinicCase = await _viewModel.submit();
     if (clinicCase == null || !mounted) return;
     await Navigator.of(context).pushReplacement(
-      MaterialPageRoute<void>(builder: (_) => const ComplaintPage()),
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            ComplaintPage(clinicCase: clinicCase, service: widget.service),
+      ),
     );
   }
 
@@ -83,16 +87,7 @@ class _ConsentPageState extends State<ConsentPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (_viewModel.errorMessage case final message?)
-              Semantics(
-                liveRegion: true,
-                child: ColoredBox(
-                  color: AppColors.tealPale,
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Text(message, style: textTheme.bodyLarge),
-                  ),
-                ),
-              ),
+              ErrorBanner(message),
             Material(
               color: AppColors.teal,
               child: CheckboxListTile(
