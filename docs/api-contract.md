@@ -2,6 +2,17 @@
 
 Semua request dan response menggunakan JSON kecuali unggahan pemeriksaan yang kontraknya ditetapkan kemudian. Field waktu memakai ISO 8601 UTC, ID memakai UUID, dan error machine-readable menggunakan kode stabil.
 
+## Format error
+
+```json
+{ "error": { "code": "CASE_NOT_FOUND", "message": "Kasus tidak ditemukan." } }
+```
+
+| Status | `code` | Arti |
+| --- | --- | --- |
+| `404` | `CASE_NOT_FOUND` | `case_id` tidak ada di server |
+| `422` | `VALIDATION_ERROR` | Isian kurang atau tidak sesuai. `message` hanya menyebut nama field, bukan isinya |
+
 ## Endpoint yang sudah tersedia
 
 ### `GET /api/v1/health`

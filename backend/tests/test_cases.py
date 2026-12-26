@@ -16,4 +16,7 @@ def test_create_case_after_consent():
 
 @pytest.mark.parametrize("body", [{"consent": False}, {}])
 def test_case_is_rejected_without_consent(body):
-    assert client.post("/api/v1/cases", json=body).status_code == 422
+    response = client.post("/api/v1/cases", json=body)
+
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "VALIDATION_ERROR"
