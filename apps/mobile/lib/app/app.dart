@@ -1,5 +1,5 @@
 import 'package:dxclinic_mobile/app/app_theme.dart';
-import 'package:dxclinic_mobile/views/app_bootstrap_page.dart';
+import 'package:dxclinic_mobile/views/home_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DxClinicApp extends StatelessWidget {
@@ -11,7 +11,7 @@ class DxClinicApp extends StatelessWidget {
       title: 'DxClinic',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const AppBootstrapPage(),
+      home: const HomePage(),
     );
   }
 }

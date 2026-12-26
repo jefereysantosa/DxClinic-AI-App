@@ -6,6 +6,7 @@ abstract final class AppColors {
   static const Color tealPale = Color(0xFFDDEFED);
   static const Color ink = Color(0xFF0E2A2E);
   static const Color inkSecondary = Color(0xFF3F5A5E);
+  static const Color logoAccent = Color(0xFF7FD1CB);
   static const Color trackNeutral = Color(0xFF6F8A8D);
 
   /// Hanya untuk tanda bahaya dan arahan ke IGD.
@@ -34,6 +35,11 @@ abstract final class AppTheme {
       backgroundColor: Colors.white,
       foregroundColor: AppColors.ink,
       elevation: 0,
+      titleTextStyle: TextStyle(
+        color: AppColors.ink,
+        fontSize: 20,
+        fontWeight: FontWeight.w700,
+      ),
     ),
   );
 }
