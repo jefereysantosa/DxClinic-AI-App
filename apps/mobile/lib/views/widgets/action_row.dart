@@ -7,6 +7,7 @@ class ActionRow extends StatelessWidget {
     required this.color,
     required this.foregroundColor,
     required this.onPressed,
+    this.icon = Icons.arrow_forward,
     this.isLoading = false,
     super.key,
   });
@@ -15,6 +16,7 @@ class ActionRow extends StatelessWidget {
   final Color color;
   final Color foregroundColor;
   final VoidCallback? onPressed;
+  final IconData icon;
   final bool isLoading;
 
   @override
@@ -51,7 +53,7 @@ class ActionRow extends StatelessWidget {
                       ),
                     )
                   else
-                    Icon(Icons.arrow_forward, color: foregroundColor),
+                    Icon(icon, color: foregroundColor),
                 ],
               ),
             ),
