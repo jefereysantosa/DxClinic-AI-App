@@ -4,7 +4,7 @@ import 'package:dxclinic_mobile/views/widgets/error_banner.dart';
 import 'package:dxclinic_mobile/views/widgets/step_track.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Kerangka satu langkah: jalur kemajuan, pertanyaan, isian, dan tombol Lanjut.
+/// Kerangka satu langkah: jalur kemajuan, pertanyaan, isian, dan tombol bawah.
 class StepPage extends StatefulWidget {
   const StepPage({
     required this.title,
@@ -12,6 +12,7 @@ class StepPage extends StatefulWidget {
     required this.question,
     required this.children,
     required this.onNext,
+    this.actionLabel = 'Lanjut',
     this.isLoading = false,
     this.errorMessage,
     super.key,
@@ -24,6 +25,7 @@ class StepPage extends StatefulWidget {
 
   /// Dipanggil hanya bila semua isian lolos pemeriksaan.
   final VoidCallback onNext;
+  final String actionLabel;
   final bool isLoading;
   final String? errorMessage;
 
@@ -86,7 +88,7 @@ class _StepPageState extends State<StepPage> {
           ),
           if (widget.errorMessage case final message?) ErrorBanner(message),
           ActionRow(
-            label: 'Lanjut',
+            label: widget.actionLabel,
             color: AppColors.ink,
             foregroundColor: Colors.white,
             isLoading: widget.isLoading,
