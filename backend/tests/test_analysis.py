@@ -1,6 +1,21 @@
+import pytest
 from test_extraction import COUGH, confirm
 from test_intake import INTAKE, client
 from test_questions import answer, ask
+
+from app.services import cases
+from app.services.analysis import sample_analysis
+
+
+class _SampleService:
+    def analyse(self, *, findings, answers, initial_diagnosis, **_):
+        return sample_analysis(findings, answers, initial_diagnosis)
+
+
+@pytest.fixture(autouse=True)
+def use_sample_service(monkeypatch):
+    monkeypatch.setattr(cases, "get_learning_core", lambda: _SampleService())
+
 
 WEIGHT_LOSS = {"feature_code": "E_162", "label": "Berat badan turun", "value": "yes"}
 NO_FEVER = {"feature_code": "E_91", "label": "Demam", "value": "no"}

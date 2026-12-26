@@ -229,6 +229,14 @@ Full dibanding conformal-only meningkatkan abstention sebesar 0.048770 tanpa men
 
 Bundle evaluasi berada di `artifacts/models/uncertainty-evaluation-v1/metrics.json` dan manifest terlacak di `data/manifests/model-versions/uncertainty-evaluation-v1.json`. Evaluasi ulang menghasilkan metrik dan CI yang identik, serta hash model gate yang sama. Official calibration diagnostics bukan estimasi independen dan held-out test tetap terkunci.
 
+## AI-4f: integrasi learning core ke backend
+
+`backend/app/services/learning_core.py` menghubungkan baseline, uncertainty gate, dan anchor model ke endpoint `POST /api/v1/cases/{case_id}/analysis-runs`. Response memuat diferensial, prediction set, OOD, abstention, dan reflection dengan delta.
+
+Artefak dikonfigurasi melalui `DXCLINIC_BASELINE_MODEL_PATH`, `DXCLINIC_UNCERTAINTY_GATE_PATH`, dan `DXCLINIC_DUAL_PASS_ACTIVE_MODEL_PATH`. Path relatif diselesaikan terhadap root repository. Model yang tidak tersedia menghasilkan `503 MODEL_UNAVAILABLE`, bukan fallback ke skor contoh.
+
+Verifikasi integrasi mencakup test service dan endpoint, ditambah HTTP end-to-end pada kasus sintetis DDXPlus train index 0. Hasilnya: status `done`, prediction set `URTI`, OOD `in_distribution`, dan reflection tersedia. Ini adalah smoke test integrasi, bukan evaluasi model pada held-out test.
+
 ## Aturan eksperimen
 
 - Split dilakukan pada tingkat kasus dan manifest disimpan sebelum pelatihan.

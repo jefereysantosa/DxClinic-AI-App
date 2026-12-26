@@ -183,22 +183,49 @@ Response `201`:
   "status": "done",
   "differentials": [
     {
-      "disease": "Tuberkulosis",
-      "score": 0.46,
-      "evidence_for": ["Batuk 3 minggu", "Berat badan turun"],
-      "evidence_against": ["Tidak demam"]
+      "disease": "URTI",
+      "score": 0.9999999999997868,
+      "evidence_for": ["Do you have a cough?"],
+      "evidence_against": []
     }
   ],
-  "reflection": [{ "disease": "Tuberkulosis", "blinded": 0.46, "anchored": 0.35 }],
-  "provenance": { "model_version": "sample" }
+  "reflection": [
+    {
+      "disease": "URTI",
+      "blinded": 0.9999999999997868,
+      "anchored": 0.9999999999999986,
+      "delta": 2.1171953079601735e-13
+    }
+  ],
+  "uncertainty": {
+    "prediction_set": {
+      "labels": ["URTI"],
+      "size": 1,
+      "alpha": 0.1,
+      "threshold": 9.551079926950479e-10
+    },
+    "ood": {
+      "score": 0.6420635536856906,
+      "threshold": 1.3264349938163897,
+      "status": "in_distribution",
+      "model_version": "naive-bayes-v1",
+      "calibration_version": "ood-v1"
+    },
+    "abstained": false,
+    "reason": null,
+    "model_version": "naive-bayes-v1",
+    "calibration_version": "uncertainty-v1"
+  },
+  "provenance": { "model_version": "naive-bayes-v1" }
 }
 ```
 
-- `differentials` urut dari skor tertinggi. Skor adalah skor model, bukan peluang pengguna sakit.
-- `reflection` membandingkan skor tanpa diagnosis awal (`blinded`) dan dengan diagnosis awal (`anchored`). Isinya `null` bila tidak ada diagnosis awal.
-- Status `abstained` berarti sistem tidak cukup yakin. `differentials` kosong dan `reflection` `null`.
-- Response `409` bila pertanyaan lanjutan belum selesai.
-- **Sementara hasilnya contoh (`model_version` berisi `sample`).** Skornya tetap, diagnosis awal yang cocok diberi bobot dua kali, dan sistem ragu bila gejala yang ada kurang dari dua. Bukti diambil dari gejala dan jawaban yang dikonfirmasi pengguna. Ronde awal sebelum pertanyaan, `uncertainty`, dan ronde yang tersimpan ditambahkan bersama model.
+- `differentials` urut dari probabilitas model tertinggi. Skor adalah probabilitas dari baseline learning core, bukan probabilitas klinis pengguna sakit.
+- `reflection` membandingkan probabilitas tanpa diagnosis awal (`blinded`) dan dengan diagnosis awal (`anchored`), serta `delta = anchored − blinded`. Isinya `null` bila diagnosis awal tidak tersedia atau tidak dapat dipetakan ke label DDXPlus.
+- `uncertainty` berisi prediction set, OOD score/status, abstention, alasan, dan model/calibration version. `evidence_against` tetap kosong sampai aturan kontradiksi terkurasi tersedia.
+- Status `abstained` berarti gate menahan analisis. `differentials` kosong dan `reflection` `null`, tetapi `uncertainty` tetap memuat alasan abstention.
+- Response `409` bila pertanyaan lanjutan belum selesai dan `503 MODEL_UNAVAILABLE` bila artefak model tidak tersedia atau tidak valid.
+- Implementasi menggunakan learning core dari `dxclinic_ai`; skor dan abstention contoh hanya digunakan sebagai stub pada test lama, bukan jalur produksi.
 
 ## Kontrak yang direncanakan
 

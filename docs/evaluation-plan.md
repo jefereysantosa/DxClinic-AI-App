@@ -125,6 +125,12 @@ Full dibanding conformal-only meningkatkan abstention sebesar 0.048770 tanpa per
 
 Bundle dan metrik reproduktif setelah evaluasi ulang. Detail hasil tersedia di `data/manifests/model-versions/uncertainty-evaluation-v1.json`. Held-out test belum dijalankan.
 
+## Verifikasi integrasi backend AI-4f
+
+Learning-core service dan endpoint analisis telah diverifikasi dengan unit test serta HTTP end-to-end pada kasus sintetis DDXPlus train index 0. Response berisi status `done`, diferensial `URTI`, prediction set `URTI`, OOD `in_distribution`, dan reflection dengan delta. Ini adalah smoke test integrasi API dan bukan evaluasi akurasi model pada held-out test.
+
+Backend mengembalikan `503 MODEL_UNAVAILABLE` jika artefak tidak tersedia atau tidak valid, dan `422 UNSUPPORTED_EVIDENCE_CODE` untuk kode evidence yang belum didukung. Tidak ada fallback ke skor contoh pada jalur produksi.
+
 ## Parameter awal yang ditetapkan
 
 Parameter berikut disetujui koordinator pada 2026-12-26 untuk proof-of-concept pada data sintetis. Nilai ini merupakan acceptance criteria yang dapat menghasilkan kegagalan evaluasi, bukan klaim bahwa sistem telah memenuhi keselamatan klinis.

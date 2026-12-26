@@ -93,6 +93,38 @@ class Reflection(BaseModel):
     disease: str
     blinded: float
     anchored: float
+    delta: float | None = None
+
+
+class PredictionSetResult(BaseModel):
+    labels: list[str]
+    size: int
+    alpha: float
+    threshold: float
+
+
+class OODResult(BaseModel):
+    score: float
+    threshold: float
+    status: Literal["in_distribution", "out_of_distribution"]
+    model_version: str | None = None
+    calibration_version: str | None = None
+
+
+class UncertaintyResult(BaseModel):
+    prediction_set: PredictionSetResult | None
+    ood: OODResult | None
+    abstained: bool
+    reason: (
+        Literal[
+            "out_of_distribution",
+            "empty_prediction_set",
+            "prediction_set_too_large",
+        ]
+        | None
+    )
+    model_version: str
+    calibration_version: str
 
 
 class Provenance(BaseModel):
@@ -102,6 +134,7 @@ class Provenance(BaseModel):
 class AnalysisResult(BaseModel):
     differentials: list[Differential]
     reflection: list[Reflection] | None
+    uncertainty: UncertaintyResult | None = None
     provenance: Provenance
 
 

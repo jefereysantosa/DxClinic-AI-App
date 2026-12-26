@@ -24,7 +24,7 @@ backend/
 Dari root repository:
 
 ```bash
-python -m pip install -e "./backend[dev]"
+python -m pip install -e "./ai" -e "./backend[dev]"
 uvicorn app.main:app --app-dir backend --reload
 ```
 
@@ -33,6 +33,18 @@ Pengujian: `python -m pytest backend/tests`.
 Health check: `GET http://localhost:8000/api/v1/health`. OpenAPI: `http://localhost:8000/docs`.
 
 Konfigurasi dibaca dari environment dengan prefix `DXCLINIC_`. Lihat `infra/.env.example` untuk konfigurasi PostgreSQL lokal. Nilai default hanya untuk development.
+
+## Integrasi learning core
+
+`backend/app/services/learning_core.py` memuat baseline Naive Bayes, uncertainty gate, dan anchor model dari `dxclinic_ai`. Response berisi diferensial dari probabilitas model, prediction set, OOD, abstention, dan reflection dengan delta.
+
+Konfigurasi environment:
+
+- `DXCLINIC_BASELINE_MODEL_PATH` — default `artifacts/models/naive-bayes-v1/model.joblib`.
+- `DXCLINIC_UNCERTAINTY_GATE_PATH` — default `artifacts/models/uncertainty-gate-v1/uncertainty_gate.joblib`.
+- `DXCLINIC_DUAL_PASS_ACTIVE_MODEL_PATH` — default `artifacts/models/dual-pass-active-v1/active_learning.joblib`.
+
+Path relatif diselesaikan terhadap root repository. Pada Docker Compose, ketiga path menggunakan `/app/artifacts` dan direktori tersebut dipasang read-only. Jika model tidak tersedia atau tidak valid, endpoint mengembalikan `503 MODEL_UNAVAILABLE`; tidak ada fallback ke skor contoh. Kode evidence yang belum didukung menghasilkan `422 UNSUPPORTED_EVIDENCE_CODE`.
 
 ## Database
 

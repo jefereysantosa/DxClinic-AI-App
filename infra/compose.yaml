@@ -25,6 +25,11 @@ services:
       DXCLINIC_ENVIRONMENT: development
       DXCLINIC_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-dxclinic}:${POSTGRES_PASSWORD:-dxclinic_local}@db:5432/${POSTGRES_DB:-dxclinic}
       DXCLINIC_LLM_API_KEY: ${DXCLINIC_LLM_API_KEY:-}
+      DXCLINIC_BASELINE_MODEL_PATH: /app/artifacts/models/naive-bayes-v1/model.joblib
+      DXCLINIC_UNCERTAINTY_GATE_PATH: /app/artifacts/models/uncertainty-gate-v1/uncertainty_gate.joblib
+      DXCLINIC_DUAL_PASS_ACTIVE_MODEL_PATH: /app/artifacts/models/dual-pass-active-v1/active_learning.joblib
+    volumes:
+      - ../artifacts:/app/artifacts:ro
     ports:
       - "${BACKEND_PORT:-8000}:8000"
     depends_on:

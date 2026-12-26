@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:8080"])
     llm_model: str = "Qwen/Qwen4-35B-A3B"
     llm_api_key: SecretStr | None = None
+    baseline_model_path: str = "artifacts/models/naive-bayes-v1/model.joblib"
+    uncertainty_gate_path: str = "artifacts/models/uncertainty-gate-v1/uncertainty_gate.joblib"
+    dual_pass_active_model_path: str = "artifacts/models/dual-pass-active-v1/active_learning.joblib"
 
 
 @lru_cache

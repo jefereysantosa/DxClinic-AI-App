@@ -35,11 +35,11 @@ Dari root repository:
 ```bash
 python -m venv .venv
 source .venv/Scripts/activate  # Windows Git Bash
-python -m pip install -e "./backend[dev]"
+python -m pip install -e "./ai" -e "./backend[dev]"
 uvicorn app.main:app --app-dir backend --reload
 ```
 
-Untuk PowerShell, aktivasi environment menggunakan `.venv\Scripts\Activate.ps1`. API tersedia di `http://localhost:8000`, dokumentasi OpenAPI di `/docs`, dan health check di `/api/v1/health`.
+Untuk PowerShell, aktivasi environment menggunakan `.venv\Scripts\Activate.ps1`. API tersedia di `http://localhost:8000`, dokumentasi OpenAPI di `/docs`, dan health check di `/api/v1/health`. Endpoint analisis memerlukan artefak baseline, uncertainty gate, dan active learning; path default tercantum di `backend/app/core/config.py`.
 
 PostgreSQL lokal dapat dijalankan tanpa menyalin kredensial nyata:
 

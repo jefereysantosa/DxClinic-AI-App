@@ -11,8 +11,8 @@ from app.schemas.case import (
     NextQuestion,
     Question,
 )
-from app.services.analysis import sample_analysis
 from app.services.extraction import sample_findings
+from app.services.learning_core import get_learning_core
 from app.services.question_selection import next_sample_question
 
 # shortcut: kasus hilang saat server berhenti, ganti dengan PostgreSQL saat model database dibuat.
@@ -95,7 +95,16 @@ def run_analysis(case_id: UUID) -> AnalysisRun:
     answers = {
         item.feature_code: _answers[case_id][item.question_id] for item in _questions[case_id]
     }
-    result = sample_analysis(_findings[case_id], answers, _intakes[case_id].initial_diagnosis)
-    status = "done" if result.differentials else "abstained"
+    result = get_learning_core().analyse(
+        age=_intakes[case_id].age,
+        sex=_intakes[case_id].sex,
+        findings=_findings[case_id],
+        answers=answers,
+        initial_diagnosis=_intakes[case_id].initial_diagnosis,
+    )
+    if result.uncertainty is not None:
+        status = "abstained" if result.uncertainty.abstained else "done"
+    else:
+        status = "done" if result.differentials else "abstained"
     _cases[case_id] = CaseState(case_id=case_id, status=status)
     return AnalysisRun(case_id=case_id, status=status, **dict(result))

@@ -44,7 +44,7 @@ Red-flag override dapat menghentikan alur pada setiap tahap yang relevan. Peruba
 
 - Mobile hanya berkomunikasi dengan backend melalui REST JSON `/api/v1`.
 - API key model berada di backend dan tidak pernah disertakan dalam aplikasi Flutter.
-- Backend memanggil learning core melalui antarmuka internal yang akan ditetapkan bersama kontrak model; hasil dan versi model dicatat.
+- Backend memanggil learning core melalui `backend/app/services/learning_core.py`, dengan baseline, uncertainty gate, dan anchor model dari `dxclinic_ai`; hasil dan versi model dicatat.
 - Dokumen yang benar-benar diambil oleh retrieval harus dapat ditelusuri dari laporan melalui ID sumber dan versi korpus.
 - Feedback profesional disimpan untuk evaluasi atau retraining offline setelah persetujuan, bukan online learning otomatis.
 
