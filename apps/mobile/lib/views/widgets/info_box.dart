@@ -1,11 +1,12 @@
 import 'package:dxclinic_mobile/app/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Kotak penjelasan alasan sebuah pertanyaan diajukan.
-class WhyBox extends StatelessWidget {
-  const WhyBox(this.reason, {super.key});
+/// Kotak penjelasan selebar layar.
+class InfoBox extends StatelessWidget {
+  const InfoBox(this.text, {this.title = 'Kenapa ditanya?', super.key});
 
-  final String reason;
+  final String text;
+  final String title;
 
   @override
   Widget build(BuildContext context) {
@@ -19,13 +20,13 @@ class WhyBox extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Kenapa ditanya?',
+              title,
               style: textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(height: 8),
-            Text(reason, style: textTheme.bodyLarge),
+            Text(text, style: textTheme.bodyLarge),
           ],
         ),
       ),

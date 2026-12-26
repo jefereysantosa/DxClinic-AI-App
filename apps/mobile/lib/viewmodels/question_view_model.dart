@@ -1,7 +1,7 @@
 import 'package:dxclinic_mobile/models/clinic_case.dart';
 import 'package:dxclinic_mobile/models/question.dart';
 import 'package:dxclinic_mobile/services/case_service.dart';
-import 'package:dxclinic_mobile/viewmodels/save_error.dart';
+import 'package:dxclinic_mobile/viewmodels/request_error.dart';
 import 'package:flutter/foundation.dart';
 
 class QuestionViewModel extends ChangeNotifier {
@@ -39,7 +39,7 @@ class QuestionViewModel extends ChangeNotifier {
       this.answer = null;
       return false;
     } on Exception catch (error) {
-      errorMessage = saveErrorMessage(error);
+      errorMessage = requestErrorMessage(error);
       return false;
     } finally {
       isLoading = false;

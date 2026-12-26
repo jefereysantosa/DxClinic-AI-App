@@ -2,7 +2,7 @@ import 'package:dxclinic_mobile/models/case_intake.dart';
 import 'package:dxclinic_mobile/models/clinic_case.dart';
 import 'package:dxclinic_mobile/models/finding.dart';
 import 'package:dxclinic_mobile/services/case_service.dart';
-import 'package:dxclinic_mobile/viewmodels/save_error.dart';
+import 'package:dxclinic_mobile/viewmodels/request_error.dart';
 import 'package:flutter/foundation.dart';
 
 /// Menyimpan isian dari keluhan sampai tanda bahaya, lalu mengirimnya sekali.
@@ -91,7 +91,7 @@ class IntakeViewModel extends ChangeNotifier {
         ),
       );
     } on Exception catch (error) {
-      errorMessage = saveErrorMessage(error);
+      errorMessage = requestErrorMessage(error);
       return null;
     } finally {
       isLoading = false;

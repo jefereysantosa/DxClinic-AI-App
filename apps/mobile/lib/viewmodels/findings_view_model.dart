@@ -2,7 +2,7 @@ import 'package:dxclinic_mobile/models/clinic_case.dart';
 import 'package:dxclinic_mobile/models/finding.dart';
 import 'package:dxclinic_mobile/models/question.dart';
 import 'package:dxclinic_mobile/services/case_service.dart';
-import 'package:dxclinic_mobile/viewmodels/save_error.dart';
+import 'package:dxclinic_mobile/viewmodels/request_error.dart';
 import 'package:flutter/foundation.dart';
 
 class FindingsViewModel extends ChangeNotifier {
@@ -36,7 +36,7 @@ class FindingsViewModel extends ChangeNotifier {
       firstQuestion = await _service.nextQuestion(_clinicCase.id);
       return true;
     } on Exception catch (error) {
-      errorMessage = saveErrorMessage(error);
+      errorMessage = requestErrorMessage(error);
       return false;
     } finally {
       isLoading = false;

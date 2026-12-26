@@ -6,7 +6,7 @@ import 'package:dxclinic_mobile/views/result_page.dart';
 import 'package:dxclinic_mobile/views/widgets/choice_group.dart';
 import 'package:dxclinic_mobile/views/widgets/choice_row.dart';
 import 'package:dxclinic_mobile/views/widgets/step_page.dart';
-import 'package:dxclinic_mobile/views/widgets/why_box.dart';
+import 'package:dxclinic_mobile/views/widgets/info_box.dart';
 import 'package:material_ui/material_ui.dart';
 
 class QuestionPage extends StatefulWidget {
@@ -77,7 +77,7 @@ class _QuestionPageState extends State<QuestionPage> {
                   ),
               ],
             ),
-            const WhyBox(
+            const InfoBox(
               'Jawabannya membantu membedakan kemungkinan yang masih '
               'berdekatan.',
             ),

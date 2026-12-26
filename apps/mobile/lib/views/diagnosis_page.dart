@@ -4,7 +4,7 @@ import 'package:dxclinic_mobile/views/red_flag_page.dart';
 import 'package:dxclinic_mobile/views/widgets/check_row.dart';
 import 'package:dxclinic_mobile/views/widgets/labeled_field.dart';
 import 'package:dxclinic_mobile/views/widgets/step_page.dart';
-import 'package:dxclinic_mobile/views/widgets/why_box.dart';
+import 'package:dxclinic_mobile/views/widgets/info_box.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DiagnosisPage extends StatelessWidget {
@@ -48,7 +48,7 @@ class DiagnosisPage extends StatelessWidget {
               value: noDiagnosis,
               onChanged: viewModel.setNoDiagnosis,
             ),
-            WhyBox(
+            InfoBox(
               noDiagnosis
                   ? 'Kalau belum ada, keluhan Anda tetap ditelaah, tetapi '
                         'tidak ada yang dibandingkan.'

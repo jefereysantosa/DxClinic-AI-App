@@ -4,6 +4,7 @@ import 'package:dxclinic_mobile/viewmodels/consent_view_model.dart';
 import 'package:dxclinic_mobile/views/complaint_page.dart';
 import 'package:dxclinic_mobile/views/widgets/action_row.dart';
 import 'package:dxclinic_mobile/views/widgets/error_banner.dart';
+import 'package:dxclinic_mobile/views/widgets/title_panel.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ConsentPage extends StatefulWidget {
@@ -49,18 +50,8 @@ class _ConsentPageState extends State<ConsentPage> {
       appBar: AppBar(title: const Text('Sebelum mulai')),
       body: ListView(
         children: [
-          ColoredBox(
-            color: AppColors.teal,
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Text(
-                'DxClinic membantu Anda bertanya, bukan menggantikan dokter',
-                style: textTheme.headlineSmall?.copyWith(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
+          const TitlePanel(
+            title: 'DxClinic membantu Anda bertanya, bukan menggantikan dokter',
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
