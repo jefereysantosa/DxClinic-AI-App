@@ -1,5 +1,5 @@
 import 'package:dxclinic_mobile/app/app_theme.dart';
-import 'package:dxclinic_mobile/features/onboarding/presentation/app_bootstrap_page.dart';
+import 'package:dxclinic_mobile/views/app_bootstrap_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DxClinicApp extends StatelessWidget {

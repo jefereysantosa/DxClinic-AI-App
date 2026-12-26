@@ -1,29 +1,21 @@
 # DxClinic mobile
 
-Aplikasi Flutter multiplatform dengan runner Android dan iOS. Struktur menggunakan feature-first agar alur pengguna dapat dikerjakan dan diperiksa secara terpisah.
+Aplikasi Flutter multiplatform dengan runner Android dan iOS. Struktur menggunakan MVVM agar data, logika layar, dan tampilan terpisah.
 
 ## Struktur `lib/`
 
 ```text
 lib/
 ├── app/                 # Root widget dan design theme
-├── core/
-│   ├── api/             # HTTP client, interceptor, dan error mapping
-│   ├── config/          # Runtime configuration tanpa rahasia
-│   ├── models/          # Model lintas fitur
-│   └── widgets/         # Widget bersama dan state loading/error/empty
-├── features/
-│   ├── onboarding/      # App shell awal
-│   ├── consent/         # Tujuan penggunaan dan persetujuan
-│   ├── intake/          # Keluhan longitudinal dan diagnosis awal opsional
-│   ├── red_flag/        # Safety gate dan emergency override
-│   ├── extraction_review/ # Konfirmasi/koreksi hasil ekstraksi
-│   ├── active_questions/  # Pertanyaan berikutnya dan jawaban
-│   ├── dual_pass/       # Blinded/anchored comparison dan bukti
-│   ├── uncertainty/     # Prediction set, OOD, dan abstention
-│   └── second_opinion_brief/ # Laporan untuk tenaga kesehatan
+├── models/              # Bentuk data dari dan ke backend
+├── viewmodels/          # State dan logika layar (ChangeNotifier)
+├── views/               # Tampilan setiap layar
+│   └── widgets/         # Widget yang dipakai bersama
+├── services/            # Koneksi REST API dan konfigurasinya
 └── main.dart
 ```
+
+View hanya berhubungan dengan ViewModel. ViewModel memakai Service dan Model. View tidak memanggil API secara langsung.
 
 ## Menjalankan
 
@@ -41,4 +33,4 @@ flutter analyze
 flutter build apk --debug
 ```
 
-Build iOS memerlukan macOS dan Xcode. Perubahan UI harus diperiksa pada perangkat/emulator yang tersedia, termasuk teks panjang, ukuran layar kecil, kontras, serta target sentuh. Navigasi, state management, dan HTTP client konkret ditambahkan ketika use case pertama diimplementasikan agar pilihannya mengikuti kebutuhan tim.
+Build iOS memerlukan macOS dan Xcode. Perubahan UI harus diperiksa pada perangkat/emulator yang tersedia, termasuk teks panjang, ukuran layar kecil, kontras, serta target sentuh. State management memakai `ChangeNotifier` bawaan Flutter. Navigasi dan HTTP client konkret ditambahkan ketika use case pertama diimplementasikan agar pilihannya mengikuti kebutuhan tim.
