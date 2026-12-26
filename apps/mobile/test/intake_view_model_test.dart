@@ -1,0 +1,74 @@
+import 'dart:convert';
+
+import 'package:dxclinic_mobile/models/case_intake.dart';
+import 'package:dxclinic_mobile/models/clinic_case.dart';
+import 'package:dxclinic_mobile/services/case_service.dart';
+import 'package:dxclinic_mobile/viewmodels/intake_view_model.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+
+void main() {
+  IntakeViewModel filled(MockClientHandler handler) =>
+      IntakeViewModel(
+          CaseService(client: MockClient(handler)),
+          const ClinicCase(id: 'abc', status: 'intake'),
+        )
+        ..story = ' Batuk tiga minggu '
+        ..age = '45'
+        ..sex = Sex.male
+        ..medications = '  '
+        ..diagnosis = 'Bronkitis'
+        ..diagnosisWhen = '2 minggu lalu';
+
+  test('isian kosong dikirim sebagai null', () async {
+    late http.Request sent;
+    final viewModel = filled((request) async {
+      sent = request;
+      return http.Response('{}', 200);
+    });
+
+    expect(await viewModel.submit(), isTrue);
+    expect(sent.method, 'PATCH');
+    expect(sent.url.path, '/api/v1/cases/abc/intake');
+    expect(jsonDecode(sent.body), {
+      'age': 45,
+      'sex': 'male',
+      'story': 'Batuk tiga minggu',
+      'medical_history': null,
+      'medications': null,
+      'exam_results': null,
+      'initial_diagnosis': 'Bronkitis',
+      'initial_diagnosis_when': '2 minggu lalu',
+    });
+  });
+
+  test('diagnosis tidak dikirim bila belum ada diagnosis', () async {
+    late Map<String, dynamic> body;
+    final viewModel = filled((request) async {
+      body = jsonDecode(request.body) as Map<String, dynamic>;
+      return http.Response('{}', 200);
+    })..setNoDiagnosis(true);
+
+    expect(await viewModel.submit(), isTrue);
+    expect(body['initial_diagnosis'], isNull);
+    expect(body['initial_diagnosis_when'], isNull);
+  });
+
+  test('kasus yang hilang di server punya pesan sendiri', () async {
+    final viewModel = filled((_) async => http.Response('{}', 404));
+
+    expect(await viewModel.submit(), isFalse);
+    expect(viewModel.errorMessage, contains('Keluhan baru'));
+    expect(viewModel.isLoading, isFalse);
+  });
+
+  test('usia di luar batas ditolak', () {
+    final viewModel = filled((_) async => http.Response('{}', 200));
+
+    expect(viewModel.validateAge('0'), isNull);
+    expect(viewModel.validateAge('120'), isNull);
+    expect(viewModel.validateAge('121'), isNotNull);
+    expect(viewModel.validateAge(''), isNotNull);
+  });
+}
