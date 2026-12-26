@@ -1,4 +1,4 @@
-status: uncertainty_gate_reproduced
+status: uncertainty_evaluation_reproduced
 candidates:
   - naive_bayes
   - bayesian_network
@@ -46,4 +46,13 @@ uncertainty_gate:
   development_status: reproduced
   development_coverage: 0.8996899436438447
   development_abstention_rate: 0.14908055615140112
+  final_test_status: locked
+uncertainty_evaluation:
+  model_name: uncertainty-evaluation-v1
+  manifest: data/manifests/model-versions/uncertainty-evaluation-v1.json
+  development_status: reproduced
+  development_coverage: 0.8996899436438447
+  development_abstention_rate: 0.14908055615140112
+  bootstrap_unit: case
+  confidence_level: 0.95
   final_test_status: locked

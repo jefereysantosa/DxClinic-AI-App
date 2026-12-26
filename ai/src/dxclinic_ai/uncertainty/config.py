@@ -38,6 +38,11 @@ class UncertaintySettings:
     gate_artifact_dir: str
     gate_manifest_path: str
     gate_model_name: str
+    evaluation_model_name: str
+    bootstrap_repetitions: int
+    bootstrap_seed: int
+    evaluation_artifact_dir: str
+    evaluation_manifest_path: str
 
 
 def load_uncertainty_settings(
@@ -95,6 +100,14 @@ def load_uncertainty_settings(
         raise ValueError("evaluation.stress_fixture_count must be an integer")
     if stress_fixture_count < 1:
         raise ValueError("evaluation.stress_fixture_count must be positive")
+    repetitions = config["evaluation"]["bootstrap_repetitions"]
+    if isinstance(repetitions, bool) or not isinstance(repetitions, int):
+        raise ValueError("evaluation.bootstrap_repetitions must be an integer")
+    if repetitions < 1:
+        raise ValueError("evaluation.bootstrap_repetitions must be positive")
+    bootstrap_seed = config["evaluation"]["bootstrap_seed"]
+    if isinstance(bootstrap_seed, bool) or not isinstance(bootstrap_seed, int):
+        raise ValueError("evaluation.bootstrap_seed must be an integer")
     return UncertaintySettings(
         model_name=config["model_name"],
         training_pipeline_version=config["training_pipeline_version"],
@@ -127,4 +140,9 @@ def load_uncertainty_settings(
         gate_artifact_dir=config["training"]["gate_artifact_dir"],
         gate_manifest_path=config["training"]["gate_manifest_path"],
         gate_model_name=config["gate_model_name"],
+        evaluation_model_name=config["evaluation_model_name"],
+        bootstrap_repetitions=repetitions,
+        bootstrap_seed=bootstrap_seed,
+        evaluation_artifact_dir=config["training"]["evaluation_artifact_dir"],
+        evaluation_manifest_path=config["training"]["evaluation_manifest_path"],
     )

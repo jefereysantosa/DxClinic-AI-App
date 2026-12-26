@@ -198,6 +198,37 @@ Development menggunakan 51.281 kasus audit train-only. Official calibration diag
 
 Artefak berada di `artifacts/models/uncertainty-gate-v1/`, dan manifest terlacak di `data/manifests/model-versions/uncertainty-gate-v1.json`. Gate dan metrik identik byte-for-byte setelah training ulang. Held-out test tetap terkunci.
 
+## AI-4e: evaluasi ablation dan finalisasi artefak
+
+Evaluasi konsolidasi tersedia di `src/dxclinic_ai/evaluation/abstention.py` dengan orchestrator di `src/dxclinic_ai/models/uncertainty_evaluation.py`.
+
+```bash
+dxclinic-train --model uncertainty-evaluation         # Gunakan cache jika valid
+dxclinic-train --model uncertainty-evaluation --force # Evaluasi ulang untuk reproduksi
+```
+
+Empat varian dievaluasi pada 51.281 kasus audit train-only yang sama: `no_gate`, `conformal_only`, `ood_only`, dan `full`.
+
+| Varian | Coverage | Mean set size | OOD warning | Abstention | Selective risk |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| No gate | 1.000000 | 49.000000 | 0.000000 | 0.000000 | 0.002652 |
+| Conformal only | 0.899690 | 0.899690 | 0.000000 | 0.100310 | 0.000000 |
+| OOD only | 1.000000 | 49.000000 | 0.049375 | 0.049375 | 0.002790 |
+| Full | 0.899690 | 0.899690 | 0.049375 | 0.149081 | 0.000000 |
+
+Bootstrap 95% CI untuk full pada tingkat kasus:
+
+- Coverage: `[0.897046, 0.902352]`
+- Mean prediction-set size: `[0.897046, 0.902352]`
+- Empty prediction-set rate: `[0.097648, 0.102954]`
+- OOD warning rate: `[0.047581, 0.051355]`
+- Abstention rate: `[0.145910, 0.152223]`
+- Selective risk: `[0.0, 0.0]`
+
+Full dibanding conformal-only meningkatkan abstention sebesar 0.048770 tanpa mengubah coverage atau selective risk. Full dibanding no gate menurunkan selective risk sebesar 0.002652 dengan tambahan abstention 0.149081. Hasil ini berasal dari distribusi sintetis DDXPlus dan tidak membuktikan manfaat klinis.
+
+Bundle evaluasi berada di `artifacts/models/uncertainty-evaluation-v1/metrics.json` dan manifest terlacak di `data/manifests/model-versions/uncertainty-evaluation-v1.json`. Evaluasi ulang menghasilkan metrik dan CI yang identik, serta hash model gate yang sama. Official calibration diagnostics bukan estimasi independen dan held-out test tetap terkunci.
+
 ## Aturan eksperimen
 
 - Split dilakukan pada tingkat kasus dan manifest disimpan sebelum pelatihan.

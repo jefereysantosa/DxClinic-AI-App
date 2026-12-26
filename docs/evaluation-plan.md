@@ -108,6 +108,23 @@ Development audit menggunakan 51.281 kasus train-only dan menghasilkan 5.113 abs
 
 Gate dan metrik identik byte-for-byte setelah training ulang. Detail hasil tersedia di `data/manifests/model-versions/uncertainty-gate-v1.json`. Held-out test belum dijalankan.
 
+## Hasil evaluasi ablation AI-4e
+
+AI-4e membandingkan `no_gate`, `conformal_only`, `ood_only`, dan `full` pada 51.281 kasus audit train-only yang sama, dengan 500 bootstrap replicates pada tingkat kasus.
+
+| Varian | Coverage | Abstention rate | Selective risk |
+| --- | ---: | ---: | ---: |
+| No gate | 1.000000 | 0.000000 | 0.002652 |
+| Conformal only | 0.899690 | 0.100310 | 0.000000 |
+| OOD only | 1.000000 | 0.049375 | 0.002790 |
+| Full | 0.899690 | 0.149081 | 0.000000 |
+
+Full 95% CI: coverage `[0.897046, 0.902352]`, mean set size `[0.897046, 0.902352]`, empty-set rate `[0.097648, 0.102954]`, OOD warning rate `[0.047581, 0.051355]`, abstention rate `[0.145910, 0.152223]`, dan selective risk `[0.0, 0.0]`.
+
+Full dibanding conformal-only meningkatkan abstention sebesar 0.048770 tanpa perubahan coverage atau selective risk. Full dibanding no gate menurunkan selective risk sebesar 0.002652 dengan tambahan abstention 0.149081. Hasil ini adalah evaluasi development pada DDXPlus, bukan bukti manfaat klinis. Official calibration diagnostics merupakan point estimates pada kasus yang juga membentuk threshold dan bukan estimasi independen.
+
+Bundle dan metrik reproduktif setelah evaluasi ulang. Detail hasil tersedia di `data/manifests/model-versions/uncertainty-evaluation-v1.json`. Held-out test belum dijalankan.
+
 ## Parameter awal yang ditetapkan
 
 Parameter berikut disetujui koordinator pada 2026-12-26 untuk proof-of-concept pada data sintetis. Nilai ini merupakan acceptance criteria yang dapat menghasilkan kegagalan evaluasi, bukan klaim bahwa sistem telah memenuhi keselamatan klinis.

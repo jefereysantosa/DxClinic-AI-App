@@ -33,6 +33,16 @@ def test_current_uncertainty_config_uses_the_approved_protocol():
     assert settings.stress_fixture_count == 100
     assert settings.ood_artifact_dir == "artifacts/models/ood-v1"
     assert settings.ood_manifest_path == "data/manifests/model-versions/ood-v1.json"
+    assert settings.gate_artifact_dir == "artifacts/models/uncertainty-gate-v1"
+    assert settings.gate_manifest_path == "data/manifests/model-versions/uncertainty-gate-v1.json"
+    assert settings.evaluation_model_name == "uncertainty-evaluation-v1"
+    assert settings.bootstrap_repetitions == 500
+    assert settings.bootstrap_seed == 2026
+    assert settings.evaluation_artifact_dir == "artifacts/models/uncertainty-evaluation-v1"
+    assert (
+        settings.evaluation_manifest_path
+        == "data/manifests/model-versions/uncertainty-evaluation-v1.json"
+    )
     assert settings.abstain_on_ood is True
 
 

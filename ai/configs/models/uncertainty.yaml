@@ -1,7 +1,8 @@
 model_name: uncertainty-v1
-training_pipeline_version: 6
+training_pipeline_version: 7
 seed: 2026
 gate_model_name: uncertainty-gate-v1
+evaluation_model_name: uncertainty-evaluation-v1
 dataset_config: ai/configs/data/ddxplus.yaml
 baseline_model_manifest: data/manifests/model-versions/naive-bayes-v1.json
 dual_pass_active_manifest: data/manifests/model-versions/dual-pass-active-v1.json
@@ -26,6 +27,8 @@ abstention:
 evaluation:
   development_audit_fraction: 0.5
   stress_fixture_count: 100
+  bootstrap_repetitions: 500
+  bootstrap_seed: 2026
 training:
   artifact_dir: artifacts/models/uncertainty-v1
   manifest_path: data/manifests/model-versions/uncertainty-v1.json
@@ -33,4 +36,6 @@ training:
   ood_manifest_path: data/manifests/model-versions/ood-v1.json
   gate_artifact_dir: artifacts/models/uncertainty-gate-v1
   gate_manifest_path: data/manifests/model-versions/uncertainty-gate-v1.json
-notes: AI-4d combines split-conformal and OOD assessments through a deterministic abstention gate.
+  evaluation_artifact_dir: artifacts/models/uncertainty-evaluation-v1
+  evaluation_manifest_path: data/manifests/model-versions/uncertainty-evaluation-v1.json
+notes: AI-4e consolidates ablation metrics and case-level bootstrap confidence intervals.
