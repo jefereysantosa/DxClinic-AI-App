@@ -23,6 +23,10 @@ class UncertaintySettings:
     ood_enabled: bool
     ood_method: str | None
     abstain_on_ood: bool
+    quantile_overflow: str
+    development_audit_fraction: float
+    artifact_dir: str
+    manifest_path: str
 
 
 def load_uncertainty_settings(
@@ -50,6 +54,13 @@ def load_uncertainty_settings(
         raise ValueError("ood.enabled must be boolean")
     if config["ood"]["enabled"] and config["abstention"]["on_ood"] is False:
         raise ValueError("OOD abstention cannot be disabled while OOD detection is enabled")
+    if conformal["quantile_overflow"] != "error":
+        raise ValueError("Insufficient calibration ranks must raise an error")
+    fraction = config["evaluation"]["development_audit_fraction"]
+    if isinstance(fraction, bool) or not isinstance(fraction, int | float):
+        raise ValueError("development_audit_fraction must be numeric")
+    if not 0 < fraction < 1:
+        raise ValueError("development_audit_fraction must be between 0 and 1")
     return UncertaintySettings(
         model_name=config["model_name"],
         training_pipeline_version=config["training_pipeline_version"],
@@ -67,4 +78,8 @@ def load_uncertainty_settings(
         ood_enabled=config["ood"]["enabled"],
         ood_method=config["ood"]["method"],
         abstain_on_ood=config["abstention"]["on_ood"],
+        quantile_overflow=conformal["quantile_overflow"],
+        development_audit_fraction=fraction,
+        artifact_dir=config["training"]["artifact_dir"],
+        manifest_path=config["training"]["manifest_path"],
     )

@@ -1,6 +1,7 @@
 import argparse
 from pathlib import Path
 
+from dxclinic_ai.models.conformal_training import run_conformal_training
 from dxclinic_ai.models.dual_pass_training import run_dual_pass_active_training
 from dxclinic_ai.models.training import run_naive_bayes_training
 
@@ -11,7 +12,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--config", type=Path)
     parser.add_argument(
         "--model",
-        choices=["naive-bayes", "dual-pass-active"],
+        choices=["naive-bayes", "dual-pass-active", "conformal"],
         default="naive-bayes",
     )
     parser.add_argument("--force", action="store_true", help="Retrain even if artifacts are valid")
@@ -39,6 +40,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Final top-3 recall: {final['top_3_recall']:.6f}")
         print(f"Mean question cost: {final['mean_cost']:.6f}")
         print(f"Top-1 improvement over random: {comparison['top_1_recall']:.6f}")
+    elif args.model == "conformal":
+        config = args.config or Path("ai/configs/models/uncertainty.yaml")
+        manifest = run_conformal_training(config, args.root, args.force)
+        metrics = manifest["development_audit"]
+        print(f"Development coverage: {metrics['coverage']:.6f}")
+        print(f"Mean prediction-set size: {metrics['mean_prediction_set_size']:.6f}")
+        print(f"Abstention rate: {metrics['abstention_rate']:.6f}")
+        print(f"Selective risk: {metrics['selective_risk']['top_1_error']}")
     else:
         raise ValueError(f"Unsupported model: {args.model}")
     print(f"Model status: {manifest['status']}")

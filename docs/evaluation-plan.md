@@ -62,6 +62,22 @@ Model aktif dan metrik identik byte-for-byte setelah training ulang. Detail hasi
 
 AI-4a menetapkan nonconformity score `1 − probability[kelas benar]`, prediction-set size, coverage, empty-set rate, dan selective risk sebagai top-1 error pada kasus yang tidak abstain. Kontrak hasil tersedia di `ai/src/dxclinic_ai/uncertainty/types.py`, metrik di `metrics.py`, dan konfigurasi di `ai/configs/models/uncertainty.yaml`. Unit test memvalidasi formula dan batas input tanpa membuka held-out test. Kalibrasi split-conformal dan OOD detector dikerjakan pada tahap berikutnya sehingga belum ada klaim coverage dari fondasi ini.
 
+## Hasil split-conformal AI-4b
+
+Quantile `higher` dibentuk dengan peringkat `ceil((n+1)(1−alpha))`; konfigurasi menolak kasus kalibrasi yang tidak cukup untuk peringkat tersebut. Audit development membentuk quantile pada 51.280 kasus train-only dan mengevaluasinya pada 51.281 kasus audit. Calibrator final dibentuk pada 132.448 kasus official calibration.
+
+| Metrik | Development audit | Official calibration fit diagnostics |
+| --- | ---: | ---: |
+| Coverage | 0.899690 | 0.900014 |
+| Target coverage | 0.90 | 0.90 |
+| Mean prediction-set size | 0.899690 | 0.900014 |
+| Abstention rate | 0.100310 | 0.099986 |
+| Selective risk pada covered cases | 0.0 | 0.0 |
+
+Development coverage diperoleh pada audit split yang tidak membentuk quantile. Official calibration diagnostics bukan estimasi coverage independen karena dihitung pada kasus yang sama dengan fitting quantile. Threshold final sangat kecil (`9.551079926950479e-10`) karena probabilitas MultinomialNB sangat tajam; prediction set cenderung berisi satu label atau kosong. Kondisi distribution shift tetap memerlukan OOD gate pada AI-4c.
+
+Calibrator final, development calibrator, dan metrik identik byte-for-byte setelah training ulang. Detail artefak tersedia di `data/manifests/model-versions/uncertainty-v1.json`. Held-out test belum dijalankan.
+
 ## Parameter awal yang ditetapkan
 
 Parameter berikut disetujui koordinator pada 2026-12-26 untuk proof-of-concept pada data sintetis. Nilai ini merupakan acceptance criteria yang dapat menghasilkan kegagalan evaluasi, bukan klaim bahwa sistem telah memenuhi keselamatan klinis.

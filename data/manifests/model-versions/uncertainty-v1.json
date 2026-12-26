@@ -1,0 +1,90 @@
+{
+  "artifacts": {
+    "conformal_model": {
+      "path": "artifacts/models/uncertainty-v1/conformal.joblib",
+      "sha256": "8b5523544ad1f1a418eb217c998d064d130b499d64debe3004971080c88e5771",
+      "size_bytes": 1347
+    },
+    "development_conformal_model": {
+      "path": "artifacts/models/uncertainty-v1/development_conformal.joblib",
+      "sha256": "92e5fba19b0b02e8796fc500950e57b1f46e3da24656269c46f0f039bd34dca1",
+      "size_bytes": 1357
+    },
+    "development_split": {
+      "path": "artifacts/models/uncertainty-v1/development-split.npz",
+      "sha256": "7c0cdb89ee20b4c38cad5e0775b3654cc6292e803d8f2d9f7192e4f3b6d56b50",
+      "size_bytes": 342464
+    },
+    "metrics": {
+      "path": "artifacts/models/uncertainty-v1/metrics.json",
+      "sha256": "f67c3d0dd2b536a68c72c75be202b0d1bd4745f35c1ac4df73cabe86903306de",
+      "size_bytes": 1036
+    }
+  },
+  "calibration_fit_diagnostics": {
+    "abstention_rate": 0.09998640976081179,
+    "alpha": 0.1,
+    "case_count": 132448,
+    "coverage": 0.9000135902391883,
+    "empty_prediction_set_rate": 0.09998640976081179,
+    "max_prediction_set_size": 1,
+    "mean_prediction_set_size": 0.9000135902391883,
+    "selective_risk": {
+      "abstention_rate": 0.09998640976081179,
+      "coverage": 0.9000135902391883,
+      "covered_case_count": 119205,
+      "top_1_error": 0.0
+    },
+    "target_coverage": 0.9
+  },
+  "created_at": "2026-12-26T15:23:23.553287+00:00",
+  "data_lineage": {
+    "baseline_manifest": {
+      "path": "data/manifests/model-versions/naive-bayes-v1.json",
+      "sha256": "dbba59270b4b5c6da03f7bdb8dc04185ddd35ccedd3cf92b55730bfd9f255b4b"
+    },
+    "baseline_training_cache_key": "772d68c5667421254ab4118a3a8fb3c1810e5c4841f1a3be5aef4d8a32702960",
+    "dataset": "DDXPlus",
+    "preprocessing_cache_key": "b0ffb550911b391599f9c86375b215152069ee375d61c29e7e23b86f8a373c2f"
+  },
+  "development_audit": {
+    "abstention_rate": 0.1003100563561553,
+    "alpha": 0.1,
+    "case_count": 51281,
+    "coverage": 0.8996899436438447,
+    "empty_prediction_set_rate": 0.1003100563561553,
+    "max_prediction_set_size": 1,
+    "mean_prediction_set_size": 0.8996899436438447,
+    "selective_risk": {
+      "abstention_rate": 0.1003100563561553,
+      "coverage": 0.8996899436438447,
+      "covered_case_count": 46137,
+      "top_1_error": 0.0
+    },
+    "target_coverage": 0.9
+  },
+  "evaluation_protocol": {
+    "final_test_status": "locked",
+    "path": "ai/configs/evaluation/protocol.yaml",
+    "sha256": "6d57c00251e8724b6c7937c302448486b194f202136723e822bd8cb1a3d2fac4"
+  },
+  "limitations": [
+    "Development coverage is measured on an audit split from train-only internal validation.",
+    "Official calibration diagnostics use the same cases that formed the quantile and are not independent coverage estimates.",
+    "OOD detection is implemented separately in AI-4c.",
+    "No held-out test evaluation was performed."
+  ],
+  "model_name": "uncertainty-v1",
+  "model_type": "split_conformal",
+  "status": "development_conformal_complete",
+  "training_cache_key": "6cf94565439646b45363522cff57925c8a63491e08078b848476cc163a8d3355",
+  "training_config": {
+    "alpha": 0.1,
+    "development_audit_fraction": 0.5,
+    "nonconformity": "one_minus_true_probability",
+    "path": "ai/configs/models/uncertainty.yaml",
+    "quantile_method": "higher",
+    "quantile_overflow": "error",
+    "sha256": "ef459e879884892d4e7267dffc9064c4ffbf1e4b003ebd18e44afdd991dda6d2"
+  }
+}

@@ -122,6 +122,30 @@ Konfigurasi awal berada di `configs/models/uncertainty.yaml`. Fondasi ini menyed
 
 AI-4a hanya berisi kontrak dan metric primitives. Kalibrasi quantile split-conformal dikerjakan pada AI-4b, sedangkan metode OOD dikerjakan pada AI-4c. Belum ada klaim coverage atau keamanan klinis dari fondasi ini.
 
+## AI-4b: split-conformal prediction
+
+Implementasi split-conformal tersedia di `src/dxclinic_ai/uncertainty/conformal.py` dengan konfigurasi `configs/models/uncertainty.yaml`.
+
+```bash
+dxclinic-train --model conformal         # Gunakan cache jika valid
+dxclinic-train --model conformal --force # Kalibrasi ulang untuk reproduksi
+```
+
+Quantile `higher` dihitung dengan peringkat `ceil((n+1)(1−alpha))` pada nonconformity scores yang diurutkan. Jika jumlah kasus tidak cukup untuk membentuk peringkat tersebut, pipeline menolak dengan error eksplisit. Calibrator menyimpan prediction set, alpha, threshold, model version, dan calibration version; empty prediction set menghasilkan abstention.
+
+Audit development menggunakan 51.280 kasus train-only untuk membentuk quantile dan 51.281 kasus audit untuk evaluasi. Calibrator final kemudian dibentuk pada 132.448 kasus official calibration.
+
+| Hasil | Development audit | Official calibration fit diagnostics |
+| --- | ---: | ---: |
+| Coverage | 0.899690 | 0.900014 |
+| Mean prediction-set size | 0.899690 | 0.900014 |
+| Abstention rate | 0.100310 | 0.099986 |
+| Selective risk pada covered cases | 0.0 | 0.0 |
+
+Target coverage adalah 0.90. Development coverage diukur pada kasus audit yang tidak membentuk quantile, sedangkan angka official calibration adalah diagnostik pada kasus yang sama dengan pembentukan quantile sehingga bukan estimasi independen. Selective risk nol pada subset covered tidak boleh ditafsirkan sebagai bukti keamanan klinis.
+
+Artefak berada di `artifacts/models/uncertainty-v1/`, dan manifest terlacak di `data/manifests/model-versions/uncertainty-v1.json`. Model final serta development calibrator dan metrik identik byte-for-byte pada training ulang. OOD detector tetap menjadi pekerjaan AI-4c dan held-out test tetap terkunci.
+
 ## Aturan eksperimen
 
 - Split dilakukan pada tingkat kasus dan manifest disimpan sebelum pelatihan.

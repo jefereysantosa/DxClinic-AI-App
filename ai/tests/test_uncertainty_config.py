@@ -18,6 +18,10 @@ def test_current_uncertainty_config_uses_the_approved_protocol():
     assert settings.target_coverage == 0.9
     assert settings.nonconformity == "one_minus_true_probability"
     assert settings.quantile_method == "higher"
+    assert settings.quantile_overflow == "error"
+    assert settings.development_audit_fraction == 0.5
+    assert settings.artifact_dir == "artifacts/models/uncertainty-v1"
+    assert settings.manifest_path == "data/manifests/model-versions/uncertainty-v1.json"
     assert settings.calibration_partition == "calibration"
     assert settings.ood_enabled is True
     assert settings.ood_method is None

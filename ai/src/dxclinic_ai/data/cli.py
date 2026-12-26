@@ -9,6 +9,7 @@ from dxclinic_ai.evaluation.protocol import (
     validate_development_protocol,
     validate_experiment_alignment,
 )
+from dxclinic_ai.uncertainty.config import load_uncertainty_settings
 
 
 def _config(args: argparse.Namespace) -> DataConfig:
@@ -76,8 +77,13 @@ def main(argv: list[str] | None = None) -> int:
         validate_development_protocol(protocol)
         experiment = load_yaml(config.resolve("ai/configs/experiments/full_system.yaml"))
         validate_experiment_alignment(experiment, protocol)
+        settings = load_uncertainty_settings(
+            config.resolve("ai/configs/models/uncertainty.yaml"),
+            config.protocol_path,
+        )
         pending = pending_test_requirements(protocol)
         print("Dataset, protocol parameters, and experiment alignment are valid")
+        print(f"Conformal config is valid: {settings.model_name}")
         print(
             "Parameters: "
             f"alpha={protocol['conformal']['alpha']}, "

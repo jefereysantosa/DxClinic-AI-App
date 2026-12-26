@@ -1,5 +1,5 @@
 model_name: uncertainty-v1
-training_pipeline_version: 1
+training_pipeline_version: 2
 seed: 2026
 dataset_config: ai/configs/data/ddxplus.yaml
 baseline_model_manifest: data/manifests/model-versions/naive-bayes-v1.json
@@ -8,6 +8,7 @@ conformal:
   method: split
   nonconformity: one_minus_true_probability
   quantile_method: higher
+  quantile_overflow: error
   calibration_partition: calibration
   allow_empty_prediction_set: true
 ood:
@@ -16,4 +17,9 @@ ood:
 abstention:
   on_empty_prediction_set: true
   on_ood: true
-notes: AI-4a foundation contracts only. Calibration is implemented in AI-4b and the OOD method in AI-4c.
+evaluation:
+  development_audit_fraction: 0.5
+training:
+  artifact_dir: artifacts/models/uncertainty-v1
+  manifest_path: data/manifests/model-versions/uncertainty-v1.json
+notes: AI-4b implements split-conformal calibration. The OOD method is implemented separately in AI-4c.

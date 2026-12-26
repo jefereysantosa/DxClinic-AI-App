@@ -71,6 +71,7 @@ dxclinic-data inventory
 dxclinic-data prepare
 dxclinic-train --model naive-bayes
 dxclinic-train --model dual-pass-active
+dxclinic-train --model conformal
 ```
 
 `download` memverifikasi file yang sudah ada sebelum mengunduh ulang. Dataset dan hasil preprocessing tetap lokal serta diabaikan Git; inventory dan split manifest dapat dilacak. Dependensi gradient boosting tersedia melalui extra `boosting`. MIMIC-CDM tidak diunduh otomatis karena memerlukan credentialing PhysioNet.
