@@ -80,6 +80,36 @@ Model final disimpan di `artifacts/models/naive-bayes-v1/model.joblib`; model in
 
 Hasil ini bukan hasil held-out test atau klaim performa klinis. Calibration/test tidak digunakan untuk fitting maupun model selection. Evaluasi red flag dan selective risk dilakukan pada tahap berikutnya.
 
+## AI-3: dual-pass dan active questions
+
+Konfigurasi AI-3 berada di `configs/models/dual_pass_active.yaml`.
+
+```bash
+dxclinic-train --model dual-pass-active         # Gunakan cache jika valid
+dxclinic-train --model dual-pass-active --force # Evaluasi dan latih ulang komponen
+```
+
+Dual-pass menggunakan blinded distribution dari baseline dan anchored distribution yang dihitung dengan likelihood ratio reliabilitas anchor. Anchor pengembangan berasal dari `differential_top1` DDXPlus dan reliabilitasnya hanya dipelajari dari train. Untuk setiap kandidat disimpan blinded probability, anchored probability, dan `Δd = anchored − blinded`.
+
+Active questions menghitung expected information gain, JS-divergence disagreement resolution, red-flag relevance berbasis metadata severity, dan question cost. Strategi full dibandingkan dengan information-gain-only, uncertainty sampling, dan random selection melalui recall per jumlah pertanyaan serta beban pengguna. Simulator hanya membuka jawaban setelah pertanyaan dipilih.
+
+Severity relevance merupakan research proxy, bukan aturan red flag klinis tervalidasi. Expected answer multi-choice memakai normalized marginal approximation. Opposing evidence tidak disimpulkan dari evidence yang hilang; bagian tersebut memerlukan aturan kontradiksi terkurasi.
+
+Hasil evaluasi pada 100 kasus stratified internal-validation dan maksimum lima pertanyaan:
+
+| Strategi | Top-1 awal | Top-1 akhir | Top-3 akhir | Mean cost |
+| --- | ---: | ---: | ---: | ---: |
+| Full | 0.360 | 0.520 | 0.730 | 5.000 |
+| Information-gain-only | 0.360 | 0.520 | 0.690 | 5.000 |
+| Uncertainty | 0.360 | 0.910 | 0.950 | 7.000 |
+| Random | 0.360 | 0.475 | 0.670 | 5.114 |
+
+Full meningkatkan top-1 sebesar 0.045 dan top-3 sebesar 0.060 dibanding random. Dibanding information-gain-only, top-1 sama dan top-3 meningkat 0.040. Namun full berada di bawah uncertainty sebesar 0.390 untuk top-1 dan 0.220 untuk top-3 dengan biaya lebih rendah 2.0. Dengan demikian, fungsi akuisisi saat ini belum menunjukkan keunggulan terhadap uncertainty sampling pada sampel pengembangan.
+
+Uncertainty memilih lima pertanyaan multi-choice/kategorikal `E_54`–`E_58`, sedangkan full lebih memilih pertanyaan binary berbiaya rendah. Hasil ini memerlukan peninjauan bobot dan normalisasi cost pada iterasi berikutnya. Anchored recall merupakan hasil simulasi anchor, bukan akurasi diagnosis dokter.
+
+Model aktif dan metrik evaluasi identik byte-for-byte setelah perbaikan determinisme urutan evidence. Artefak berada di `artifacts/models/dual-pass-active-v1/`, dan manifest terlacak di `data/manifests/model-versions/dual-pass-active-v1.json`.
+
 ## Aturan eksperimen
 
 - Split dilakukan pada tingkat kasus dan manifest disimpan sebelum pelatihan.

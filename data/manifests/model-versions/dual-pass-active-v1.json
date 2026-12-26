@@ -1,0 +1,2011 @@
+{
+  "artifacts": {
+    "active_learning_model": {
+      "path": "artifacts/models/dual-pass-active-v1/active_learning.joblib",
+      "sha256": "bf3d5e41cc0440fe44c210342bd37327853a4b481f7ee2a41663f661903cf6c1",
+      "size_bytes": 899169
+    },
+    "evaluation_indices": {
+      "path": "artifacts/models/dual-pass-active-v1/evaluation-indices.npz",
+      "sha256": "0b0b2108e4348a2ec7a56b3a1f30b1d064e17b9bc70dc459f52737f845284450",
+      "size_bytes": 3123303
+    },
+    "metrics": {
+      "path": "artifacts/models/dual-pass-active-v1/metrics.json",
+      "sha256": "2bcaf59b03a8212f94b1f76151c660ff859032cada4df639ac22c339fef3b229",
+      "size_bytes": 66420
+    }
+  },
+  "created_at": "2026-12-26T07:58:06.299751+00:00",
+  "data_lineage": {
+    "baseline_manifest": {
+      "path": "data/manifests/model-versions/naive-bayes-v1.json",
+      "sha256": "dbba59270b4b5c6da03f7bdb8dc04185ddd35ccedd3cf92b55730bfd9f255b4b"
+    },
+    "baseline_training_cache_key": "772d68c5667421254ab4118a3a8fb3c1810e5c4841f1a3be5aef4d8a32702960",
+    "dataset": "DDXPlus",
+    "feature_schema_sha256": "22ee6f7e4db0ca3ec62ff66b483d97ec0fb4ec5f3776ac4883764cbe4a539ef4",
+    "preprocessing_cache_key": "b0ffb550911b391599f9c86375b215152069ee375d61c29e7e23b86f8a373c2f"
+  },
+  "development_evaluation": {
+    "evaluation_case_count": 100,
+    "final_comparisons": {
+      "full_minus_information_gain_only": {
+        "mean_cost": 0.0,
+        "top_1_recall": 0.0,
+        "top_3_recall": 0.040000000000000036
+      },
+      "full_minus_random": {
+        "mean_cost": -0.11374999999999957,
+        "top_1_recall": 0.04500000000000004,
+        "top_3_recall": 0.05999999999999994
+      },
+      "full_minus_uncertainty": {
+        "mean_cost": -2.0,
+        "top_1_recall": -0.39,
+        "top_3_recall": -0.21999999999999997
+      }
+    },
+    "max_questions": 5,
+    "strategies": {
+      "full": {
+        "case_count": 100,
+        "examples": [
+          {
+            "anchor_label": "Scombroid food poisoning",
+            "case_id": "train:00000023",
+            "evidence_assessment": {
+              "anchor_label": "Scombroid food poisoning",
+              "evidence_gaps": [
+                "E_130",
+                "E_131",
+                "E_132",
+                "E_133",
+                "E_134",
+                "E_135",
+                "E_136",
+                "E_148",
+                "E_155",
+                "E_187",
+                "E_204",
+                "E_214",
+                "E_51",
+                "E_66",
+                "E_92"
+              ],
+              "opposing_evidence": [],
+              "opposing_evidence_status": "requires_curated_contradiction_rules",
+              "supporting_evidence": [
+                "E_129",
+                "E_82"
+              ],
+              "unmatched_evidence_for_review": []
+            },
+            "questions": [
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.3036002439685982,
+                  "information_gain": 0.22805144837480262,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.9678730012189122,
+                  "normalized_information_gain": 0.46063661504265585,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_53",
+                  "red_flag_relevance": 1.0,
+                  "score": 3428509.6162615684
+                },
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_53",
+                "step": 1
+              },
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.05261528771820867,
+                  "information_gain": 0.18891201522111056,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.17284881759737838,
+                  "normalized_information_gain": 0.4290857434472563,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_124",
+                  "red_flag_relevance": 1.0,
+                  "score": 2601934.561044635
+                },
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_124",
+                "step": 2
+              },
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.04903990582400641,
+                  "information_gain": 0.1856966028961713,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.16152337756288648,
+                  "normalized_information_gain": 0.4264937523728824,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_50",
+                  "red_flag_relevance": 1.0,
+                  "score": 2588017.129935769
+                },
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_50",
+                "step": 3
+              },
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.051441862779954495,
+                  "information_gain": 0.15449199878048248,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.16913185695753036,
+                  "normalized_information_gain": 0.4013392629408733,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_129",
+                  "red_flag_relevance": 1.0,
+                  "score": 2570471.1198984035
+                },
+                "answer_tokens": [
+                  "E_129"
+                ],
+                "cost": 1.0,
+                "question": "E_129",
+                "step": 4
+              },
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.011541770704794521,
+                  "information_gain": 0.04583733295658621,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.8765517278075139,
+                  "normalized_information_gain": 0.644364225417306,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_66",
+                  "red_flag_relevance": 1.0,
+                  "score": 3520915.95322482
+                },
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_66",
+                "step": 5
+              }
+            ],
+            "reflection": [
+              {
+                "anchored_probability": 0.9978127469113508,
+                "blinded_probability": 0.7724954699153898,
+                "delta_probability": 0.22531727699596105,
+                "label": "Scombroid food poisoning"
+              },
+              {
+                "anchored_probability": 0.002184044360799241,
+                "blinded_probability": 0.227170778071439,
+                "delta_probability": -0.22498673371063976,
+                "label": "Anaphylaxis"
+              },
+              {
+                "anchored_probability": 1.038245196450424e-06,
+                "blinded_probability": 0.00010799183997355502,
+                "delta_probability": -0.00010695359477710459,
+                "label": "PSVT"
+              }
+            ],
+            "states": [
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 0.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.03328625896903072,
+                "question_count": 0,
+                "rank_shift": 0.12244897959183673,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 1.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.03328625896903072,
+                "question_count": 1,
+                "rank_shift": 0.12244897959183673,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 2.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.03328625896903072,
+                "question_count": 2,
+                "rank_shift": 0.12244897959183673,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 3.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.03328625896903072,
+                "question_count": 3,
+                "rank_shift": 0.12244897959183673,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 4.0,
+                "evidence_count": 2,
+                "mean_absolute_delta": 0.009196623550855557,
+                "question_count": 4,
+                "rank_shift": 0.0,
+                "top_1": 1.0,
+                "top_3": 1.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 5.0,
+                "evidence_count": 2,
+                "mean_absolute_delta": 0.009196623550855557,
+                "question_count": 5,
+                "rank_shift": 0.0,
+                "top_1": 1.0,
+                "top_3": 1.0
+              }
+            ],
+            "true_label": "Scombroid food poisoning"
+          },
+          {
+            "anchor_label": "Possible NSTEMI / STEMI",
+            "case_id": "train:00014055",
+            "evidence_assessment": {
+              "anchor_label": "Possible NSTEMI / STEMI",
+              "evidence_gaps": [
+                "E_104",
+                "E_105",
+                "E_108",
+                "E_148",
+                "E_161",
+                "E_191",
+                "E_2",
+                "E_204",
+                "E_225",
+                "E_53",
+                "E_54",
+                "E_55",
+                "E_56",
+                "E_57",
+                "E_58",
+                "E_59",
+                "E_66",
+                "E_69",
+                "E_70",
+                "E_71",
+                "E_79",
+                "E_89"
+              ],
+              "opposing_evidence": [],
+              "opposing_evidence_status": "requires_curated_contradiction_rules",
+              "supporting_evidence": [
+                "E_50"
+              ],
+              "unmatched_evidence_for_review": []
+            },
+            "questions": [
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.12936293253112757,
+                  "information_gain": 0.360424881523876,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.6065091540160314,
+                  "normalized_information_gain": 0.6206833952531706,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_201",
+                  "red_flag_relevance": 1.0,
+                  "score": 3227192.549269202
+                },
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_201",
+                "step": 1
+              },
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.08757373835002147,
+                  "information_gain": 0.1918928853433406,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.4105890794888571,
+                  "normalized_information_gain": 0.35930816167938495,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_91",
+                  "red_flag_relevance": 1.0,
+                  "score": 2769897.2411682424
+                },
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_91",
+                "step": 2
+              },
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.055773849374694595,
+                  "information_gain": 0.19998447446862366,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.26150181566172276,
+                  "normalized_information_gain": 0.371857357354599,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_124",
+                  "red_flag_relevance": 1.0,
+                  "score": 2633359.173016322
+                },
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_124",
+                "step": 3
+              },
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.06769843925906122,
+                  "information_gain": 0.14422065342416812,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.31740781204744345,
+                  "normalized_information_gain": 0.2853735911809166,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_129",
+                  "red_flag_relevance": 1.0,
+                  "score": 2602781.40322836
+                },
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_129",
+                "step": 4
+              },
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.03983915411313399,
+                  "information_gain": 0.1512762634537761,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.18679526186499354,
+                  "normalized_information_gain": 0.29631609326532093,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_151",
+                  "red_flag_relevance": 1.0,
+                  "score": 2483111.355130315
+                },
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_151",
+                "step": 5
+              }
+            ],
+            "reflection": [
+              {
+                "anchored_probability": 0.9172032941819236,
+                "blinded_probability": 0.07617267945511148,
+                "delta_probability": 0.8410306147268121,
+                "label": "Possible NSTEMI / STEMI"
+              },
+              {
+                "anchored_probability": 0.04534530555078448,
+                "blinded_probability": 0.5059528843854639,
+                "delta_probability": -0.46060757883467945,
+                "label": "URTI"
+              },
+              {
+                "anchored_probability": 0.010121129541334461,
+                "blinded_probability": 0.11292932360863774,
+                "delta_probability": -0.10280819406730328,
+                "label": "Panic attack"
+              }
+            ],
+            "states": [
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 0.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 0,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 1.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 1,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 2.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 2,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 3.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 3,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 4.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 4,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 5.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 5,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              }
+            ],
+            "true_label": "Unstable angina"
+          }
+        ],
+        "random_repetitions": 1,
+        "recall_by_question_count": [
+          {
+            "anchored_top_1_recall": 0.78,
+            "anchored_top_3_recall": 0.82,
+            "mean_absolute_delta": 0.023215469089401863,
+            "mean_cost": 0.0,
+            "mean_evidence_count": 1.0,
+            "mean_rank_shift": 0.2681632653061224,
+            "question_count": 0,
+            "top_1_recall": 0.36,
+            "top_3_recall": 0.57
+          },
+          {
+            "anchored_top_1_recall": 0.79,
+            "anchored_top_3_recall": 0.83,
+            "mean_absolute_delta": 0.021493736390125112,
+            "mean_cost": 1.0,
+            "mean_evidence_count": 1.28,
+            "mean_rank_shift": 0.25469387755102035,
+            "question_count": 1,
+            "top_1_recall": 0.4,
+            "top_3_recall": 0.58
+          },
+          {
+            "anchored_top_1_recall": 0.82,
+            "anchored_top_3_recall": 0.88,
+            "mean_absolute_delta": 0.01910281068917436,
+            "mean_cost": 2.0,
+            "mean_evidence_count": 1.5,
+            "mean_rank_shift": 0.26163265306122446,
+            "question_count": 2,
+            "top_1_recall": 0.44,
+            "top_3_recall": 0.64
+          },
+          {
+            "anchored_top_1_recall": 0.82,
+            "anchored_top_3_recall": 0.89,
+            "mean_absolute_delta": 0.018011296072125534,
+            "mean_cost": 3.0,
+            "mean_evidence_count": 1.74,
+            "mean_rank_shift": 0.25306122448979584,
+            "question_count": 3,
+            "top_1_recall": 0.47,
+            "top_3_recall": 0.66
+          },
+          {
+            "anchored_top_1_recall": 0.82,
+            "anchored_top_3_recall": 0.89,
+            "mean_absolute_delta": 0.01722691479258157,
+            "mean_cost": 4.0,
+            "mean_evidence_count": 1.91,
+            "mean_rank_shift": 0.24163265306122444,
+            "question_count": 4,
+            "top_1_recall": 0.5,
+            "top_3_recall": 0.68
+          },
+          {
+            "anchored_top_1_recall": 0.82,
+            "anchored_top_3_recall": 0.89,
+            "mean_absolute_delta": 0.01682527934802161,
+            "mean_cost": 5.0,
+            "mean_evidence_count": 2.13,
+            "mean_rank_shift": 0.233469387755102,
+            "question_count": 5,
+            "top_1_recall": 0.52,
+            "top_3_recall": 0.73
+          }
+        ],
+        "selected_question_counts": {
+          "E_124": 61,
+          "E_129": 65,
+          "E_144": 7,
+          "E_148": 16,
+          "E_151": 14,
+          "E_178": 8,
+          "E_201": 41,
+          "E_39": 8,
+          "E_41": 11,
+          "E_50": 41,
+          "E_53": 45,
+          "E_66": 49,
+          "E_67": 9,
+          "E_69": 6,
+          "E_70": 15,
+          "E_73": 10,
+          "E_79": 28,
+          "E_82": 6,
+          "E_89": 3,
+          "E_91": 33
+        }
+      },
+      "information_gain_only": {
+        "case_count": 100,
+        "examples": [
+          {
+            "anchor_label": "Scombroid food poisoning",
+            "case_id": "train:00000023",
+            "evidence_assessment": {
+              "anchor_label": "Scombroid food poisoning",
+              "evidence_gaps": [
+                "E_130",
+                "E_131",
+                "E_132",
+                "E_133",
+                "E_134",
+                "E_135",
+                "E_136",
+                "E_148",
+                "E_155",
+                "E_187",
+                "E_204",
+                "E_214",
+                "E_51",
+                "E_66",
+                "E_92"
+              ],
+              "opposing_evidence": [],
+              "opposing_evidence_status": "requires_curated_contradiction_rules",
+              "supporting_evidence": [
+                "E_129",
+                "E_82"
+              ],
+              "unmatched_evidence_for_review": []
+            },
+            "questions": [
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.3036002439685982,
+                  "information_gain": 0.22805144837480262,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.9678730012189122,
+                  "normalized_information_gain": 0.46063661504265585,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_53",
+                  "red_flag_relevance": 1.0,
+                  "score": 1428509.6162615682
+                },
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_53",
+                "step": 1
+              },
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.05261528771820867,
+                  "information_gain": 0.18891201522111056,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.17284881759737838,
+                  "normalized_information_gain": 0.4290857434472563,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_124",
+                  "red_flag_relevance": 1.0,
+                  "score": 601934.5610446348
+                },
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_124",
+                "step": 2
+              },
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.04903990582400641,
+                  "information_gain": 0.1856966028961713,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.16152337756288648,
+                  "normalized_information_gain": 0.4264937523728824,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_50",
+                  "red_flag_relevance": 1.0,
+                  "score": 588017.1299357689
+                },
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_50",
+                "step": 3
+              },
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.051441862779954495,
+                  "information_gain": 0.15449199878048248,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.16913185695753036,
+                  "normalized_information_gain": 0.4013392629408733,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_129",
+                  "red_flag_relevance": 1.0,
+                  "score": 570471.1198984036
+                },
+                "answer_tokens": [
+                  "E_129"
+                ],
+                "cost": 1.0,
+                "question": "E_129",
+                "step": 4
+              },
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.011541770704794521,
+                  "information_gain": 0.04583733295658621,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.8765517278075139,
+                  "normalized_information_gain": 0.644364225417306,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_66",
+                  "red_flag_relevance": 1.0,
+                  "score": 1520915.95322482
+                },
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_66",
+                "step": 5
+              }
+            ],
+            "reflection": [
+              {
+                "anchored_probability": 0.9978127469113508,
+                "blinded_probability": 0.7724954699153898,
+                "delta_probability": 0.22531727699596105,
+                "label": "Scombroid food poisoning"
+              },
+              {
+                "anchored_probability": 0.002184044360799241,
+                "blinded_probability": 0.227170778071439,
+                "delta_probability": -0.22498673371063976,
+                "label": "Anaphylaxis"
+              },
+              {
+                "anchored_probability": 1.038245196450424e-06,
+                "blinded_probability": 0.00010799183997355502,
+                "delta_probability": -0.00010695359477710459,
+                "label": "PSVT"
+              }
+            ],
+            "states": [
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 0.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.03328625896903072,
+                "question_count": 0,
+                "rank_shift": 0.12244897959183673,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 1.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.03328625896903072,
+                "question_count": 1,
+                "rank_shift": 0.12244897959183673,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 2.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.03328625896903072,
+                "question_count": 2,
+                "rank_shift": 0.12244897959183673,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 3.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.03328625896903072,
+                "question_count": 3,
+                "rank_shift": 0.12244897959183673,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 4.0,
+                "evidence_count": 2,
+                "mean_absolute_delta": 0.009196623550855557,
+                "question_count": 4,
+                "rank_shift": 0.0,
+                "top_1": 1.0,
+                "top_3": 1.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 5.0,
+                "evidence_count": 2,
+                "mean_absolute_delta": 0.009196623550855557,
+                "question_count": 5,
+                "rank_shift": 0.0,
+                "top_1": 1.0,
+                "top_3": 1.0
+              }
+            ],
+            "true_label": "Scombroid food poisoning"
+          },
+          {
+            "anchor_label": "Possible NSTEMI / STEMI",
+            "case_id": "train:00014055",
+            "evidence_assessment": {
+              "anchor_label": "Possible NSTEMI / STEMI",
+              "evidence_gaps": [
+                "E_104",
+                "E_105",
+                "E_108",
+                "E_148",
+                "E_161",
+                "E_191",
+                "E_2",
+                "E_204",
+                "E_225",
+                "E_53",
+                "E_54",
+                "E_55",
+                "E_56",
+                "E_57",
+                "E_58",
+                "E_59",
+                "E_66",
+                "E_69",
+                "E_70",
+                "E_71",
+                "E_79",
+                "E_89"
+              ],
+              "opposing_evidence": [],
+              "opposing_evidence_status": "requires_curated_contradiction_rules",
+              "supporting_evidence": [
+                "E_50"
+              ],
+              "unmatched_evidence_for_review": []
+            },
+            "questions": [
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.12936293253112757,
+                  "information_gain": 0.360424881523876,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.6065091540160314,
+                  "normalized_information_gain": 0.6206833952531706,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_201",
+                  "red_flag_relevance": 1.0,
+                  "score": 1227192.5492692022
+                },
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_201",
+                "step": 1
+              },
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.08211857447343374,
+                  "information_gain": 0.2464836035229223,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.38501366138849474,
+                  "normalized_information_gain": 0.44397256985422173,
+                  "normalized_red_flag_relevance": 0.7500000000000001,
+                  "question": "E_181",
+                  "red_flag_relevance": 0.8,
+                  "score": 828986.2312427165
+                },
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_181",
+                "step": 2
+              },
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.08757373835002147,
+                  "information_gain": 0.1918928853433406,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.4105890794888571,
+                  "normalized_information_gain": 0.35930816167938495,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_91",
+                  "red_flag_relevance": 1.0,
+                  "score": 769897.2411682422
+                },
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_91",
+                "step": 3
+              },
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.055773849374694595,
+                  "information_gain": 0.19998447446862366,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.26150181566172276,
+                  "normalized_information_gain": 0.371857357354599,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_124",
+                  "red_flag_relevance": 1.0,
+                  "score": 633359.1730163217
+                },
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_124",
+                "step": 4
+              },
+              {
+                "acquisition": {
+                  "cost": 1.0,
+                  "disagreement_resolution": 0.06769843925906122,
+                  "information_gain": 0.14422065342416812,
+                  "normalized_cost": 0.0,
+                  "normalized_disagreement_resolution": 0.31740781204744345,
+                  "normalized_information_gain": 0.2853735911809166,
+                  "normalized_red_flag_relevance": 1.0,
+                  "question": "E_129",
+                  "red_flag_relevance": 1.0,
+                  "score": 602781.4032283601
+                },
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_129",
+                "step": 5
+              }
+            ],
+            "reflection": [
+              {
+                "anchored_probability": 0.9172032941819236,
+                "blinded_probability": 0.07617267945511148,
+                "delta_probability": 0.8410306147268121,
+                "label": "Possible NSTEMI / STEMI"
+              },
+              {
+                "anchored_probability": 0.04534530555078448,
+                "blinded_probability": 0.5059528843854639,
+                "delta_probability": -0.46060757883467945,
+                "label": "URTI"
+              },
+              {
+                "anchored_probability": 0.010121129541334461,
+                "blinded_probability": 0.11292932360863774,
+                "delta_probability": -0.10280819406730328,
+                "label": "Panic attack"
+              }
+            ],
+            "states": [
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 0.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 0,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 1.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 1,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 2.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 2,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 3.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 3,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 4.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 4,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 5.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 5,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              }
+            ],
+            "true_label": "Unstable angina"
+          }
+        ],
+        "random_repetitions": 1,
+        "recall_by_question_count": [
+          {
+            "anchored_top_1_recall": 0.78,
+            "anchored_top_3_recall": 0.82,
+            "mean_absolute_delta": 0.023215469089401863,
+            "mean_cost": 0.0,
+            "mean_evidence_count": 1.0,
+            "mean_rank_shift": 0.2681632653061224,
+            "question_count": 0,
+            "top_1_recall": 0.36,
+            "top_3_recall": 0.57
+          },
+          {
+            "anchored_top_1_recall": 0.79,
+            "anchored_top_3_recall": 0.83,
+            "mean_absolute_delta": 0.02133571941162043,
+            "mean_cost": 1.0,
+            "mean_evidence_count": 1.28,
+            "mean_rank_shift": 0.25795918367346937,
+            "question_count": 1,
+            "top_1_recall": 0.4,
+            "top_3_recall": 0.58
+          },
+          {
+            "anchored_top_1_recall": 0.82,
+            "anchored_top_3_recall": 0.88,
+            "mean_absolute_delta": 0.018943901140837896,
+            "mean_cost": 2.0,
+            "mean_evidence_count": 1.56,
+            "mean_rank_shift": 0.2595918367346938,
+            "question_count": 2,
+            "top_1_recall": 0.44,
+            "top_3_recall": 0.64
+          },
+          {
+            "anchored_top_1_recall": 0.82,
+            "anchored_top_3_recall": 0.88,
+            "mean_absolute_delta": 0.018106318884252327,
+            "mean_cost": 3.0,
+            "mean_evidence_count": 1.78,
+            "mean_rank_shift": 0.253469387755102,
+            "question_count": 3,
+            "top_1_recall": 0.47,
+            "top_3_recall": 0.65
+          },
+          {
+            "anchored_top_1_recall": 0.82,
+            "anchored_top_3_recall": 0.89,
+            "mean_absolute_delta": 0.016737722194959573,
+            "mean_cost": 4.0,
+            "mean_evidence_count": 2.04,
+            "mean_rank_shift": 0.24081632653061225,
+            "question_count": 4,
+            "top_1_recall": 0.5,
+            "top_3_recall": 0.67
+          },
+          {
+            "anchored_top_1_recall": 0.82,
+            "anchored_top_3_recall": 0.89,
+            "mean_absolute_delta": 0.016495917883190842,
+            "mean_cost": 5.0,
+            "mean_evidence_count": 2.3,
+            "mean_rank_shift": 0.23836734693877548,
+            "question_count": 5,
+            "top_1_recall": 0.52,
+            "top_3_recall": 0.69
+          }
+        ],
+        "selected_question_counts": {
+          "E_124": 53,
+          "E_129": 63,
+          "E_148": 11,
+          "E_151": 7,
+          "E_172": 3,
+          "E_181": 33,
+          "E_201": 41,
+          "E_45": 5,
+          "E_50": 37,
+          "E_53": 38,
+          "E_66": 49,
+          "E_69": 3,
+          "E_70": 10,
+          "E_77": 5,
+          "E_78": 24,
+          "E_79": 29,
+          "E_82": 4,
+          "E_84": 3,
+          "E_88": 3,
+          "E_91": 32
+        }
+      },
+      "random": {
+        "case_count": 100,
+        "examples": [
+          {
+            "anchor_label": "Scombroid food poisoning",
+            "case_id": "train:00000023",
+            "evidence_assessment": {
+              "anchor_label": "Scombroid food poisoning",
+              "evidence_gaps": [
+                "E_129",
+                "E_130",
+                "E_131",
+                "E_132",
+                "E_133",
+                "E_134",
+                "E_136",
+                "E_148",
+                "E_155",
+                "E_187",
+                "E_204",
+                "E_214",
+                "E_51",
+                "E_66",
+                "E_92"
+              ],
+              "opposing_evidence": [],
+              "opposing_evidence_status": "requires_curated_contradiction_rules",
+              "supporting_evidence": [
+                "E_135_@_V_12",
+                "E_82"
+              ],
+              "unmatched_evidence_for_review": []
+            },
+            "questions": [
+              {
+                "acquisition": null,
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_67",
+                "step": 1
+              },
+              {
+                "acquisition": null,
+                "answer_tokens": [
+                  "E_135_@_V_12"
+                ],
+                "cost": 1.25,
+                "question": "E_135",
+                "step": 2
+              },
+              {
+                "acquisition": null,
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_102",
+                "step": 3
+              },
+              {
+                "acquisition": null,
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_23",
+                "step": 4
+              },
+              {
+                "acquisition": null,
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_173",
+                "step": 5
+              }
+            ],
+            "reflection": [
+              {
+                "anchored_probability": 0.9978128683352798,
+                "blinded_probability": 0.7725052478612808,
+                "delta_probability": 0.225307620473999,
+                "label": "Scombroid food poisoning"
+              },
+              {
+                "anchored_probability": 0.002184044626575809,
+                "blinded_probability": 0.227173653510406,
+                "delta_probability": -0.22498960888383018,
+                "label": "Anaphylaxis"
+              },
+              {
+                "anchored_probability": 1.038245322794582e-06,
+                "blinded_probability": 0.00010799320689207955,
+                "delta_probability": -0.00010695496156928498,
+                "label": "PSVT"
+              }
+            ],
+            "states": [
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 0.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.03328625896903072,
+                "question_count": 0,
+                "rank_shift": 0.12244897959183673,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 1.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.03328625896903072,
+                "question_count": 1,
+                "rank_shift": 0.12244897959183673,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 2.25,
+                "evidence_count": 2,
+                "mean_absolute_delta": 0.009196229407102,
+                "question_count": 2,
+                "rank_shift": 0.0,
+                "top_1": 1.0,
+                "top_3": 1.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 3.25,
+                "evidence_count": 2,
+                "mean_absolute_delta": 0.009196229407102,
+                "question_count": 3,
+                "rank_shift": 0.0,
+                "top_1": 1.0,
+                "top_3": 1.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 4.25,
+                "evidence_count": 2,
+                "mean_absolute_delta": 0.009196229407102,
+                "question_count": 4,
+                "rank_shift": 0.0,
+                "top_1": 1.0,
+                "top_3": 1.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 5.25,
+                "evidence_count": 2,
+                "mean_absolute_delta": 0.009196229407102,
+                "question_count": 5,
+                "rank_shift": 0.0,
+                "top_1": 1.0,
+                "top_3": 1.0
+              }
+            ],
+            "true_label": "Scombroid food poisoning"
+          },
+          {
+            "anchor_label": "Possible NSTEMI / STEMI",
+            "case_id": "train:00014055",
+            "evidence_assessment": {
+              "anchor_label": "Possible NSTEMI / STEMI",
+              "evidence_gaps": [
+                "E_104",
+                "E_105",
+                "E_108",
+                "E_148",
+                "E_161",
+                "E_191",
+                "E_2",
+                "E_204",
+                "E_225",
+                "E_53",
+                "E_54",
+                "E_55",
+                "E_56",
+                "E_57",
+                "E_58",
+                "E_59",
+                "E_66",
+                "E_69",
+                "E_70",
+                "E_71",
+                "E_79",
+                "E_89"
+              ],
+              "opposing_evidence": [],
+              "opposing_evidence_status": "requires_curated_contradiction_rules",
+              "supporting_evidence": [
+                "E_50"
+              ],
+              "unmatched_evidence_for_review": []
+            },
+            "questions": [
+              {
+                "acquisition": null,
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_138",
+                "step": 1
+              },
+              {
+                "acquisition": null,
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_147",
+                "step": 2
+              },
+              {
+                "acquisition": null,
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_180",
+                "step": 3
+              },
+              {
+                "acquisition": null,
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_194",
+                "step": 4
+              },
+              {
+                "acquisition": null,
+                "answer_tokens": [],
+                "cost": 1.0,
+                "question": "E_216",
+                "step": 5
+              }
+            ],
+            "reflection": [
+              {
+                "anchored_probability": 0.9172032941819236,
+                "blinded_probability": 0.07617267945511148,
+                "delta_probability": 0.8410306147268121,
+                "label": "Possible NSTEMI / STEMI"
+              },
+              {
+                "anchored_probability": 0.04534530555078448,
+                "blinded_probability": 0.5059528843854639,
+                "delta_probability": -0.46060757883467945,
+                "label": "URTI"
+              },
+              {
+                "anchored_probability": 0.010121129541334461,
+                "blinded_probability": 0.11292932360863774,
+                "delta_probability": -0.10280819406730328,
+                "label": "Panic attack"
+              }
+            ],
+            "states": [
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 0.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 0,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 1.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 1,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 2.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 2,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 3.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 3,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 4.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 4,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 5.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 5,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              }
+            ],
+            "true_label": "Unstable angina"
+          }
+        ],
+        "random_repetitions": 2,
+        "recall_by_question_count": [
+          {
+            "anchored_top_1_recall": 0.78,
+            "anchored_top_3_recall": 0.82,
+            "mean_absolute_delta": 0.02321546908940188,
+            "mean_cost": 0.0,
+            "mean_evidence_count": 1.0,
+            "mean_rank_shift": 0.2681632653061225,
+            "question_count": 0,
+            "top_1_recall": 0.36,
+            "top_3_recall": 0.57
+          },
+          {
+            "anchored_top_1_recall": 0.78,
+            "anchored_top_3_recall": 0.825,
+            "mean_absolute_delta": 0.022654780391618994,
+            "mean_cost": 1.01875,
+            "mean_evidence_count": 1.045,
+            "mean_rank_shift": 0.2653061224489796,
+            "question_count": 1,
+            "top_1_recall": 0.375,
+            "top_3_recall": 0.585
+          },
+          {
+            "anchored_top_1_recall": 0.785,
+            "anchored_top_3_recall": 0.835,
+            "mean_absolute_delta": 0.021630235684559403,
+            "mean_cost": 2.0425,
+            "mean_evidence_count": 1.125,
+            "mean_rank_shift": 0.24897959183673468,
+            "question_count": 2,
+            "top_1_recall": 0.415,
+            "top_3_recall": 0.615
+          },
+          {
+            "anchored_top_1_recall": 0.8,
+            "anchored_top_3_recall": 0.855,
+            "mean_absolute_delta": 0.020667263970582397,
+            "mean_cost": 3.0625,
+            "mean_evidence_count": 1.205,
+            "mean_rank_shift": 0.2448979591836734,
+            "question_count": 3,
+            "top_1_recall": 0.43,
+            "top_3_recall": 0.645
+          },
+          {
+            "anchored_top_1_recall": 0.805,
+            "anchored_top_3_recall": 0.86,
+            "mean_absolute_delta": 0.020351163313290555,
+            "mean_cost": 4.08125,
+            "mean_evidence_count": 1.265,
+            "mean_rank_shift": 0.24040816326530606,
+            "question_count": 4,
+            "top_1_recall": 0.44,
+            "top_3_recall": 0.65
+          },
+          {
+            "anchored_top_1_recall": 0.805,
+            "anchored_top_3_recall": 0.865,
+            "mean_absolute_delta": 0.019462466743075824,
+            "mean_cost": 5.11375,
+            "mean_evidence_count": 1.38,
+            "mean_rank_shift": 0.22836734693877545,
+            "question_count": 5,
+            "top_1_recall": 0.475,
+            "top_3_recall": 0.67
+          }
+        ],
+        "selected_question_counts": {
+          "E_1": 8,
+          "E_116": 8,
+          "E_119": 8,
+          "E_123": 10,
+          "E_167": 9,
+          "E_173": 7,
+          "E_174": 8,
+          "E_186": 11,
+          "E_193": 8,
+          "E_194": 9,
+          "E_203": 8,
+          "E_212": 9,
+          "E_218": 12,
+          "E_23": 9,
+          "E_33": 8,
+          "E_43": 8,
+          "E_72": 8,
+          "E_74": 8,
+          "E_89": 8,
+          "E_94": 8
+        }
+      },
+      "uncertainty": {
+        "case_count": 100,
+        "examples": [
+          {
+            "anchor_label": "Scombroid food poisoning",
+            "case_id": "train:00000023",
+            "evidence_assessment": {
+              "anchor_label": "Scombroid food poisoning",
+              "evidence_gaps": [
+                "E_129",
+                "E_130",
+                "E_131",
+                "E_132",
+                "E_133",
+                "E_134",
+                "E_135",
+                "E_136",
+                "E_148",
+                "E_155",
+                "E_187",
+                "E_204",
+                "E_214",
+                "E_51",
+                "E_66",
+                "E_92"
+              ],
+              "opposing_evidence": [],
+              "opposing_evidence_status": "requires_curated_contradiction_rules",
+              "supporting_evidence": [
+                "E_82"
+              ],
+              "unmatched_evidence_for_review": []
+            },
+            "questions": [
+              {
+                "acquisition": null,
+                "answer_tokens": [],
+                "cost": 1.5,
+                "question": "E_55",
+                "step": 1
+              },
+              {
+                "acquisition": null,
+                "answer_tokens": [],
+                "cost": 1.5,
+                "question": "E_54",
+                "step": 2
+              },
+              {
+                "acquisition": null,
+                "answer_tokens": [],
+                "cost": 1.25,
+                "question": "E_56",
+                "step": 3
+              },
+              {
+                "acquisition": null,
+                "answer_tokens": [],
+                "cost": 1.25,
+                "question": "E_58",
+                "step": 4
+              },
+              {
+                "acquisition": null,
+                "answer_tokens": [],
+                "cost": 1.5,
+                "question": "E_57",
+                "step": 5
+              }
+            ],
+            "reflection": [
+              {
+                "anchored_probability": 0.9566784191090004,
+                "blinded_probability": 0.14116507436774756,
+                "delta_probability": 0.8155133447412528,
+                "label": "Scombroid food poisoning"
+              },
+              {
+                "anchored_probability": 0.018447916016310444,
+                "blinded_probability": 0.3657233705252357,
+                "delta_probability": -0.3472754545089252,
+                "label": "Anemia"
+              },
+              {
+                "anchored_probability": 0.013830869000886457,
+                "blinded_probability": 0.2741920563723837,
+                "delta_probability": -0.2603611873714972,
+                "label": "PSVT"
+              }
+            ],
+            "states": [
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 0.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.03328625896903072,
+                "question_count": 0,
+                "rank_shift": 0.12244897959183673,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 1.5,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.03328625896903072,
+                "question_count": 1,
+                "rank_shift": 0.12244897959183673,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 3.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.03328625896903072,
+                "question_count": 2,
+                "rank_shift": 0.12244897959183673,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 4.25,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.03328625896903072,
+                "question_count": 3,
+                "rank_shift": 0.12244897959183673,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 5.5,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.03328625896903072,
+                "question_count": 4,
+                "rank_shift": 0.12244897959183673,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 7.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.03328625896903072,
+                "question_count": 5,
+                "rank_shift": 0.12244897959183673,
+                "top_1": 0.0,
+                "top_3": 0.0
+              }
+            ],
+            "true_label": "Scombroid food poisoning"
+          },
+          {
+            "anchor_label": "Possible NSTEMI / STEMI",
+            "case_id": "train:00014055",
+            "evidence_assessment": {
+              "anchor_label": "Possible NSTEMI / STEMI",
+              "evidence_gaps": [
+                "E_104",
+                "E_105",
+                "E_108",
+                "E_148",
+                "E_161",
+                "E_191",
+                "E_2",
+                "E_204",
+                "E_225",
+                "E_53",
+                "E_59",
+                "E_66",
+                "E_69",
+                "E_70",
+                "E_71",
+                "E_79",
+                "E_89"
+              ],
+              "opposing_evidence": [],
+              "opposing_evidence_status": "requires_curated_contradiction_rules",
+              "supporting_evidence": [
+                "E_50",
+                "E_54_@_V_154",
+                "E_54_@_V_183",
+                "E_54_@_V_198",
+                "E_55_@_V_101",
+                "E_55_@_V_159",
+                "E_55_@_V_160",
+                "E_55_@_V_197",
+                "E_55_@_V_29",
+                "E_56_@_8",
+                "E_57_@_V_194",
+                "E_57_@_V_195",
+                "E_57_@_V_31",
+                "E_57_@_V_33",
+                "E_57_@_V_39",
+                "E_58_@_2"
+              ],
+              "unmatched_evidence_for_review": []
+            },
+            "questions": [
+              {
+                "acquisition": null,
+                "answer_tokens": [
+                  "E_55_@_V_101",
+                  "E_55_@_V_159",
+                  "E_55_@_V_160",
+                  "E_55_@_V_197",
+                  "E_55_@_V_29"
+                ],
+                "cost": 1.5,
+                "question": "E_55",
+                "step": 1
+              },
+              {
+                "acquisition": null,
+                "answer_tokens": [
+                  "E_54_@_V_154",
+                  "E_54_@_V_183",
+                  "E_54_@_V_198"
+                ],
+                "cost": 1.5,
+                "question": "E_54",
+                "step": 2
+              },
+              {
+                "acquisition": null,
+                "answer_tokens": [
+                  "E_56_@_8"
+                ],
+                "cost": 1.25,
+                "question": "E_56",
+                "step": 3
+              },
+              {
+                "acquisition": null,
+                "answer_tokens": [
+                  "E_58_@_2"
+                ],
+                "cost": 1.25,
+                "question": "E_58",
+                "step": 4
+              },
+              {
+                "acquisition": null,
+                "answer_tokens": [
+                  "E_57_@_V_194",
+                  "E_57_@_V_195",
+                  "E_57_@_V_31",
+                  "E_57_@_V_33",
+                  "E_57_@_V_39"
+                ],
+                "cost": 1.5,
+                "question": "E_57",
+                "step": 5
+              }
+            ],
+            "reflection": [
+              {
+                "anchored_probability": 0.9885153654997965,
+                "blinded_probability": 0.9996582019533962,
+                "delta_probability": -0.011142836453599703,
+                "label": "Unstable angina"
+              },
+              {
+                "anchored_probability": 0.011230234504591539,
+                "blinded_probability": 8.453037928544434e-05,
+                "delta_probability": 0.011145704125306095,
+                "label": "Possible NSTEMI / STEMI"
+              },
+              {
+                "anchored_probability": 0.00025439999561189473,
+                "blinded_probability": 0.00025726766731820817,
+                "delta_probability": -2.8676717063134396e-06,
+                "label": "Stable angina"
+              }
+            ],
+            "states": [
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 0.0,
+                "cost": 0.0,
+                "evidence_count": 1,
+                "mean_absolute_delta": 0.034327780192931104,
+                "question_count": 0,
+                "rank_shift": 0.16326530612244897,
+                "top_1": 0.0,
+                "top_3": 0.0
+              },
+              {
+                "anchored_top_1": 0.0,
+                "anchored_top_3": 1.0,
+                "cost": 1.5,
+                "evidence_count": 6,
+                "mean_absolute_delta": 0.018749795255490635,
+                "question_count": 1,
+                "rank_shift": 0.0,
+                "top_1": 0.0,
+                "top_3": 1.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 3.0,
+                "evidence_count": 9,
+                "mean_absolute_delta": 0.00042349121483648835,
+                "question_count": 2,
+                "rank_shift": 0.04081632653061224,
+                "top_1": 1.0,
+                "top_3": 1.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 4.25,
+                "evidence_count": 10,
+                "mean_absolute_delta": 0.0004770955891013157,
+                "question_count": 3,
+                "rank_shift": 0.04081632653061224,
+                "top_1": 1.0,
+                "top_3": 1.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 5.5,
+                "evidence_count": 11,
+                "mean_absolute_delta": 0.00047204260114010356,
+                "question_count": 4,
+                "rank_shift": 0.04081632653061224,
+                "top_1": 1.0,
+                "top_3": 1.0
+              },
+              {
+                "anchored_top_1": 1.0,
+                "anchored_top_3": 1.0,
+                "cost": 7.0,
+                "evidence_count": 16,
+                "mean_absolute_delta": 0.0004549266989920839,
+                "question_count": 5,
+                "rank_shift": 0.04081632653061224,
+                "top_1": 1.0,
+                "top_3": 1.0
+              }
+            ],
+            "true_label": "Unstable angina"
+          }
+        ],
+        "random_repetitions": 1,
+        "recall_by_question_count": [
+          {
+            "anchored_top_1_recall": 0.78,
+            "anchored_top_3_recall": 0.82,
+            "mean_absolute_delta": 0.023215469089401863,
+            "mean_cost": 0.0,
+            "mean_evidence_count": 1.0,
+            "mean_rank_shift": 0.2681632653061224,
+            "question_count": 0,
+            "top_1_recall": 0.36,
+            "top_3_recall": 0.57
+          },
+          {
+            "anchored_top_1_recall": 0.89,
+            "anchored_top_3_recall": 0.96,
+            "mean_absolute_delta": 0.00978089443253662,
+            "mean_cost": 1.5,
+            "mean_evidence_count": 4.12,
+            "mean_rank_shift": 0.08285714285714282,
+            "question_count": 1,
+            "top_1_recall": 0.79,
+            "top_3_recall": 0.94
+          },
+          {
+            "anchored_top_1_recall": 0.93,
+            "anchored_top_3_recall": 0.96,
+            "mean_absolute_delta": 0.006355780206350881,
+            "mean_cost": 3.0,
+            "mean_evidence_count": 5.59,
+            "mean_rank_shift": 0.06612244897959182,
+            "question_count": 2,
+            "top_1_recall": 0.89,
+            "top_3_recall": 0.95
+          },
+          {
+            "anchored_top_1_recall": 0.93,
+            "anchored_top_3_recall": 0.96,
+            "mean_absolute_delta": 0.006191246622292788,
+            "mean_cost": 4.25,
+            "mean_evidence_count": 6.36,
+            "mean_rank_shift": 0.06979591836734692,
+            "question_count": 3,
+            "top_1_recall": 0.89,
+            "top_3_recall": 0.94
+          },
+          {
+            "anchored_top_1_recall": 0.92,
+            "anchored_top_3_recall": 0.96,
+            "mean_absolute_delta": 0.005439764907795189,
+            "mean_cost": 5.5,
+            "mean_evidence_count": 7.13,
+            "mean_rank_shift": 0.06489795918367347,
+            "question_count": 4,
+            "top_1_recall": 0.9,
+            "top_3_recall": 0.95
+          },
+          {
+            "anchored_top_1_recall": 0.92,
+            "anchored_top_3_recall": 0.96,
+            "mean_absolute_delta": 0.0049607859523321685,
+            "mean_cost": 7.0,
+            "mean_evidence_count": 8.47,
+            "mean_rank_shift": 0.06326530612244896,
+            "question_count": 5,
+            "top_1_recall": 0.91,
+            "top_3_recall": 0.95
+          }
+        ],
+        "selected_question_counts": {
+          "E_54": 100,
+          "E_55": 100,
+          "E_56": 100,
+          "E_57": 100,
+          "E_58": 100
+        }
+      }
+    }
+  },
+  "evaluation_anchor": {
+    "case_count": 923041,
+    "correct_count": 680072,
+    "likelihood_ratio": 134.35199407334235,
+    "reliability": 0.7367728264013702,
+    "source": "ddxplus_differential_top1"
+  },
+  "evaluation_protocol": {
+    "final_test_status": "locked",
+    "path": "ai/configs/evaluation/protocol.yaml",
+    "sha256": "6d57c00251e8724b6c7937c302448486b194f202136723e822bd8cb1a3d2fac4"
+  },
+  "final_anchor": {
+    "case_count": 1025602,
+    "correct_count": 755629,
+    "likelihood_ratio": 134.34715935608614,
+    "reliability": 0.7367658472470856,
+    "source": "ddxplus_differential_top1"
+  },
+  "limitations": [
+    "Evaluation uses a stratified train-only internal-validation sample, not held-out test.",
+    "Anchors are simulated from DDXPlus differentials, not real physician diagnoses.",
+    "Severity relevance is a metadata proxy and not a validated clinical red-flag rule.",
+    "Multi-choice answer expectation uses a normalized marginal approximation.",
+    "Opposing evidence requires curated contradiction rules and is not inferred from missing evidence."
+  ],
+  "model_name": "dual-pass-active-v1",
+  "model_type": "dual_pass_reflection_active_learning",
+  "status": "development_dual_pass_active_complete",
+  "training_cache_key": "b99b087c39f0c4c5abe9777ea8e52f2989af06d50c34b252366b7162850c3232",
+  "training_config": {
+    "active_learning": {
+      "answer_smoothing": 1.0,
+      "evaluation_case_limit": 100,
+      "max_questions": 5,
+      "question_costs": {
+        "B": 1.0,
+        "C": 1.25,
+        "M": 1.5
+      },
+      "random_repetitions": 2
+    },
+    "anchor": {
+      "reliability_clip": [
+        0.01,
+        0.99
+      ],
+      "smoothing": 1.0,
+      "source": "ddxplus_differential_top1"
+    },
+    "path": "ai/configs/models/dual_pass_active.yaml",
+    "sha256": "be9873605f5f12402f2ad7144c1f5f004e423ee5597265a3f9a191d993c223c9"
+  }
+}

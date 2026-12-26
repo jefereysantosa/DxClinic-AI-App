@@ -41,6 +41,23 @@ Baseline MultinomialNB dievaluasi menggunakan stratified case split dari train: 
 
 Model, split, dan metrik berhasil direproduksi pada training ulang. Detail lineage dan artefak tercatat di `data/manifests/model-versions/naive-bayes-v1.json`. Hasil ini merupakan hasil pengembangan pada distribusi sintetis DDXPlus, bukan hasil held-out test atau bukti generalisasi klinis. Calibration/test tidak digunakan untuk fitting atau model selection.
 
+## Hasil dual-pass dan active questions AI-3
+
+AI-3 dievaluasi pada 100 kasus stratified dari train-only internal validation dengan maksimum lima pertanyaan. Ini adalah evaluasi pengembangan, bukan held-out test.
+
+| Strategi | Top-1 awal | Top-1 akhir | Top-3 akhir | Mean question cost |
+| --- | ---: | ---: | ---: | ---: |
+| Full acquisition | 0.360 | 0.520 | 0.730 | 5.000 |
+| Information-gain-only | 0.360 | 0.520 | 0.690 | 5.000 |
+| Uncertainty sampling | 0.360 | 0.910 | 0.950 | 7.000 |
+| Random | 0.360 | 0.475 | 0.670 | 5.114 |
+
+Full acquisition meningkatkan top-1/top-3 sebesar 0.045/0.060 dibanding random dan meningkatkan top-3 sebesar 0.040 dibanding information-gain-only. Namun full berada di bawah uncertainty sampling sebesar 0.390 untuk top-1 dan 0.220 untuk top-3, dengan mean cost lebih rendah 2.0. Hipotesis keunggulan fungsi akuisisi full terhadap uncertainty sampling tidak terbukti pada sampel ini.
+
+Uncertainty memilih `E_54`–`E_58` pada seluruh kasus, sedangkan full lebih banyak memilih pertanyaan binary berbiaya rendah. Temuan ini menjadi bahan peninjauan bobot dan normalisasi cost pada iterasi berikutnya dan harus dilaporkan bersama hasil positif. Anchored recall hanya mencerminkan simulasi anchor dari differential DDXPlus, bukan akurasi diagnosis dokter.
+
+Model aktif dan metrik identik byte-for-byte setelah training ulang. Detail hasil dan contoh reflection tersimpan di `data/manifests/model-versions/dual-pass-active-v1.json`.
+
 ## Parameter awal yang ditetapkan
 
 Parameter berikut disetujui koordinator pada 2026-12-26 untuk proof-of-concept pada data sintetis. Nilai ini merupakan acceptance criteria yang dapat menghasilkan kegagalan evaluasi, bukan klaim bahwa sistem telah memenuhi keselamatan klinis.

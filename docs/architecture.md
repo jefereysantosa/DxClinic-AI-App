@@ -20,6 +20,8 @@ Qwen4-35B-A3B adalah kandidat LLM orkestrasi sesuai proposal. MedGemma 2 hanya m
 - **Conformal prediction:** prediction set `Cα(x) = {d | s(x,d) ≤ q}` dibentuk dari nonconformity scores pada calibration set. Coverage dan ukuran himpunan dievaluasi; jaminan tidak dianggap otomatis berlaku pada distribution shift.
 - **Sumber probabilitas:** parameter dipelajari dari data atau elisitasi ahli yang terdokumentasi, bukan diambil langsung dari teks pedoman. Pedoman berversi digunakan untuk grounding RAG.
 
+Implementasi AI-3 menggunakan anchor simulasi dari `differential_top1` DDXPlus dan likelihood ratio berdasarkan reliabilitas anchor pada train. Active questions memakai expected posterior berbasis expected answer distribution dari train, JS-divergence untuk disagreement, metadata severity sebagai research proxy, dan biaya pertanyaan berdasarkan tipe evidence. Expected answer untuk multi-choice memakai normalized marginal approximation. Bukti yang tidak cocok dengan anchor ditandai untuk review; opposing evidence memerlukan aturan kontradiksi terkurasi dan tidak disimpulkan dari data yang hilang.
+
 Perumusan PEAS dan enam properti task environment—partially observable, single-agent, stochastic, sequential, dynamic, dan discrete—ditetapkan tetap untuk pengembangan serta evaluasi DDXPlus dalam [`ai/configs/environment/ddxplus.yaml`](../ai/configs/environment/ddxplus.yaml).
 
 ## Urutan alur utama

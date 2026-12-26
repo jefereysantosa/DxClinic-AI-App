@@ -1,20 +1,17 @@
 import argparse
 from pathlib import Path
 
+from dxclinic_ai.models.dual_pass_training import run_dual_pass_active_training
 from dxclinic_ai.models.training import run_naive_bayes_training
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Train DxClinic learning-core baselines")
+    parser = argparse.ArgumentParser(description="Train DxClinic learning-core models")
     parser.add_argument("--root", type=Path, default=Path.cwd())
-    parser.add_argument(
-        "--config",
-        type=Path,
-        default=Path("ai/configs/models/naive_bayes.yaml"),
-    )
+    parser.add_argument("--config", type=Path)
     parser.add_argument(
         "--model",
-        choices=["naive-bayes"],
+        choices=["naive-bayes", "dual-pass-active"],
         default="naive-bayes",
     )
     parser.add_argument("--force", action="store_true", help="Retrain even if artifacts are valid")
@@ -24,17 +21,28 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.model == "naive-bayes":
-        manifest = run_naive_bayes_training(args.config, args.root, args.force)
+        config = args.config or Path("ai/configs/models/naive_bayes.yaml")
+        manifest = run_naive_bayes_training(config, args.root, args.force)
+        metrics = manifest["development_metrics"]
+        print(f"Top-1 recall: {metrics['top_k_recall']['1']:.6f}")
+        print(f"Top-3 recall: {metrics['top_k_recall']['3']:.6f}")
+        print(f"Macro-F1: {metrics['macro_f1']:.6f}")
+        print(f"Multiclass Brier score: {metrics['multiclass_brier_score']:.6f}")
+        print(f"Top-label ECE: {metrics['calibration']['expected_calibration_error']:.6f}")
+    elif args.model == "dual-pass-active":
+        config = args.config or Path("ai/configs/models/dual_pass_active.yaml")
+        manifest = run_dual_pass_active_training(config, args.root, args.force)
+        evaluation = manifest["development_evaluation"]
+        final = evaluation["strategies"]["full"]["recall_by_question_count"][-1]
+        comparison = evaluation["final_comparisons"]["full_minus_random"]
+        print(f"Final top-1 recall: {final['top_1_recall']:.6f}")
+        print(f"Final top-3 recall: {final['top_3_recall']:.6f}")
+        print(f"Mean question cost: {final['mean_cost']:.6f}")
+        print(f"Top-1 improvement over random: {comparison['top_1_recall']:.6f}")
     else:
         raise ValueError(f"Unsupported model: {args.model}")
-    metrics = manifest["development_metrics"]
     print(f"Model status: {manifest['status']}")
-    print(f"Top-1 recall: {metrics['top_k_recall']['1']:.6f}")
-    print(f"Top-3 recall: {metrics['top_k_recall']['3']:.6f}")
-    print(f"Macro-F1: {metrics['macro_f1']:.6f}")
-    print(f"Multiclass Brier score: {metrics['multiclass_brier_score']:.6f}")
-    print(f"Top-label ECE: {metrics['calibration']['expected_calibration_error']:.6f}")
-    print(f"Model artifact: {manifest['artifacts']['model']['path']}")
+    print(f"Artifacts: {manifest['artifacts']}")
     return 0
 
 

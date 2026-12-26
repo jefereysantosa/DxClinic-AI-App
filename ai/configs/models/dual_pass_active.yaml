@@ -1,0 +1,23 @@
+model_name: dual-pass-active-v1
+model_type: dual_pass_reflection_active_learning
+training_pipeline_version: 2
+seed: 2026
+dataset_config: ai/configs/data/ddxplus.yaml
+baseline_model_manifest: data/manifests/model-versions/naive-bayes-v1.json
+anchor:
+  source: ddxplus_differential_top1
+  smoothing: 1.0
+  reliability_clip: [0.01, 0.99]
+active_learning:
+  max_questions: 5
+  answer_smoothing: 1.0
+  random_repetitions: 2
+  evaluation_case_limit: 100
+  question_costs:
+    B: 1.0
+    C: 1.25
+    M: 1.5
+training:
+  artifact_dir: artifacts/models/dual-pass-active-v1
+  manifest_path: data/manifests/model-versions/dual-pass-active-v1.json
+notes: Anchor is simulated from DDXPlus differential; severity relevance is a research proxy, not a validated clinical red-flag rule. Multi-choice expected answers use a normalized marginal approximation.
