@@ -1,7 +1,7 @@
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 OptionalText = Annotated[str, Field(min_length=1, max_length=1000)] | None
 
@@ -20,7 +20,32 @@ class CaseCreate(BaseModel):
 
 class CaseState(BaseModel):
     case_id: UUID
-    status: Literal["intake", "review", "safety_exit"]
+    status: Literal["intake", "review", "analysis", "safety_exit"]
+
+
+class Finding(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    # Kode evidence DDXPlus, supaya langsung dikenali model.
+    feature_code: str = Field(pattern=r"^E_\d+$")
+    label: str = Field(min_length=1, max_length=150)
+    value: Literal["yes", "no"]
+    duration: Annotated[str, Field(min_length=1, max_length=100)] | None = None
+
+
+class IntakeResult(CaseState):
+    findings: list[Finding]
+
+
+class ExtractionUpdate(BaseModel):
+    findings: list[Finding] = Field(min_length=1, max_length=100)
+
+    @field_validator("findings")
+    @classmethod
+    def reject_duplicates(cls, findings: list[Finding]) -> list[Finding]:
+        if len({item.feature_code for item in findings}) < len(findings):
+            raise ValueError("Satu gejala hanya boleh muncul sekali.")
+        return findings
 
 
 class CaseIntake(BaseModel):

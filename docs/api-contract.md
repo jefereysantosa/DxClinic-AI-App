@@ -11,6 +11,7 @@ Semua request dan response menggunakan JSON kecuali unggahan pemeriksaan yang ko
 | Status | `code` | Arti |
 | --- | --- | --- |
 | `404` | `CASE_NOT_FOUND` | `case_id` tidak ada di server |
+| `409` | `INVALID_STATE` | Langkah dipanggil di luar urutannya |
 | `422` | `VALIDATION_ERROR` | Isian kurang atau tidak sesuai. `message` hanya menyebut nama field, bukan isinya |
 
 ## Endpoint yang sudah tersedia
@@ -86,9 +87,45 @@ Response `200`:
 ```json
 {
   "case_id": "7f9c2f0e-6a0b-4c53-9d0a-2f1f5f0c7a11",
-  "status": "review"
+  "status": "review",
+  "findings": [
+    { "feature_code": "E_201", "label": "Batuk", "value": "yes", "duration": "3 minggu" },
+    { "feature_code": "E_91", "label": "Demam", "value": "no", "duration": null }
+  ]
 }
 ```
+
+- `findings` kosong bila status `safety_exit`.
+- `feature_code` memakai kode evidence DDXPlus. `duration` `null` berarti lamanya belum disebut.
+- **Sementara `findings` adalah data contoh yang tidak membaca `story`.** Ekstraksi LLM menggantikannya saat gateway siap.
+
+### `PUT /api/v1/cases/{case_id}/extraction`
+
+Menyimpan gejala yang sudah diperiksa pengguna. Daftar ini menggantikan daftar sebelumnya, dan hanya daftar inilah yang boleh dianalisis.
+
+Request:
+
+```json
+{
+  "findings": [
+    { "feature_code": "E_201", "label": "Batuk", "value": "yes", "duration": "3 minggu" },
+    { "feature_code": "E_91", "label": "Demam", "value": "no", "duration": null }
+  ]
+}
+```
+
+Isi 1 sampai 100 gejala, dan setiap `feature_code` hanya boleh muncul sekali.
+
+Response `200`:
+
+```json
+{
+  "case_id": "7f9c2f0e-6a0b-4c53-9d0a-2f1f5f0c7a11",
+  "status": "analysis"
+}
+```
+
+Response `409` bila keluhan belum dikirim atau kasus berhenti karena tanda bahaya.
 
 ## Kontrak yang direncanakan
 
@@ -97,7 +134,6 @@ Endpoint berikut adalah arah integrasi untuk pembagian kerja; implementasinya be
 | Method dan path | Tujuan |
 | --- | --- |
 | `GET /api/v1/cases/{case_id}` | Membaca status alur dan data kasus yang diizinkan |
-| `PUT /api/v1/cases/{case_id}/extraction` | Mengonfirmasi atau mengoreksi hasil ekstraksi sebelum analisis |
 | `POST /api/v1/cases/{case_id}/analysis-runs` | Menjalankan mode `blinded`, `anchored`, atau `full` dengan versi yang tercatat |
 | `GET /api/v1/cases/{case_id}/analysis-runs/{run_id}` | Membaca diferensial, bukti pendukung/penentang, delta skor, dan status gate |
 | `POST /api/v1/cases/{case_id}/questions/next` | Memilih pertanyaan berikutnya berdasarkan information gain, disagreement, red-flag relevance, dan cost |

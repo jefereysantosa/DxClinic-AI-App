@@ -34,7 +34,7 @@ def test_intake_is_saved_and_can_be_corrected(case_id):
     response = client.patch(url, json=corrected)
 
     assert response.status_code == 200
-    assert response.json() == {"case_id": case_id, "status": "review"}
+    assert response.json()["status"] == "review"
     assert cases._intakes[UUID(case_id)].model_dump() == corrected
 
 
