@@ -52,7 +52,10 @@ void main() {
   }
 
   testWidgets('keluhan wajib diisi sebelum lanjut', (tester) async {
-    await openComplaint(tester, (_) async => http.Response('{}', 200));
+    await openComplaint(
+      tester,
+      (_) async => http.Response('{"findings":[]}', 200),
+    );
 
     await next(tester);
 
@@ -68,7 +71,7 @@ void main() {
     final bodies = <Map<String, dynamic>>[];
     await openComplaint(tester, (request) async {
       bodies.add(jsonDecode(request.body) as Map<String, dynamic>);
-      return http.Response('{}', 200);
+      return http.Response('{"findings":[]}', 200);
     });
 
     await fillComplaint(tester);
@@ -120,7 +123,10 @@ void main() {
     tester,
   ) async {
     var status = 500;
-    await openComplaint(tester, (_) async => http.Response('{}', status));
+    await openComplaint(
+      tester,
+      (_) async => http.Response('{"findings":[]}', status),
+    );
     await fillComplaint(tester);
     await next(tester);
     await next(tester);
@@ -171,7 +177,7 @@ void main() {
     await tester.pump();
     expect(find.textContaining('tidak bisa menelepon'), findsOneWidget);
 
-    response.complete(http.Response('{}', 200));
+    response.complete(http.Response('{"findings":[]}', 200));
     await tester.ensureVisible(find.text('Salah pilih? Kembali'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Salah pilih? Kembali'));
@@ -185,7 +191,10 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    await openComplaint(tester, (_) async => http.Response('{}', 200));
+    await openComplaint(
+      tester,
+      (_) async => http.Response('{"findings":[]}', 200),
+    );
 
     await next(tester);
     await fillComplaint(tester);

@@ -1,14 +1,16 @@
 import 'package:dxclinic_mobile/models/case_intake.dart';
 import 'package:dxclinic_mobile/models/clinic_case.dart';
+import 'package:dxclinic_mobile/models/finding.dart';
 import 'package:dxclinic_mobile/services/case_service.dart';
+import 'package:dxclinic_mobile/viewmodels/save_error.dart';
 import 'package:flutter/foundation.dart';
 
 /// Menyimpan isian dari keluhan sampai tanda bahaya, lalu mengirimnya sekali.
 class IntakeViewModel extends ChangeNotifier {
-  IntakeViewModel(this._service, this._clinicCase);
+  IntakeViewModel(this.service, this.clinicCase);
 
-  final CaseService _service;
-  final ClinicCase _clinicCase;
+  final CaseService service;
+  final ClinicCase clinicCase;
   bool _disposed = false;
 
   String story = '';
@@ -65,17 +67,17 @@ class IntakeViewModel extends ChangeNotifier {
       ? 'Pilih yang Anda alami, atau pilih "Tidak ada".'
       : null;
 
-  /// Mengembalikan true bila isian sudah tersimpan di server.
-  Future<bool> submit() async {
+  /// Mengembalikan gejala yang perlu diperiksa, atau null bila gagal disimpan.
+  Future<List<Finding>?> submit() async {
     final age = int.tryParse(this.age);
     final sex = this.sex;
-    if (isLoading || age == null || sex == null) return false;
+    if (isLoading || age == null || sex == null) return null;
     isLoading = true;
     errorMessage = null;
     notifyListeners();
     try {
-      await _service.saveIntake(
-        _clinicCase.id,
+      return await service.saveIntake(
+        clinicCase.id,
         CaseIntake(
           age: age,
           sex: sex,
@@ -88,16 +90,9 @@ class IntakeViewModel extends ChangeNotifier {
           initialDiagnosisWhen: noDiagnosis ? null : _textOrNull(diagnosisWhen),
         ),
       );
-      return true;
-    } on CaseNotFoundException {
-      errorMessage =
-          'Kasus ini sudah tidak ada di server. Kembali ke halaman awal, lalu '
-          'pilih Keluhan baru.';
-      return false;
     } on Exception catch (error) {
-      debugPrint('Gagal menyimpan keluhan: $error');
-      errorMessage = 'Belum tersimpan. Periksa koneksi, lalu coba lagi.';
-      return false;
+      errorMessage = saveErrorMessage(error);
+      return null;
     } finally {
       isLoading = false;
       if (!_disposed) notifyListeners();

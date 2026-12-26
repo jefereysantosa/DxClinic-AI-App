@@ -26,10 +26,10 @@ void main() {
     late http.Request sent;
     final viewModel = filled((request) async {
       sent = request;
-      return http.Response('{}', 200);
+      return http.Response('{"findings":[]}', 200);
     });
 
-    expect(await viewModel.submit(), isTrue);
+    expect(await viewModel.submit(), isEmpty);
     expect(sent.method, 'PATCH');
     expect(sent.url.path, '/api/v1/cases/abc/intake');
     expect(jsonDecode(sent.body), {
@@ -49,10 +49,10 @@ void main() {
     late Map<String, dynamic> body;
     final viewModel = filled((request) async {
       body = jsonDecode(request.body) as Map<String, dynamic>;
-      return http.Response('{}', 200);
+      return http.Response('{"findings":[]}', 200);
     })..setNoDiagnosis(true);
 
-    expect(await viewModel.submit(), isTrue);
+    expect(await viewModel.submit(), isEmpty);
     expect(body['initial_diagnosis'], isNull);
     expect(body['initial_diagnosis_when'], isNull);
   });
@@ -60,13 +60,13 @@ void main() {
   test('kasus yang hilang di server punya pesan sendiri', () async {
     final viewModel = filled((_) async => http.Response('{}', 404));
 
-    expect(await viewModel.submit(), isFalse);
+    expect(await viewModel.submit(), isNull);
     expect(viewModel.errorMessage, contains('Keluhan baru'));
     expect(viewModel.isLoading, isFalse);
   });
 
   test('tanda bahaya dan "Tidak ada" tidak bisa dipilih bersamaan', () {
-    final viewModel = filled((_) async => http.Response('{}', 200))
+    final viewModel = filled((_) async => http.Response('{"findings":[]}', 200))
       ..setNoRedFlags(false);
     expect(viewModel.validateRedFlags(), isNotNull);
 
@@ -82,7 +82,9 @@ void main() {
   });
 
   test('usia di luar batas ditolak', () {
-    final viewModel = filled((_) async => http.Response('{}', 200));
+    final viewModel = filled(
+      (_) async => http.Response('{"findings":[]}', 200),
+    );
 
     expect(viewModel.validateAge('0'), isNull);
     expect(viewModel.validateAge('120'), isNull);

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:dxclinic_mobile/models/case_intake.dart';
 import 'package:dxclinic_mobile/models/clinic_case.dart';
+import 'package:dxclinic_mobile/models/finding.dart';
 import 'package:dxclinic_mobile/services/api_config.dart';
 import 'package:http/http.dart' as http;
 
@@ -31,7 +32,7 @@ class CaseService {
     );
   }
 
-  Future<void> saveIntake(String caseId, CaseIntake intake) async {
+  Future<List<Finding>> saveIntake(String caseId, CaseIntake intake) async {
     final response = await _client
         .patch(
           Uri.parse('${ApiConfig.baseUrl}/cases/$caseId/intake'),
@@ -39,6 +40,28 @@ class CaseService {
           body: jsonEncode(intake.toJson()),
         )
         .timeout(_timeout);
+    _checkSaved(response);
+    final body = jsonDecode(response.body) as Map<String, dynamic>;
+    return [
+      for (final item in body['findings'] as List<dynamic>)
+        Finding.fromJson(item as Map<String, dynamic>),
+    ];
+  }
+
+  Future<void> confirmFindings(String caseId, List<Finding> findings) async {
+    final response = await _client
+        .put(
+          Uri.parse('${ApiConfig.baseUrl}/cases/$caseId/extraction'),
+          headers: _headers,
+          body: jsonEncode({
+            'findings': [for (final finding in findings) finding.toJson()],
+          }),
+        )
+        .timeout(_timeout);
+    _checkSaved(response);
+  }
+
+  void _checkSaved(http.Response response) {
     if (response.statusCode == 404) throw CaseNotFoundException();
     if (response.statusCode != 200) {
       throw http.ClientException('HTTP ${response.statusCode}');

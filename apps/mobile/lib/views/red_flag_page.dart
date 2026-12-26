@@ -21,8 +21,16 @@ class RedFlagPage extends StatelessWidget {
       await _open(context, const EmergencyPage());
       return;
     }
-    if (!await viewModel.submit() || !context.mounted) return;
-    await _open(context, const FindingsPage());
+    final findings = await viewModel.submit();
+    if (findings == null || !context.mounted) return;
+    await _open(
+      context,
+      FindingsPage(
+        service: viewModel.service,
+        clinicCase: viewModel.clinicCase,
+        findings: findings,
+      ),
+    );
   }
 
   Future<void> _open(BuildContext context, Widget page) =>
