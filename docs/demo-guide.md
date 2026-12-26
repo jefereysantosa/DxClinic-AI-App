@@ -30,7 +30,7 @@ Dokumen ini adalah template persiapan demo. Demo dijalankan setelah full pipelin
 | Dataset dan split manifest | `pending` |
 | Model dan artefak checksum | `pending` |
 | Prompt version | `pending` |
-| Calibration version dan alpha | `pending` |
+| Calibration version dan alpha | Version: `pending`; alpha: `0.10` |
 | Corpus manifest/checksum | `pending` |
 | Backend/mobile commit | Diisi manual oleh koordinator |
 | Hasil pemeriksaan keselamatan | `pending` |

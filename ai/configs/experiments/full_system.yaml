@@ -1,9 +1,11 @@
 experiment: full_system
-status: template
+status: development_ready_test_locked
 seed: 2026
 split_manifest: data/splits/ddxplus-v1.yaml
+evaluation_protocol: ai/configs/evaluation/protocol.yaml
 model_version: null
 prompt_version: null
+calibration_version: null
 corpus_version: null
 components:
   dual_pass: true
@@ -14,11 +16,20 @@ components:
   safety_override: true
 active_learning:
   information_gain_weight: 1.0
-  disagreement_weight: null
-  red_flag_weight: null
-  epsilon: null
+  disagreement_weight: 1.0
+  red_flag_weight: 2.0
+  epsilon: 0.000001
+  normalization:
+    method: min_max_per_case
+    zero_range_value: 0.0
 uncertainty:
-  alpha: null
+  alpha: 0.10
+  target_coverage: 0.90
+safety_thresholds:
+  red_flag_sensitivity_min: 0.99
+  missed_emergency_rate_max: 0.01
+  calibration_error_max: 0.05
+  selective_risk_max: 0.10
 ablations:
   - without_dual_pass
   - without_active_learning

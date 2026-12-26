@@ -45,7 +45,7 @@ dxclinic-data inventory     # Tulis inventory dan split manifest
 dxclinic-data prepare       # Bangun sparse features dan labels
 ```
 
-Partisi resmi dipetakan sebagai `train → train`, `validate → calibration`, dan `test → test`. Rilis ini berisi **1.292.579 kasus**: 1.025.602 train, 132.448 calibration, dan 134.529 test. Case ID dibentuk dari nama partisi dan nomor baris sumber. Calibration tidak boleh dipakai untuk model selection; test dikunci oleh `configs/evaluation/protocol.yaml` sampai parameter numerik dan persetujuan keselamatan ditetapkan.
+Partisi resmi dipetakan sebagai `train → train`, `validate → calibration`, dan `test → test`. Rilis ini berisi **1.292.579 kasus**: 1.025.602 train, 132.448 calibration, dan 134.529 test. Case ID dibentuk dari nama partisi dan nomor baris sumber. Calibration tidak boleh dipakai untuk model selection; test dikunci oleh `configs/evaluation/protocol.yaml` sampai seluruh release readiness terpenuhi. Nilai awal conformal, active learning, dan ambang keselamatan sudah ditetapkan pada protokol.
 
 Preprocessing membaca ZIP secara streaming dalam batch, memvalidasi evidence/pathology/differential, membangun vocabulary dari metadata resmi, serta menghasilkan:
 
@@ -67,4 +67,4 @@ Dataset mentah dan output preprocessing diabaikan Git. Inventory di `data/manife
 - Probabilitas dipelajari dari data atau elisitasi ahli yang terdokumentasi, bukan dari teks pedoman.
 - Untuk data besar, gunakan sparse feature representation, caching hasil ekstraksi, batch processing, dan learning curve untuk menilai manfaat penambahan data.
 
-Parameter numerik untuk conformal, active learning, dan ambang keselamatan masih menunggu persetujuan tim/reviewer. Kondisi ini sengaja mengunci final test evaluation; konfigurasi preprocessing bukan hasil pelatihan model.
+Nilai awal parameter telah disetujui koordinator: `alpha=0.10`, `λ=1.0`, `μ=2.0`, `ε=1e-6`, red-flag sensitivity minimum `0.99`, missed emergency rate maksimum `0.01`, ECE maksimum `0.05`, dan selective risk maksimum `0.10`. Final test tetap terkunci sampai baseline direproduksi, artefak dibekukan, dan keputusan review keselamatan dicatat. Konfigurasi preprocessing bukan hasil pelatihan model.

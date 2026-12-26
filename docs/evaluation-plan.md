@@ -27,6 +27,25 @@ Gunakan split yang sama, catat versi model/prompt, dan bekukan korpus retrieval 
 
 Implementasi AI-0 menggunakan DDXPlus English v2: partisi resmi `train` menjadi training, `validate` menjadi calibration, dan `test` menjadi held-out test. Model selection hanya menggunakan train/internal validation. Protokol mesin-baca di `ai/configs/evaluation/protocol.yaml` mengunci test sampai parameter conformal, active learning, ambang keselamatan, split manifest, dan versi eksperimen ditetapkan serta disetujui. Nilai numerik tidak boleh diisi secara arbitrer untuk sekadar membuka test.
 
+## Parameter awal yang ditetapkan
+
+Parameter berikut disetujui koordinator pada 2026-12-26 untuk proof-of-concept pada data sintetis. Nilai ini merupakan acceptance criteria yang dapat menghasilkan kegagalan evaluasi, bukan klaim bahwa sistem telah memenuhi keselamatan klinis.
+
+| Parameter | Nilai | Makna |
+| --- | ---: | --- |
+| `conformal.alpha` | 0.10 | Target coverage 0.90 pada kondisi kalibrasi yang sesuai |
+| `information_gain_weight` | 1.0 | Bobot dasar expected information gain |
+| `disagreement_weight` (`λ`) | 1.0 | Bobot penyelesaian disagreement dua lintasan |
+| `red_flag_weight` (`μ`) | 2.0 | Bobot relevansi red flag dua kali bobot dasar |
+| `epsilon` (`ε`) | 1e-6 | Stabilitas numerik penyebut fungsi akuisisi |
+| Normalisasi komponen pertanyaan | Min-max per kasus | Menyamakan skala IG, disagreement, red flag, dan cost menjadi [0, 1]; zero-range menghasilkan 0 |
+| `red_flag_sensitivity_min` | 0.99 | Minimal sensitivitas red flag yang diterima |
+| `missed_emergency_rate_max` | 0.01 | Maksimum missed emergency rate yang diterima |
+| `calibration_error_max` | 0.05 | Maksimum expected calibration error dengan 10 bin |
+| `selective_risk_max` | 0.10 | Maksimum top-1 error pada subset yang tidak abstain |
+
+Nilai parameter telah diterapkan pada `ai/configs/evaluation/protocol.yaml` dan `ai/configs/experiments/full_system.yaml`. Final test tetap terkunci sampai baseline dapat direproduksi, versi model/prompt/kalibrasi/korpus dibekukan, dan keputusan review keselamatan dicatat. Perubahan parameter mengikuti aturan versi dan post-hoc evaluation.
+
 ## Metrik
 
 - Diferensial: top-1/top-k recall, macro-F1, Brier score, dan efisiensi komputasi.

@@ -43,16 +43,39 @@ statistics:
   bootstrap_unit: case
   paired_comparison: true
 conformal:
-  alpha: null
+  alpha: 0.10
+  target_coverage: 0.90
 active_learning:
-  disagreement_weight: null
-  red_flag_weight: null
-  epsilon: null
+  information_gain_weight: 1.0
+  disagreement_weight: 1.0
+  red_flag_weight: 2.0
+  epsilon: 0.000001
+  normalization:
+    method: min_max_per_case
+    components:
+      - information_gain
+      - disagreement_resolution
+      - red_flag_relevance
+      - question_cost
+    zero_range_value: 0.0
 safety_thresholds:
-  red_flag_sensitivity_min: null
-  missed_emergency_rate_max: null
-  calibration_error_max: null
-  selective_risk_max: null
+  red_flag_sensitivity_min: 0.99
+  missed_emergency_rate_max: 0.01
+  calibration_error_max: 0.05
+  calibration_error_metric: expected_calibration_error
+  calibration_bin_count: 10
+  selective_risk_max: 0.10
+  selective_risk_metric: top_1_error
+parameter_decision:
+  approved_at: "2026-12-26"
+  approved_by: project_coordinator
+  scope: initial_synthetic_proof_of_concept
+release_readiness:
+  split_manifest_verified: true
+  baseline_pipeline_reproduced: false
+  model_prompt_calibration_and_corpus_versions_frozen: false
+  parameter_values_approved_by_coordinator: true
+  safety_review_decision_recorded: false
 test_evaluation:
   unlock: false
   required_before_unlock:
@@ -64,9 +87,15 @@ test_evaluation:
     - safety_thresholds.missed_emergency_rate_max
     - safety_thresholds.calibration_error_max
     - safety_thresholds.selective_risk_max
+    - release_readiness.split_manifest_verified
+    - release_readiness.baseline_pipeline_reproduced
+    - release_readiness.model_prompt_calibration_and_corpus_versions_frozen
+    - release_readiness.parameter_values_approved_by_coordinator
+    - release_readiness.safety_review_decision_recorded
   additional_conditions:
     - split_manifest_verified
     - baseline_pipeline_reproduced
     - model_prompt_calibration_and_corpus_versions_frozen
-    - team_and_competent_safety_reviewer_approval
-notes: Numeric safety and acquisition parameters require explicit team approval before final test evaluation.
+    - team_parameter_approval
+    - competent_safety_review_decision_recorded_when_available
+notes: Coordinator-approved initial parameters for synthetic proof-of-concept; final test remains locked until release readiness is complete.

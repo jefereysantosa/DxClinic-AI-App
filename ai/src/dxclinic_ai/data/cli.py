@@ -7,6 +7,7 @@ from dxclinic_ai.data.source import build_inventory, download_dataset, verify_ra
 from dxclinic_ai.evaluation.protocol import (
     pending_test_requirements,
     validate_development_protocol,
+    validate_experiment_alignment,
 )
 
 
@@ -73,8 +74,17 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "check-config":
         protocol = load_yaml(config.protocol_path)
         validate_development_protocol(protocol)
+        experiment = load_yaml(config.resolve("ai/configs/experiments/full_system.yaml"))
+        validate_experiment_alignment(experiment, protocol)
         pending = pending_test_requirements(protocol)
-        print("Dataset and development protocol configs are valid")
+        print("Dataset, protocol parameters, and experiment alignment are valid")
+        print(
+            "Parameters: "
+            f"alpha={protocol['conformal']['alpha']}, "
+            f"lambda={protocol['active_learning']['disagreement_weight']}, "
+            f"mu={protocol['active_learning']['red_flag_weight']}, "
+            f"epsilon={protocol['active_learning']['epsilon']}"
+        )
         print("Test evaluation remains locked pending: " + ", ".join(pending))
         return 0
 
