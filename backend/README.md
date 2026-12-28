@@ -46,6 +46,18 @@ Konfigurasi environment:
 
 Path relatif diselesaikan terhadap root repository. Pada Docker Compose, ketiga path menggunakan `/app/artifacts` dan direktori tersebut dipasang read-only. Jika model tidak tersedia atau tidak valid, endpoint mengembalikan `503 MODEL_UNAVAILABLE`; tidak ada fallback ke skor contoh. Kode evidence yang belum didukung menghasilkan `422 UNSUPPORTED_EVIDENCE_CODE`.
 
+### Kontrak Qwen dan konfigurasi provider
+
+AI-5a menyediakan skema LLM di `app/schemas/llm.py` dan konfigurasi provider di `app/core/llm_config.py`. Variabel environment yang tersedia:
+
+- `DXCLINIC_LLM_PROVIDER` — default `qwen`.
+- `DXCLINIC_LLM_MODEL` — default kandidat `Qwen/Qwen4-35B-A3B`.
+- `DXCLINIC_LLM_BASE_URL` — kosong sampai provider/endpoint dipilih.
+- `DXCLINIC_LLM_API_KEY` — hanya melalui backend dan tidak pernah ditulis ke public config/log.
+- `DXCLINIC_LLM_TIMEOUT_SECONDS`, `DXCLINIC_LLM_MAX_RETRIES`, dan `DXCLINIC_LLM_RETRY_BACKOFF_SECONDS`.
+
+Tahap ini hanya memvalidasi kontrak dan konfigurasi. Belum ada pemanggilan Qwen yang dilakukan; gateway nyata dikerjakan pada AI-5b.
+
 ## Database
 
 Tabel `cases`, `findings`, dan `questions` sudah tersedia lewat migrasi Alembic. API masih menyimpan data di memori sampai `services/cases.py` disambungkan.

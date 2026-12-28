@@ -131,6 +131,12 @@ Learning-core service dan endpoint analisis telah diverifikasi dengan unit test 
 
 Backend mengembalikan `503 MODEL_UNAVAILABLE` jika artefak tidak tersedia atau tidak valid, dan `422 UNSUPPORTED_EVIDENCE_CODE` untuk kode evidence yang belum didukung. Tidak ada fallback ke skor contoh pada jalur produksi.
 
+## Fondasi kontrak LLM/RAG AI-5a
+
+AI-5a menambahkan kontrak structured extraction, source/corpus provenance, retrieved evidence, dan versioned artifacts untuk model/prompt/corpus/calibration. Kontrak memvalidasi duplikasi evidence, checksum, URL, lisensi, review status, serta isolasi API key dari public configuration.
+
+Fondasi ini belum memanggil Qwen atau melakukan retrieval nyata, sehingga belum ada hasil evidence faithfulness atau citation accuracy. Direct LLM baseline dan evaluasi RAG akan menggunakan kontrak tersebut pada tahap berikutnya. Final test tetap terkunci.
+
 ## Parameter awal yang ditetapkan
 
 Parameter berikut disetujui koordinator pada 2026-12-26 untuk proof-of-concept pada data sintetis. Nilai ini merupakan acceptance criteria yang dapat menghasilkan kegagalan evaluasi, bukan klaim bahwa sistem telah memenuhi keselamatan klinis.

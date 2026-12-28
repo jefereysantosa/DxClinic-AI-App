@@ -237,6 +237,17 @@ Artefak dikonfigurasi melalui `DXCLINIC_BASELINE_MODEL_PATH`, `DXCLINIC_UNCERTAI
 
 Verifikasi integrasi mencakup test service dan endpoint, ditambah HTTP end-to-end pada kasus sintetis DDXPlus train index 0. Hasilnya: status `done`, prediction set `URTI`, OOD `in_distribution`, dan reflection tersedia. Ini adalah smoke test integrasi, bukan evaluasi model pada held-out test.
 
+## AI-5a: kontrak LLM dan provenance
+
+Fondasi kontrak Qwen/RAG telah tersedia tanpa melakukan pemanggilan model eksternal:
+
+- `backend/app/schemas/llm.py` — `LLMRequest`, `LLMResponse`, `CaseExtraction`, dan `ExtractedFinding` dengan validasi structured output serta penolakan duplikasi evidence.
+- `backend/app/core/llm_config.py` — konfigurasi provider Qwen, base URL opsional, timeout, retry, dan isolasi `SecretStr` dari public configuration/log.
+- `ai/src/dxclinic_ai/retrieval/types.py` — `SourceReference`, `CorpusManifest`, dan `RetrievedEvidence` dengan URL, checksum, lisensi, review status, dan chunk provenance.
+- `ai/src/dxclinic_ai/evaluation/provenance.py` — `ArtifactVersion` dan `ExperimentProvenance` untuk model, prompt, corpus, serta calibration version.
+
+Unit test mencakup request/response yang valid dan invalid, duplikasi evidence, invalid URL/checksum, konsistensi artifact kind, serta pemastian API key tidak muncul pada public config. Tidak ada korpus medis baru yang dikarang, tidak ada API key yang digunakan, dan final test tetap terkunci. Implementasi gateway Qwen nyata dikerjakan pada AI-5b dan retrieval pada AI-5c.
+
 ## Aturan eksperimen
 
 - Split dilakukan pada tingkat kasus dan manifest disimpan sebelum pelatihan.
