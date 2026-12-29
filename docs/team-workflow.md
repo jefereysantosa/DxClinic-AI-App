@@ -1,15 +1,18 @@
 # Alur kerja dan koordinasi tim
 
-## Pembagian awal
+## Pembagian tugas
 
-Pembagian ini mengikuti proposal dan dapat disesuaikan oleh koordinator tanpa menganggap timeline empat minggu sebagai jadwal kaku.
+Pembagian ini menggantikan pembagian awal di proposal dan dapat disesuaikan oleh koordinator tanpa menganggap timeline empat minggu sebagai jadwal kaku.
 
-| Anggota | Fokus awal |
+| Anggota | Fokus |
 | --- | --- |
-| Jeferey | Koordinasi, desain AI, baseline, learning, evaluasi, dan konsolidasi |
-| Flabianos | Wireframe, Flutter, alur intake–verifikasi, dan tampilan hasil |
-| Vallerian | Data inventory, API/database, dan integrasi backend |
-| Hans | Literatur, korpus, vignette, dan validasi sumber |
+| Jeferey | Koordinasi, AI, evaluasi, dan konsolidasi |
+| Hans | Frontend dan backend: aplikasi Flutter, API, dan integrasi |
+| Vallerian | Membantu frontend |
+| Flabianos (Jason) | Membantu backend: database dan migrasi |
+| Semua | Literatur, korpus, dan validasi sumber |
+
+Setiap anggota harus bisa menjelaskan seluruh sistem, bukan hanya bagiannya.
 
 ## Urutan kerja lintas komponen
 
