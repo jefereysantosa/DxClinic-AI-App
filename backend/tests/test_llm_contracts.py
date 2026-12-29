@@ -85,6 +85,13 @@ def test_provider_config_validates_settings_and_does_not_expose_key():
     assert "test-secret" not in str(config.to_public_dict())
 
 
+def test_blank_provider_base_url_is_treated_as_unconfigured():
+    config = LLMProviderConfig.from_settings(Settings(llm_base_url=""))
+
+    assert config.base_url is None
+    assert config.has_credentials is False
+
+
 def test_provider_config_rejects_invalid_provider_timeout_and_url():
     with pytest.raises(ValueError, match="qwen"):
         LLMProviderConfig.from_settings(Settings(llm_provider="other"))

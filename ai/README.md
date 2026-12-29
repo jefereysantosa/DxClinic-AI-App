@@ -248,6 +248,17 @@ Fondasi kontrak Qwen/RAG telah tersedia tanpa melakukan pemanggilan model ekster
 
 Unit test mencakup request/response yang valid dan invalid, duplikasi evidence, invalid URL/checksum, konsistensi artifact kind, serta pemastian API key tidak muncul pada public config. Tidak ada korpus medis baru yang dikarang, tidak ada API key yang digunakan, dan final test tetap terkunci. Implementasi gateway Qwen nyata dikerjakan pada AI-5b dan retrieval pada AI-5c.
 
+## AI-5b: Qwen gateway
+
+Gateway Qwen tersedia di `backend/app/services/llm_gateway.py` dengan pemisahan berikut:
+
+- `OpenAICompatibleQwenProvider` mengirim request ke `/chat/completions`, memakai Authorization Bearer bila API key tersedia, dan menangani timeout/retry untuk timeout, HTTP 429, serta 5xx.
+- `QwenGateway` memvalidasi struktur response dan mengubah content JSON menjadi `CaseExtraction` dengan prompt/model version serta provider request ID.
+- HTTP 401/403/4xx non-retry tidak dicoba ulang, sedangkan response JSON atau schema yang invalid ditolak secara eksplisit.
+- Mock tests menguji request payload, isolasi API key, self-hosted tanpa Authorization, retry, invalid JSON, dan structured output tanpa koneksi eksternal.
+
+Live smoke script tersedia di `backend/scripts/qwen_smoke.py` dan hanya dijalankan setelah API key serta base URL diisi pada `.env` root repository. Belum ada live call yang dilakukan pada tahap ini dan gateway belum dihubungkan ke alur case. Implementasi RAG tetap menjadi pekerjaan AI-5c dan seterusnya.
+
 ## Aturan eksperimen
 
 - Split dilakukan pada tingkat kasus dan manifest disimpan sebelum pelatihan.

@@ -48,7 +48,7 @@ Path relatif diselesaikan terhadap root repository. Pada Docker Compose, ketiga 
 
 ### Kontrak Qwen dan konfigurasi provider
 
-AI-5a menyediakan skema LLM di `app/schemas/llm.py` dan konfigurasi provider di `app/core/llm_config.py`. Variabel environment yang tersedia:
+AI-5a menyediakan skema LLM di `app/schemas/llm.py` dan konfigurasi provider di `app/core/llm_config.py`. AI-5b menambahkan gateway di `app/services/llm_gateway.py`. Variabel environment yang tersedia:
 
 - `DXCLINIC_LLM_PROVIDER` — default `qwen`.
 - `DXCLINIC_LLM_MODEL` — default kandidat `Qwen/Qwen4-35B-A3B`.
@@ -56,7 +56,13 @@ AI-5a menyediakan skema LLM di `app/schemas/llm.py` dan konfigurasi provider di 
 - `DXCLINIC_LLM_API_KEY` — hanya melalui backend dan tidak pernah ditulis ke public config/log.
 - `DXCLINIC_LLM_TIMEOUT_SECONDS`, `DXCLINIC_LLM_MAX_RETRIES`, dan `DXCLINIC_LLM_RETRY_BACKOFF_SECONDS`.
 
-Tahap ini hanya memvalidasi kontrak dan konfigurasi. Belum ada pemanggilan Qwen yang dilakukan; gateway nyata dikerjakan pada AI-5b.
+Gateway menggunakan OpenAI-compatible `POST /chat/completions`, timeout/retry untuk timeout/429/5xx, dan validasi `CaseExtraction` pada structured output. Unit test menggunakan mock provider dan tidak memerlukan API key. Setelah key dan base URL diisi pada `.env` root repository, live smoke test dapat dijalankan dari root:
+
+```bash
+python backend/scripts/qwen_smoke.py
+```
+
+Smoke script hanya mencetak model/prompt version, request ID, dan extraction dari kasus sintetis; API key tidak dicetak. Gateway belum dihubungkan ke alur case pada tahap ini.
 
 ## Database
 
