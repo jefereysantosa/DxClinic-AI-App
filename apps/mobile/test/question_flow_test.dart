@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:dxclinic_mobile/app/app_theme.dart';
@@ -11,21 +12,25 @@ import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  Future<void> openQuestion(WidgetTester tester, MockClientHandler handler) =>
-      tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.light,
-          home: QuestionPage(
-            service: CaseService(client: MockClient(handler)),
-            clinicCase: const ClinicCase(id: 'abc', status: 'question'),
-            question: const Question(
-              id: 'q1',
-              orderNo: 1,
-              text: 'Apakah Anda berkeringat?',
-            ),
-          ),
+  Future<void> openQuestion(
+    WidgetTester tester,
+    MockClientHandler handler, {
+    bool isRedFlag = false,
+  }) => tester.pumpWidget(
+    MaterialApp(
+      theme: AppTheme.light,
+      home: QuestionPage(
+        service: CaseService(client: MockClient(handler)),
+        clinicCase: const ClinicCase(id: 'abc', status: 'question'),
+        question: Question(
+          id: 'q1',
+          orderNo: 1,
+          text: 'Apakah Anda berkeringat?',
+          isRedFlag: isRedFlag,
         ),
-      );
+      ),
+    ),
+  );
 
   Future<void> tap(WidgetTester tester, String text) async {
     await tester.ensureVisible(find.text(text));
@@ -85,5 +90,37 @@ void main() {
     expect(find.textContaining('Belum tersimpan'), findsOneWidget);
     expect(find.byIcon(Icons.check_circle), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('jawaban tanda bahaya langsung ke IGD dan bisa diperbaiki', (
+    tester,
+  ) async {
+    final answers = <String>[];
+    final server = Completer<void>();
+    await openQuestion(tester, isRedFlag: true, (request) async {
+      if (request.url.pathSegments.last != 'answer') {
+        return http.Response('{"question":null}', 200);
+      }
+      final body = jsonDecode(request.body) as Map<String, dynamic>;
+      answers.add(body['answer'] as String);
+      await server.future;
+      return http.Response('{}', 200);
+    });
+
+    await tap(tester, 'Ya');
+    await tester.tap(find.text('Lanjut'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Pergi sekarang'), findsOneWidget);
+    expect(answers, ['yes']);
+
+    server.complete();
+    await tap(tester, 'Salah pilih? Kembali');
+    expect(find.text('Apakah Anda berkeringat?'), findsOneWidget);
+
+    await tap(tester, 'Tidak');
+    await tap(tester, 'Lanjut');
+    expect(answers, ['yes', 'no']);
+    expect(find.text('Hasil telaah'), findsOneWidget);
   });
 }

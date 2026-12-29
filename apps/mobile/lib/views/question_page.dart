@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:dxclinic_mobile/models/clinic_case.dart';
 import 'package:dxclinic_mobile/models/question.dart';
 import 'package:dxclinic_mobile/services/case_service.dart';
 import 'package:dxclinic_mobile/viewmodels/question_view_model.dart';
+import 'package:dxclinic_mobile/views/emergency_page.dart';
 import 'package:dxclinic_mobile/views/result_page.dart';
 import 'package:dxclinic_mobile/views/widgets/choice_group.dart';
 import 'package:dxclinic_mobile/views/widgets/choice_row.dart';
@@ -39,6 +42,13 @@ class _QuestionPageState extends State<QuestionPage> {
   }
 
   Future<void> _next() async {
+    if (_viewModel.isEmergency) {
+      // Arahan IGD tidak boleh menunggu server.
+      unawaited(_viewModel.next());
+      await Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => const EmergencyPage()));
+      return;
+    }
     if (!await _viewModel.next() || !mounted) return;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(

@@ -21,10 +21,12 @@ class QuestionViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool get isEmergency => question.isRedFlag && answer == Answer.yes;
+
   String? validateAnswer() => answer == null ? 'Pilih satu jawaban.' : null;
 
   /// Menyimpan jawaban lalu memuat pertanyaan berikutnya. Mengembalikan true
-  /// bila pertanyaan sudah habis.
+  /// bila pertanyaan sudah habis atau jawabannya tanda bahaya.
   Future<bool> next() async {
     final answer = this.answer;
     if (isLoading || answer == null) return false;
@@ -33,6 +35,7 @@ class QuestionViewModel extends ChangeNotifier {
     notifyListeners();
     try {
       await _service.answerQuestion(_clinicCase.id, question.id, answer);
+      if (isEmergency) return true;
       final following = await _service.nextQuestion(_clinicCase.id);
       if (following == null) return true;
       question = following;
