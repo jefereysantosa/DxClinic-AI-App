@@ -142,19 +142,23 @@ Response `200`:
     "question_id": "c34d1f3a-52f0-4e0c-8a53-0f7a3f1f9b20",
     "order_no": 1,
     "feature_code": "E_50",
-    "text": "Apakah Anda berkeringat jauh lebih banyak dari biasanya?"
+    "text": "Apakah Anda berkeringat jauh lebih banyak dari biasanya?",
+    "red_flag": false
   }
 }
 ```
 
 - Bila pertanyaan sudah cukup, `question` berisi `null` dan status menjadi `analysis`.
-- Response `409` bila gejala belum dikonfirmasi.
+- `red_flag` `true` berarti jawaban `yes` adalah tanda bahaya. Aplikasi langsung mengarahkan ke IGD tanpa menunggu server. Daftarnya ada di `docs/data-and-safety.md`.
+- Response `409` bila gejala belum dikonfirmasi atau status `safety_exit`.
 - Mengirim ulang keluhan atau gejala menghapus pertanyaan dan jawaban sebelumnya.
-- **Sementara pertanyaannya adalah tiga contoh berurutan.** Active learning menggantikannya, dengan batas lima pertanyaan sesuai `ai/configs/models/dual_pass_active.yaml`. Saat itu jawaban yang menunjukkan tanda bahaya juga harus mengubah status menjadi `safety_exit`.
+- **Sementara pertanyaannya adalah tiga contoh berurutan.** Active learning menggantikannya, dengan batas lima pertanyaan sesuai `ai/configs/models/dual_pass_active.yaml`.
 
 ### `POST /api/v1/cases/{case_id}/questions/{question_id}/answer`
 
 Menyimpan jawaban `yes`, `no`, atau `unknown`. Jawaban yang dikirim ulang menggantikan jawaban sebelumnya.
+
+Bila pertanyaannya `red_flag` dan jawabannya `yes`, status menjadi `safety_exit` dan telaah berhenti. Mengirim ulang jawaban yang benar mengembalikan status menjadi `question`.
 
 Request:
 

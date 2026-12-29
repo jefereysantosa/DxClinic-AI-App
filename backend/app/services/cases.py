@@ -54,7 +54,8 @@ def save_intake(case_id: UUID, intake: CaseIntake) -> IntakeResult:
 
 
 def confirm_findings(case_id: UUID, findings: list[Finding]) -> CaseState:
-    if _get_case(case_id).status in ("intake", "safety_exit"):
+    # Tanda bahaya dari jawaban boleh diperbaiki lewat gejala, karena pertanyaannya diulang.
+    if _get_case(case_id).status == "intake" or _intakes[case_id].red_flags:
         raise ApiError(409, "INVALID_STATE", "Keluhan dan tanda bahaya belum selesai diperiksa.")
     _findings[case_id] = findings
     _clear_questions(case_id)
@@ -87,7 +88,12 @@ def answer_question(case_id: UUID, question_id: UUID, answer: Answer) -> CaseSta
     if not any(item.question_id == question_id for item in _questions.get(case_id, [])):
         raise ApiError(404, "QUESTION_NOT_FOUND", "Pertanyaan tidak ditemukan.")
     _answers[case_id][question_id] = answer
-    _cases[case_id] = CaseState(case_id=case_id, status="question")
+    is_emergency = any(
+        item.red_flag and _answers[case_id].get(item.question_id) == "yes"
+        for item in _questions[case_id]
+    )
+    status = "safety_exit" if is_emergency else "question"
+    _cases[case_id] = CaseState(case_id=case_id, status=status)
     return _cases[case_id]
 
 

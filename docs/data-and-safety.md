@@ -39,7 +39,21 @@ Pengguna wajib menjawab daftar ini sebelum analisis. Satu tanda saja menghentika
 
 Sumber: [Permenkes 47/2018](https://keslan.kemkes.go.id/unduhan/fileunduhan_1661490033_323814.pdf), [NHS Shortness of breath](https://www.nhs.uk/symptoms/shortness-of-breath), [NHS Coughing up blood](https://www.nhs.uk/symptoms/coughing-up-blood), dan [layanan 119 Kemenkes](https://www.kemkes.go.id/id/layanan-119-terobosan-baru-layanan-kegawatdaruratan-medik-di-indonesia).
 
-Daftar ini belum lengkap dan belum ditinjau tenaga medis.
+Jawaban **Ya** pada pertanyaan lanjutan yang artinya sama dengan tanda di atas juga menghentikan telaah:
+
+| Kode DDXPlus | Isi pertanyaan | Tanda bahaya |
+| --- | --- | --- |
+| `E_66` | Sesak atau sulit bernapas secara berarti | `severe_breathlessness` |
+| `E_75` | Merasa tercekik | `severe_breathlessness` |
+| `E_14` | Nyeri dada walau sedang istirahat | `severe_chest_pain` |
+| `E_159` | Kehilangan kesadaran | `confusion_or_fainting` |
+| `E_43` | Kehilangan kesadaran disertai kejang | `confusion_or_fainting` |
+| `E_39` | Bingung atau disorientasi | `confusion_or_fainting` |
+
+- Pemetaan ini dibuat tim dan sengaja berhati-hati. `E_14` tidak menyebut nyeri yang hebat, tetapi tetap diarahkan ke IGD.
+- `E_45` (batuk darah) tidak termasuk karena pertanyaannya tidak menyebut jumlah, sedangkan batuk darah banyak sudah ditanyakan sebelum analisis.
+
+Kedua daftar ini belum lengkap dan belum ditinjau tenaga medis.
 
 Sistem tidak memberikan resep, dosis, instruksi menghentikan pengobatan, atau keputusan klinis mandiri. Ketidaksepakatan dua lintasan adalah alasan untuk klarifikasi atau abstention, bukan klaim bahwa diagnosis awal salah.
 

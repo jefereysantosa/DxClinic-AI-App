@@ -1,7 +1,7 @@
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, computed_field, field_validator
 
 OptionalText = Annotated[str, Field(min_length=1, max_length=1000)] | None
 
@@ -12,6 +12,9 @@ RedFlag = Literal[
     "heavy_blood_cough",
     "confusion_or_fainting",
 ]
+
+# Pertanyaan DDXPlus yang artinya sama dengan tanda bahaya. Dasarnya di docs/data-and-safety.md.
+RED_FLAG_EVIDENCE = frozenset({"E_66", "E_75", "E_14", "E_159", "E_43", "E_39"})
 
 
 class CaseCreate(BaseModel):
@@ -69,6 +72,11 @@ class Question(BaseModel):
     order_no: int
     feature_code: str
     text: str
+
+    @computed_field
+    @property
+    def red_flag(self) -> bool:
+        return self.feature_code in RED_FLAG_EVIDENCE
 
 
 class NextQuestion(CaseState):
