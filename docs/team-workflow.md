@@ -8,11 +8,58 @@ Pembagian ini menggantikan pembagian awal di proposal dan dapat disesuaikan oleh
 | --- | --- |
 | Jeferey | Koordinasi, AI, evaluasi, dan konsolidasi |
 | Hans | Frontend dan backend: aplikasi Flutter, API, dan integrasi |
-| Vallerian | Membantu frontend |
-| Flabianos (Jason) | Membantu backend: database dan migrasi |
+| Flabianos (Jason) | Database: penyimpanan data dan migrasi |
+| Vallerian (Davyne) | Docker: database dan backend berjalan bersama |
 | Semua | Literatur, korpus, dan validasi sumber |
 
 Setiap anggota harus bisa menjelaskan seluruh sistem, bukan hanya bagiannya.
+
+## Checklist
+
+Keadaan per 29 Desember 2026. Centang tugas pada commit yang menyelesaikannya.
+
+### Hans
+
+- [x] Semua layar utama, dari persetujuan sampai ringkasan PDF
+- [x] API untuk semua layar tersebut
+- [x] Arahan IGD dari daftar tanda bahaya dan dari pertanyaan lanjutan
+- [ ] Layar Hasil memakai model asli (menunggu file model)
+- [ ] Periksa temuan dan Pertanyaan memakai AI asli (menunggu LLM dan pemilih pertanyaan)
+- [ ] Tombol "Lanjutkan yang lalu" (menunggu database)
+
+### Jeferey
+
+- [x] Pengolahan dataset dan model baseline
+- [x] Dual-pass dengan dan tanpa diagnosis awal
+- [x] Abstention saat data meragukan
+- [x] Integrasi model ke endpoint analisis
+- [ ] Bagikan tiga file model di luar Git
+- [ ] LLM yang mengubah cerita menjadi gejala (kontrak sudah ada)
+- [ ] Sambungkan pemilih pertanyaan ke backend (algoritma sudah ada)
+- [ ] RAG dan sitasi pedoman (kontrak sudah ada)
+- [ ] Evaluasi akhir pada test set
+
+### Flabianos (Jason)
+
+- [x] Tabel `cases`, `findings`, `questions`, dan migrasinya
+- [ ] `services/cases.py` menyimpan ke PostgreSQL
+- [ ] Endpoint `GET /api/v1/cases/{case_id}` untuk membuka kasus lama
+- [ ] Tes bahwa data tetap ada setelah backend dimatikan
+
+### Vallerian (Davyne)
+
+- [ ] Clone repository dan jalankan aplikasi
+- [ ] Jalankan database dan backend bersama lewat Docker Compose
+- [ ] Migrasi berjalan otomatis saat Docker menyala
+- [ ] Tulis langkahnya di README dan uji di laptop anggota lain
+
+Agar tidak bentrok di `main`, `services/cases.py` dikerjakan Jason dan `infra/` dikerjakan Vallerian.
+
+### Belum ada penanggung jawab
+
+- [ ] Kumpulkan pedoman medis resmi untuk RAG
+- [ ] Buat contoh kasus pasien untuk demo di `data/vignettes`
+- [ ] Latihan demo
 
 ## Urutan kerja lintas komponen
 
