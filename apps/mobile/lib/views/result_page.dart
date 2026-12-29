@@ -7,6 +7,7 @@ import 'package:dxclinic_mobile/views/abstain_view.dart';
 import 'package:dxclinic_mobile/views/dual_pass_page.dart';
 import 'package:dxclinic_mobile/views/summary_page.dart';
 import 'package:dxclinic_mobile/views/widgets/action_row.dart';
+import 'package:dxclinic_mobile/views/widgets/failed_view.dart';
 import 'package:dxclinic_mobile/views/widgets/title_panel.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -34,6 +35,13 @@ class _ResultPageState extends State<ResultPage> {
     super.dispose();
   }
 
+  void _openSummary() => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) =>
+          SummaryPage(service: widget.service, clinicCase: widget.clinicCase),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -41,9 +49,11 @@ class _ResultPageState extends State<ResultPage> {
       builder: (context, _) => Scaffold(
         appBar: AppBar(title: const Text('Hasil telaah')),
         body: switch (_viewModel.result) {
-          final result? when result.isAbstained => const AbstainView(),
-          final result? => _ResultView(result),
-          null when _viewModel.errorMessage != null => _FailedView(
+          final result? when result.isAbstained => AbstainView(
+            onSummary: _openSummary,
+          ),
+          final result? => _ResultView(result, onSummary: _openSummary),
+          null when _viewModel.errorMessage != null => FailedView(
             message: _viewModel.errorMessage!,
             onRetry: _viewModel.load,
           ),
@@ -58,41 +68,13 @@ class _ResultPageState extends State<ResultPage> {
   }
 }
 
-class _FailedView extends StatelessWidget {
-  const _FailedView({required this.message, required this.onRetry});
-
-  final String message;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Text(message, style: Theme.of(context).textTheme.bodyLarge),
-          ),
-        ),
-        ActionRow(
-          label: 'Coba lagi',
-          color: AppColors.ink,
-          foregroundColor: Colors.white,
-          icon: Icons.refresh,
-          onPressed: onRetry,
-        ),
-      ],
-    );
-  }
-}
-
 class _ResultView extends StatelessWidget {
-  const _ResultView(this.result);
+  const _ResultView(this.result, {required this.onSummary});
 
   static const _rowColors = [AppColors.tealSoft, AppColors.tealPale];
 
   final AnalysisResult result;
+  final VoidCallback onSummary;
 
   @override
   Widget build(BuildContext context) {
@@ -137,13 +119,16 @@ class _ResultView extends StatelessWidget {
           label: reflection == null ? 'Buat ringkasan' : 'Bandingkan',
           color: AppColors.ink,
           foregroundColor: Colors.white,
-          onPressed: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => reflection == null
-                  ? const SummaryPage()
-                  : DualPassPage(reflection: reflection),
-            ),
-          ),
+          onPressed: reflection == null
+              ? onSummary
+              : () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => DualPassPage(
+                      reflection: reflection,
+                      onSummary: onSummary,
+                    ),
+                  ),
+                ),
         ),
       ],
     );

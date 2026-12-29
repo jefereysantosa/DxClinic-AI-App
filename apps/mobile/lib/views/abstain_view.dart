@@ -1,12 +1,13 @@
 import 'package:dxclinic_mobile/app/app_theme.dart';
 import 'package:dxclinic_mobile/views/complaint_page.dart';
-import 'package:dxclinic_mobile/views/summary_page.dart';
 import 'package:dxclinic_mobile/views/widgets/action_row.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Isi layar hasil saat sistem tidak cukup yakin untuk mengurutkan kemungkinan.
 class AbstainView extends StatelessWidget {
-  const AbstainView({super.key});
+  const AbstainView({required this.onSummary, super.key});
+
+  final VoidCallback onSummary;
 
   @override
   Widget build(BuildContext context) {
@@ -64,11 +65,7 @@ class AbstainView extends StatelessWidget {
                     label: 'Buat catatan saja',
                     color: AppColors.tealSoft,
                     foregroundColor: AppColors.ink,
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const SummaryPage(),
-                      ),
-                    ),
+                    onPressed: onSummary,
                   ),
                 ),
                 Padding(

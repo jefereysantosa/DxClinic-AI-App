@@ -1,15 +1,19 @@
 import 'package:dxclinic_mobile/app/app_theme.dart';
 import 'package:dxclinic_mobile/models/analysis_result.dart';
-import 'package:dxclinic_mobile/views/summary_page.dart';
 import 'package:dxclinic_mobile/views/widgets/action_row.dart';
 import 'package:dxclinic_mobile/views/widgets/info_box.dart';
 import 'package:dxclinic_mobile/views/widgets/rank_track.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DualPassPage extends StatelessWidget {
-  const DualPassPage({required this.reflection, super.key});
+  const DualPassPage({
+    required this.reflection,
+    required this.onSummary,
+    super.key,
+  });
 
   final Reflection reflection;
+  final VoidCallback onSummary;
 
   @override
   Widget build(BuildContext context) {
@@ -68,9 +72,7 @@ class DualPassPage extends StatelessWidget {
             label: 'Buat ringkasan',
             color: AppColors.ink,
             foregroundColor: Colors.white,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const SummaryPage()),
-            ),
+            onPressed: onSummary,
           ),
         ],
       ),

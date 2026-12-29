@@ -5,6 +5,7 @@ import 'package:dxclinic_mobile/models/case_intake.dart';
 import 'package:dxclinic_mobile/models/clinic_case.dart';
 import 'package:dxclinic_mobile/models/finding.dart';
 import 'package:dxclinic_mobile/models/question.dart';
+import 'package:dxclinic_mobile/models/second_opinion_brief.dart';
 import 'package:dxclinic_mobile/services/api_config.dart';
 import 'package:http/http.dart' as http;
 
@@ -103,6 +104,18 @@ class CaseService {
         .timeout(_timeout);
     _checkSaved(response, expected: 201);
     return AnalysisResult.fromJson(
+      jsonDecode(response.body) as Map<String, dynamic>,
+    );
+  }
+
+  Future<SecondOpinionBrief> getBrief(String caseId) async {
+    final response = await _client
+        .get(
+          Uri.parse('${ApiConfig.baseUrl}/cases/$caseId/second-opinion-brief'),
+        )
+        .timeout(_timeout);
+    _checkSaved(response);
+    return SecondOpinionBrief.fromJson(
       jsonDecode(response.body) as Map<String, dynamic>,
     );
   }

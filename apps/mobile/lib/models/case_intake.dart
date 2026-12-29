@@ -35,6 +35,21 @@ class CaseIntake {
     this.initialDiagnosisWhen,
   });
 
+  factory CaseIntake.fromJson(Map<String, dynamic> json) => CaseIntake(
+    age: json['age'] as int,
+    sex: Sex.values.byName(json['sex'] as String),
+    story: json['story'] as String,
+    redFlags: {
+      for (final flag in RedFlag.values)
+        if ((json['red_flags'] as List<dynamic>).contains(flag.code)) flag,
+    },
+    medicalHistory: json['medical_history'] as String?,
+    medications: json['medications'] as String?,
+    examResults: json['exam_results'] as String?,
+    initialDiagnosis: json['initial_diagnosis'] as String?,
+    initialDiagnosisWhen: json['initial_diagnosis_when'] as String?,
+  );
+
   final int age;
   final Sex sex;
   final String story;
