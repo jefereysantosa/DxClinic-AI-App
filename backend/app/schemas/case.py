@@ -140,3 +140,15 @@ class AnalysisResult(BaseModel):
 
 class AnalysisRun(CaseState, AnalysisResult):
     pass
+
+
+class AnsweredQuestion(BaseModel):
+    text: str
+    answer: Answer
+
+
+class SecondOpinionBrief(CaseState):
+    intake: CaseIntake
+    findings: list[Finding]
+    answers: list[AnsweredQuestion]
+    analysis: AnalysisResult

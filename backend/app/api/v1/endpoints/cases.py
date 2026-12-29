@@ -11,6 +11,7 @@ from app.schemas.case import (
     IntakeResult,
     NextQuestion,
     QuestionAnswer,
+    SecondOpinionBrief,
 )
 from app.services import cases
 
@@ -49,3 +50,8 @@ def answer_question(case_id: UUID, question_id: UUID, body: QuestionAnswer) -> C
 )
 def run_analysis(case_id: UUID) -> AnalysisRun:
     return cases.run_analysis(case_id)
+
+
+@router.get("/cases/{case_id}/second-opinion-brief", response_model=SecondOpinionBrief)
+def second_opinion_brief(case_id: UUID) -> SecondOpinionBrief:
+    return cases.second_opinion_brief(case_id)

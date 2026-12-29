@@ -4,12 +4,14 @@ from app.core.errors import ApiError
 from app.schemas.case import (
     AnalysisRun,
     Answer,
+    AnsweredQuestion,
     CaseIntake,
     CaseState,
     Finding,
     IntakeResult,
     NextQuestion,
     Question,
+    SecondOpinionBrief,
 )
 from app.services.extraction import sample_findings
 from app.services.learning_core import get_learning_core
@@ -108,3 +110,19 @@ def run_analysis(case_id: UUID) -> AnalysisRun:
         status = "done" if result.differentials else "abstained"
     _cases[case_id] = CaseState(case_id=case_id, status=status)
     return AnalysisRun(case_id=case_id, status=status, **dict(result))
+
+
+def second_opinion_brief(case_id: UUID) -> SecondOpinionBrief:
+    # Dihitung ulang dari data yang sama, jadi isinya selalu cocok dengan layar hasil.
+    analysis = run_analysis(case_id)
+    return SecondOpinionBrief(
+        case_id=case_id,
+        status=analysis.status,
+        intake=_intakes[case_id],
+        findings=_findings[case_id],
+        answers=[
+            AnsweredQuestion(text=item.text, answer=_answers[case_id][item.question_id])
+            for item in _questions[case_id]
+        ],
+        analysis=analysis.model_dump(exclude={"case_id", "status"}),
+    )

@@ -227,6 +227,27 @@ Response `201`:
 - Response `409` bila pertanyaan lanjutan belum selesai dan `503 MODEL_UNAVAILABLE` bila artefak model tidak tersedia atau tidak valid.
 - Implementasi menggunakan learning core dari `dxclinic_ai`; skor dan abstention contoh hanya digunakan sebagai stub pada test lama, bukan jalur produksi.
 
+### `GET /api/v1/cases/{case_id}/second-opinion-brief`
+
+Mengambil isi ringkasan untuk dokter setelah pertanyaan selesai, juga saat sistem ragu (`abstained`).
+
+Response `200`:
+
+```json
+{
+  "case_id": "7f9c2f0e-6a0b-4c53-9d0a-2f1f5f0c7a11",
+  "status": "done",
+  "intake": { "age": 45, "sex": "male", "story": "Batuk tiga minggu", "initial_diagnosis": "Bronkitis" },
+  "findings": [{ "feature_code": "E_201", "label": "Batuk", "value": "yes", "duration": "3 minggu" }],
+  "answers": [{ "text": "Apakah Anda merokok?", "answer": "no" }],
+  "analysis": { "differentials": [], "reflection": null, "uncertainty": null, "provenance": { "model_version": "naive-bayes-v1" } }
+}
+```
+
+- `intake` berisi semua field dari `PATCH /intake`, dan `analysis` sama dengan response `analysis-runs`. Contoh di atas dipersingkat.
+- Analisis dihitung ulang dari data yang sama, jadi error-nya mengikuti `analysis-runs` (`409`, `422`, dan `503`).
+- Sitasi sumber belum ada. Sitasi baru ditambahkan saat retrieval benar-benar mengambil dokumen.
+
 ## Kontrak yang direncanakan
 
 Endpoint berikut adalah arah integrasi untuk pembagian kerja; implementasinya belum tersedia.
@@ -235,7 +256,6 @@ Endpoint berikut adalah arah integrasi untuk pembagian kerja; implementasinya be
 | --- | --- |
 | `GET /api/v1/cases/{case_id}` | Membaca status alur dan data kasus yang diizinkan |
 | `GET /api/v1/cases/{case_id}/analysis-runs/{run_id}` | Membaca diferensial, bukti pendukung/penentang, delta skor, dan status gate |
-| `GET /api/v1/cases/{case_id}/second-opinion-brief` | Mengambil laporan berbasis hasil dan sumber yang dapat ditelusuri |
 
 ## Prinsip response analisis
 

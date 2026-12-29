@@ -85,3 +85,29 @@ def test_analysis_waits_for_all_questions_and_can_be_retried():
     confirm(case_id, [COUGH])
     ask(case_id)
     assert analyse(case_id).status_code == 409
+
+
+def brief(case_id):
+    return client.get(f"/api/v1/cases/{case_id}/second-opinion-brief")
+
+
+def test_brief_contains_what_the_user_confirmed_and_the_same_result():
+    case_id = answered_case([COUGH, WEIGHT_LOSS])
+    result = analyse(case_id).json()
+    body = brief(case_id).json()
+
+    assert body["status"] == "done"
+    assert body["intake"]["initial_diagnosis"] == "Bronkitis"
+    assert [item["label"] for item in body["findings"]] == ["Batuk", "Berat badan turun"]
+    assert [item["answer"] for item in body["answers"]] == ["no", "no", "no"]
+    assert body["analysis"]["differentials"] == result["differentials"]
+    assert body["analysis"]["reflection"] == result["reflection"]
+
+
+def test_brief_is_available_when_abstained_but_not_before_the_questions():
+    case_id = answered_case([COUGH], value="unknown")
+    assert brief(case_id).json()["status"] == "abstained"
+
+    confirm(case_id, [COUGH])
+    ask(case_id)
+    assert brief(case_id).status_code == 409
