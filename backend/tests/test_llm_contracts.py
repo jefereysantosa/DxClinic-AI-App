@@ -72,6 +72,7 @@ def test_llm_response_contains_versioned_extraction():
 
 def test_provider_config_validates_settings_and_does_not_expose_key():
     settings = Settings(
+        _env_file=None,
         llm_base_url="https://example.test/v1",
         llm_api_key=SecretStr("test-secret"),
     )
@@ -86,7 +87,7 @@ def test_provider_config_validates_settings_and_does_not_expose_key():
 
 
 def test_blank_provider_base_url_is_treated_as_unconfigured():
-    config = LLMProviderConfig.from_settings(Settings(llm_base_url=""))
+    config = LLMProviderConfig.from_settings(Settings(_env_file=None, llm_base_url=""))
 
     assert config.base_url is None
     assert config.has_credentials is False
@@ -94,10 +95,10 @@ def test_blank_provider_base_url_is_treated_as_unconfigured():
 
 def test_provider_config_rejects_invalid_provider_timeout_and_url():
     with pytest.raises(ValueError, match="qwen"):
-        LLMProviderConfig.from_settings(Settings(llm_provider="other"))
+        LLMProviderConfig.from_settings(Settings(_env_file=None, llm_provider="other"))
     with pytest.raises(ValueError, match="timeout"):
-        LLMProviderConfig.from_settings(Settings(llm_timeout_seconds=0))
+        LLMProviderConfig.from_settings(Settings(_env_file=None, llm_timeout_seconds=0))
     with pytest.raises(ValueError, match="HTTP"):
-        LLMProviderConfig.from_settings(Settings(llm_base_url="ftp://example.test"))
+        LLMProviderConfig.from_settings(Settings(_env_file=None, llm_base_url="ftp://example.test"))
     with pytest.raises(ValueError, match="max retries"):
-        LLMProviderConfig.from_settings(Settings(llm_max_retries=-1))
+        LLMProviderConfig.from_settings(Settings(_env_file=None, llm_max_retries=-1))

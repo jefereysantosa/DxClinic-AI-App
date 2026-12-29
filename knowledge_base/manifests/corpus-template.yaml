@@ -1,11 +1,19 @@
 corpus_version: null
 status: template
 frozen_for_evaluation: false
+chunking:
+  max_characters: 1200
+  overlap_characters: 150
+retrieval:
+  algorithm: tfidf_cosine
+  ngram_range: [1, 2]
 sources:
   - source_id: replace_me
     title: null
     publisher: null
     url: null
+    version: null
+    path: replace_me.txt
     published_at: null
     accessed_at: null
     language: id

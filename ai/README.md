@@ -257,7 +257,20 @@ Gateway Qwen tersedia di `backend/app/services/llm_gateway.py` dengan pemisahan 
 - HTTP 401/403/4xx non-retry tidak dicoba ulang, sedangkan response JSON atau schema yang invalid ditolak secara eksplisit.
 - Mock tests menguji request payload, isolasi API key, self-hosted tanpa Authorization, retry, invalid JSON, dan structured output tanpa koneksi eksternal.
 
-Live smoke script tersedia di `backend/scripts/qwen_smoke.py` dan hanya dijalankan setelah API key serta base URL diisi pada `.env` root repository. Belum ada live call yang dilakukan pada tahap ini dan gateway belum dihubungkan ke alur case. Implementasi RAG tetap menjadi pekerjaan AI-5c dan seterusnya.
+Live smoke script tersedia di `backend/scripts/qwen_smoke.py` dan hanya dijalankan setelah API key serta base URL diisi pada `.env` root repository. **Live smoke test masih tertunda karena API key belum tersedia.** Gateway belum dihubungkan ke alur case.
+
+## AI-5c: korpus dan retrieval RAG
+
+Retrieval lokal tersedia tanpa memanggil LLM atau layanan eksternal:
+
+- `ai/src/dxclinic_ai/retrieval/corpus.py` memuat manifest YAML, menerima hanya sumber `approved` dengan reviewer, memverifikasi checksum SHA-256 dokumen, membatasi path ke `knowledge_base/corpus/`, dan mendukung mode `require_frozen` untuk evaluasi.
+- Dokumen UTF-8 `.txt` atau `.md` dipecah secara deterministik berdasarkan batas kata. Setiap chunk memiliki ID, sumber, excerpt, serta offset karakter setelah normalisasi baris.
+- `ai/src/dxclinic_ai/retrieval/retriever.py` menggunakan TF-IDF dan cosine similarity. Hasil diurutkan berdasarkan skor lalu `chunk_id` untuk tie-breaking deterministik; bukti dengan skor nol tidak dikembalikan.
+- `dxclinic-corpus` menyediakan perintah `validate` dan `query`. Output memuat `ArtifactVersion` korpus, konfigurasi chunking/retrieval, dan evidence yang benar-benar diambil.
+
+Template `knowledge_base/manifests/corpus-template.yaml` kini memuat versi sumber, path dokumen, konfigurasi chunking, dan parameter retrieval. Hash manifest mengikat seluruh metadata tersebut. Belum ada dokumen medis atau korpus baru yang ditambahkan; pengujian memakai dokumen nonklinis sementara. Retrieval belum dihubungkan ke alur case atau laporan, dan evaluasi kualitas RAG/final test tetap terkunci.
+
+Panduan kurasi, validasi, query, dan pembekuan korpus tersedia di `knowledge_base/README.md`.
 
 ## Aturan eksperimen
 

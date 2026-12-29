@@ -68,8 +68,12 @@ class CorpusManifest:
             raise ValueError("source_id pada korpus harus unik.")
         if self.status not in {"template", "draft", "frozen"}:
             raise ValueError("status korpus tidak valid.")
+        if not isinstance(self.frozen_for_evaluation, bool):
+            raise ValueError("frozen_for_evaluation harus berupa boolean.")
         if self.status == "frozen" and not self.frozen_for_evaluation:
             raise ValueError("Korpus frozen harus menandai frozen_for_evaluation=true.")
+        if self.frozen_for_evaluation and self.status != "frozen":
+            raise ValueError("frozen_for_evaluation=true memerlukan status korpus frozen.")
 
 
 @dataclass(frozen=True)

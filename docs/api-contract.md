@@ -250,7 +250,7 @@ Response `200`:
 
 - `intake` berisi semua field dari `PATCH /intake`, dan `analysis` sama dengan response `analysis-runs`. Contoh di atas dipersingkat.
 - Analisis dihitung ulang dari data yang sama, jadi error-nya mengikuti `analysis-runs` (`409`, `422`, dan `503`).
-- Sitasi sumber belum ada. Sitasi baru ditambahkan saat retrieval benar-benar mengambil dokumen.
+- Retrieval lokal AI-5c sudah menghasilkan evidence dan provenance, tetapi belum dihubungkan ke endpoint case. Sitasi baru ditambahkan ke response setelah integrasi tersebut dilakukan.
 
 ## Kontrak yang direncanakan
 

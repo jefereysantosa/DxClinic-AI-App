@@ -141,7 +141,13 @@ Fondasi ini belum memanggil Qwen atau melakukan retrieval nyata, sehingga belum 
 
 AI-5b menambahkan OpenAI-compatible Qwen provider dan gateway dengan timeout/retry, autentikasi backend opsional untuk self-hosted, serta validasi `CaseExtraction`. Mock tests memverifikasi request payload, Authorization, error mapping, invalid JSON, dan schema tanpa memerlukan API key atau koneksi eksternal.
 
-Live smoke script tersedia tetapi belum dijalankan terhadap provider karena key/base URL belum dikonfigurasi. Hasil mock test bukan evaluasi kualitas model atau direct LLM baseline. Gateway belum dihubungkan ke alur case dan final test tetap terkunci.
+Live smoke script tersedia tetapi belum dijalankan terhadap provider karena key/base URL belum dikonfigurasi. **Live smoke test tetap menjadi kewajiban yang tertunda.** Hasil mock test bukan evaluasi kualitas model atau direct LLM baseline. Gateway belum dihubungkan ke alur case dan final test tetap terkunci.
+
+## Korpus dan retrieval AI-5c
+
+AI-5c menambahkan loader manifest dan dokumen lokal, validasi review/reviewer/checksum/path, chunking deterministik dengan offset, retrieval TF-IDF cosine, tie-breaking berdasarkan `chunk_id`, serta CLI `dxclinic-corpus`. Mode `require_frozen` menolak korpus draft untuk penggunaan evaluasi. Hash manifest menjadi `ArtifactVersion` korpus dan mengikat checksum sumber serta konfigurasi chunking/retrieval.
+
+Pengujian end-to-end lokal memverifikasi bahwa query memperoleh excerpt dan provenance dari dokumen yang benar, hasil tanpa kecocokan mengembalikan evidence kosong, dan checksum/review yang tidak valid ditolak. Dokumen pengujian bersifat nonklinis dan sementara; belum ada korpus medis baru yang dikurasi. Hasil ini adalah verifikasi fungsi retrieval, bukan metrik evidence faithfulness, citation accuracy, atau manfaat klinis. Retrieval belum dihubungkan ke gateway/alur case, sehingga direct LLM baseline dan evaluasi RAG tetap menjadi tahap berikutnya. Final test tetap terkunci.
 
 ## Parameter awal yang ditetapkan
 
