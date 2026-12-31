@@ -7,9 +7,11 @@ WORKDIR /app/backend
 
 COPY backend/pyproject.toml backend/README.md ./
 COPY backend/app ./app
+COPY backend/alembic ./alembic
+COPY infra/start.sh /app/start.sh
 
-RUN python -m pip install --no-cache-dir .
+RUN python -m pip install --no-cache-dir . && chmod +x /app/start.sh
 
 EXPOSE 8000
 
-CMD ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["/app/start.sh"]
