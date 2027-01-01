@@ -287,7 +287,7 @@ Response `200`:
 - `evidence_explanation` wajib memiliki sitasi. Satu chunk hanya boleh muncul sekali per bagian, tetapi dapat digunakan kembali pada bagian lain.
 - Disclaimer bersifat tetap dan perubahan oleh generator ditolak.
 - `corpus_sha256` menghubungkan laporan dengan manifest korpus yang digunakan.
-- Field asing ditolak. Pencocokan `source_id`, `chunk_id`, dan excerpt terhadap `RetrievedEvidence` aktual divalidasi pada AI-5d2.
+- Field asing ditolak. `validate_report_grounding` di `backend/app/services/report_grounding.py` mencocokkan `source_id`, `chunk_id`, dan excerpt dengan hasil retrieval aktual serta memverifikasi versi/checksum korpus. Evidence yang diambil tetapi tidak dikutip diperbolehkan. Validasi ini membuktikan referensi sitasi, bukan kesetiaan makna setiap klaim; evaluasi semantik dilakukan pada AI-5f.
 
 ## Kontrak yang direncanakan
 
