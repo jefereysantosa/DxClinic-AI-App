@@ -143,7 +143,7 @@ AI-5b menambahkan OpenAI-compatible Qwen provider dan gateway dengan timeout/ret
 
 Diagnostic live menemukan mode thinking menghabiskan seluruh 512 token output sebagai reasoning sehingga `message.content` kosong dengan `finish_reason=length`. Request diperbaiki menggunakan `reasoning_effort=none`, token smoke 1024, prompt `qwen-smoke-v2`, serta pemetaan evidence sintetis `Batuk=E_201` yang eksplisit. Parser tetap menolak output kosong atau malformed; tidak ada pelonggaran validasi.
 
-Live smoke test kemudian berhasil menggunakan `qwen4-35b-a3b`: `CaseExtraction` valid memuat `E_201=yes`, `duration=dua hari`, `initial_diagnosis=null`, dan `red_flags=[]`. Sebanyak 134 tests lulus pada verifikasi tersebut. Hasil ini adalah verifikasi konektivitas dan kontrak structured output, bukan evaluasi kualitas model atau direct LLM baseline. Gateway belum dihubungkan ke alur case dan final test tetap terkunci.
+Live smoke test kemudian berhasil menggunakan `qwen4-35b-a3b`: `CaseExtraction` valid memuat `E_201=yes`, `duration=dua hari`, `initial_diagnosis=null`, dan `red_flags=[]`. Sebanyak 134 tests lulus pada verifikasi tersebut. Hasil ini adalah verifikasi konektivitas dan kontrak structured output, bukan evaluasi kualitas model atau direct LLM baseline. Integrasi gateway ke intake case dilakukan pada AI-5e1 dan final test tetap terkunci.
 
 ## Korpus dan retrieval AI-5c
 
@@ -158,6 +158,12 @@ AI-5d1 menyediakan kontrak report dengan sections, sitasi, provenance, dan discl
 Mock tests memverifikasi prompt, structured output, penolakan provenance/disclaimer dari model, sitasi yang tidak diambil atau diubah, dan laporan uncertainty tanpa evidence. AI-5d4 menambahkan live smoke `backend/scripts/grounded_report_smoke.py` yang berhasil menghasilkan report dengan sitasi tervalidasi menggunakan `qwen4-35b-a3b` dan korpus dokumentasi sintetis nonklinis. AI-5d5 menyelaraskan dokumentasi arsitektur, kontrak, keselamatan, demo, dan pembagian kerja.
 
 Penutupan AI-5d mencakup 157 Python tests yang lulus serta live smoke yang berhasil. Hasil ini memverifikasi kontrak dan integrasi internal, bukan kualitas medis, evidence faithfulness, atau citation accuracy semantik. Endpoint/UI case belum diubah; integrasi dilakukan pada AI-5e, evaluasi kualitas pada AI-5f, dan final test tetap terkunci.
+
+## Integrasi ekstraksi AI-5e1
+
+`QwenCaseExtractor` menghubungkan gateway ke `PATCH /cases/{case_id}/intake` dengan prompt `case-extraction-v1`. Field teks dideidentifikasi sebelum request, codebook 223 evidence dibaca lazy dari active-learning artifact, dan nilai `unknown` tidak diubah menjadi jawaban pasti. Red-flag exit tidak memanggil extractor. Error dipetakan ke `503 LLM_UNAVAILABLE` atau `502 LLM_INVALID_OUTPUT` tanpa fallback ke findings contoh.
+
+Integration dan privacy tests menggunakan dependency override serta mock gateway; tidak ada live endpoint call pada tahap ini. Full regression mencapai 167 tests yang lulus. Integrasi grounded report ke alur case tetap dikerjakan pada AI-5e2 dan final test tetap terkunci.
 
 ## Parameter awal yang ditetapkan
 

@@ -13,7 +13,7 @@ from app.schemas.case import (
     Question,
     SecondOpinionBrief,
 )
-from app.services.extraction import sample_findings
+from app.services.case_extraction import CaseExtractor
 from app.services.learning_core import get_learning_core
 from app.services.question_selection import next_sample_question
 
@@ -43,10 +43,11 @@ def _clear_questions(case_id: UUID) -> None:
     _answers[case_id] = {}
 
 
-def save_intake(case_id: UUID, intake: CaseIntake) -> IntakeResult:
+def save_intake(case_id: UUID, intake: CaseIntake, extractor: CaseExtractor) -> IntakeResult:
     _get_case(case_id)
+    findings = [] if intake.red_flags else extractor.extract(intake)
     _intakes[case_id] = intake
-    _findings[case_id] = [] if intake.red_flags else sample_findings()
+    _findings[case_id] = findings
     _clear_questions(case_id)
     status = "safety_exit" if intake.red_flags else "review"
     _cases[case_id] = CaseState(case_id=case_id, status=status)

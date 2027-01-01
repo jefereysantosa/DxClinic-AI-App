@@ -212,3 +212,9 @@ def test_empty_prediction_set_returns_abstention_without_differentials(tmp_path)
     assert result.uncertainty.abstained is True
     assert result.uncertainty.reason == "empty_prediction_set"
     assert result.reflection is None
+
+
+def test_extraction_codebook_uses_active_model_metadata(tmp_path):
+    service = make_service(tmp_path)
+
+    assert service.extraction_codebook() == {"E_201": "Do you have a cough?"}

@@ -18,6 +18,8 @@ Manifest split dan metadata dataset disimpan di `data/splits` serta `data/manife
 - Simpan API key hanya di konfigurasi backend lokal/secret manager; jangan memasukkannya ke Flutter, log, atau Git.
 - Audit log harus mencatat kejadian penting tanpa menyalin prompt berisi identitas atau rahasia.
 - Tidak ada online learning otomatis dari data pengguna. Feedback profesional hanya untuk evaluasi atau retraining offline setelah persetujuan yang sesuai.
+- `QwenCaseExtractor` memanggil `deidentify_intake` sebelum request eksternal. Aturan saat ini menangani email, telepon, NIK, nomor rekam medis, nama/dokter berbasis label, tanggal lahir, dan alamat. Data asli tidak disalin ke prompt, error API, atau log. Pemeriksaan berbasis aturan ini perlu diperluas dan diuji terhadap vignette baru.
+- Red-flag exit diproses sebelum extractor sehingga kegagalan LLM tidak menghalangi arahan keselamatan. Codebook dimuat lazy dari learning core dan tidak dikirim bersama identitas asli.
 
 ## Hierarki keselamatan
 

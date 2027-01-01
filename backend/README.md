@@ -62,7 +62,13 @@ Gateway menggunakan OpenAI-compatible `POST /chat/completions`, timeout/retry un
 python backend/scripts/qwen_smoke.py
 ```
 
-Smoke script hanya mencetak model/prompt version, request ID, dan extraction dari kasus sintetis; API key tidak dicetak. Gateway belum dihubungkan ke alur case pada tahap ini.
+Smoke script hanya mencetak model/prompt version, request ID, dan extraction dari kasus sintetis; API key tidak dicetak. Gateway terhubung ke intake melalui `QwenCaseExtractor`; grounded report menuju alur case diintegrasikan pada AI-5e2.
+
+### Ekstraksi case AI-5e1
+
+`app/services/case_extraction.py` menghubungkan Qwen ke `PATCH /cases/{case_id}/intake` dengan prompt `case-extraction-v1`. `app/services/deidentification.py` menghapus email, nomor telepon, NIK, nomor rekam medis, nama/dokter, tanggal lahir, dan alamat berbasis label sebelum request. Codebook 223 evidence dibaca lazy dari metadata active-learning model. Hanya hasil `yes/no` yang dikonversi ke `Finding`; `unknown` tidak diubah menjadi jawaban pasti.
+
+Red-flag exit tidak memanggil extractor. Kegagalan provider menghasilkan `503 LLM_UNAVAILABLE`, sedangkan output invalid menghasilkan `502 LLM_INVALID_OUTPUT`; tidak ada fallback ke findings contoh. Data asli tetap berada pada penyimpanan case lokal, sedangkan prompt memakai versi terdeidentifikasi. Tests menggunakan FastAPI dependency override sehingga tidak ada live call dalam regression suite.
 
 Kontrak internal grounded report tersedia di `app/schemas/report.py`: `GroundedSecondOpinionReport` memuat blok penjelasan, sitasi evidence, provenance model/prompt/korpus/kalibrasi, dan disclaimer tetap. `app/services/report_grounding.py` memastikan setiap sitasi berasal dari retrieval aktual, excerpt identik, serta versi dan checksum korpus cocok. Validator bersifat fail-closed dan tidak menilai kesetiaan semantik klaim. Endpoint `SecondOpinionBrief` yang sudah ada belum diubah.
 

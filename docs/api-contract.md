@@ -14,6 +14,9 @@ Semua request dan response menggunakan JSON kecuali unggahan pemeriksaan yang ko
 | `404` | `QUESTION_NOT_FOUND` | `question_id` tidak ada pada kasus ini |
 | `409` | `INVALID_STATE` | Langkah dipanggil di luar urutannya |
 | `422` | `VALIDATION_ERROR` | Isian kurang atau tidak sesuai. `message` hanya menyebut nama field, bukan isinya |
+| `502` | `LLM_INVALID_OUTPUT` | Respons atau structured output model tidak valid |
+| `503` | `LLM_UNAVAILABLE` | Ekstraksi AI/provider belum tersedia |
+| `503` | `MODEL_UNAVAILABLE` | Artefak model atau codebook belum tersedia |
 
 ## Endpoint yang sudah tersedia
 
@@ -98,7 +101,8 @@ Response `200`:
 
 - `findings` kosong bila status `safety_exit`.
 - `feature_code` memakai kode evidence DDXPlus. `duration` `null` berarti lamanya belum disebut.
-- **Sementara `findings` adalah data contoh yang tidak membaca `story`.** Ekstraksi LLM menggantikannya saat gateway siap.
+- `findings` dihasilkan `QwenCaseExtractor` setelah field teks dideidentifikasi. Prompt `case-extraction-v1` hanya boleh memakai codebook evidence dari learning core. Nilai `unknown` tidak diubah menjadi `yes/no`; pengguna tetap memeriksa dan mengoreksi hasil sebelum analisis.
+- Red-flag exit tidak memanggil extractor. Kegagalan provider menghasilkan `503 LLM_UNAVAILABLE`, sedangkan output yang tidak dapat divalidasi menghasilkan `502 LLM_INVALID_OUTPUT`. Tidak ada fallback ke data contoh.
 
 ### `PUT /api/v1/cases/{case_id}/extraction`
 

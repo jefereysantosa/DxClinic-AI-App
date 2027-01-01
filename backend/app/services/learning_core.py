@@ -128,6 +128,16 @@ class LearningCoreService:
         text = definition.get("question_en") or code
         return f"{text} ({duration})" if duration else text
 
+    def extraction_codebook(self) -> dict[str, str]:
+        evidences = self._load_active()["answer_model"].evidences
+        codebook = {}
+        for code, definition in evidences.items():
+            if code.startswith("E_") and code[2:].isdigit():
+                codebook[code] = str(definition.get("question_en") or code).strip()
+        if not codebook or any(not label for label in codebook.values()):
+            raise self._unavailable()
+        return dict(sorted(codebook.items()))
+
     def _differentials(
         self,
         probabilities: np.ndarray,

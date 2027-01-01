@@ -1,6 +1,7 @@
+from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, status
+from fastapi import APIRouter, Depends, status
 
 from app.schemas.case import (
     AnalysisRun,
@@ -14,6 +15,7 @@ from app.schemas.case import (
     SecondOpinionBrief,
 )
 from app.services import cases
+from app.services.case_extraction import CaseExtractor, get_case_extractor
 
 router = APIRouter()
 
@@ -24,8 +26,12 @@ def create_case(_: CaseCreate) -> CaseState:
 
 
 @router.patch("/cases/{case_id}/intake", response_model=IntakeResult)
-def save_intake(case_id: UUID, intake: CaseIntake) -> IntakeResult:
-    return cases.save_intake(case_id, intake)
+def save_intake(
+    case_id: UUID,
+    intake: CaseIntake,
+    extractor: Annotated[CaseExtractor, Depends(get_case_extractor)],
+) -> IntakeResult:
+    return cases.save_intake(case_id, intake, extractor)
 
 
 @router.put("/cases/{case_id}/extraction", response_model=CaseState)
