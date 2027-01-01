@@ -288,7 +288,7 @@ Response `200`:
 - Disclaimer bersifat tetap dan perubahan oleh generator ditolak.
 - `corpus_sha256` menghubungkan laporan dengan manifest korpus yang digunakan.
 - Field asing ditolak. `validate_report_grounding` di `backend/app/services/report_grounding.py` mencocokkan `source_id`, `chunk_id`, dan excerpt dengan hasil retrieval aktual serta memverifikasi versi/checksum korpus. Evidence yang diambil tetapi tidak dikutip diperbolehkan. Validasi ini membuktikan referensi sitasi, bukan kesetiaan makna setiap klaim; evaluasi semantik dilakukan pada AI-5f.
-- AI-5d3 menambahkan `GroundedReportDraft` untuk output Qwen yang hanya berisi `schema_version` dan `sections`. `GroundedReportGenerator` memakai `response_schema=grounded_report`, lalu membentuk provenance dan disclaimer dari data aplikasi. Provider request ID dicatat pada provenance. Draft yang mencoba menambahkan provenance/disclaimer sendiri ditolak. Tahap ini diverifikasi dengan mock provider, bukan live report generation.
+- AI-5d3 menambahkan `GroundedReportDraft` untuk output Qwen yang hanya berisi `schema_version` dan `sections`. `GroundedReportGenerator` memakai `response_schema=grounded_report`, lalu membentuk provenance dan disclaimer dari data aplikasi. Provider request ID dicatat pada provenance. Draft yang mencoba menambahkan provenance/disclaimer sendiri ditolak. AI-5d4 kemudian memverifikasi jalur ini secara live melalui `backend/scripts/grounded_report_smoke.py` dengan fixture sintetis nonklinis; verifikasi tersebut bukan evaluasi kualitas laporan medis.
 
 ## Kontrak yang direncanakan
 

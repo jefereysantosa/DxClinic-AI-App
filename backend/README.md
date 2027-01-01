@@ -68,6 +68,14 @@ Kontrak internal grounded report tersedia di `app/schemas/report.py`: `GroundedS
 
 AI-5d3 menambahkan `app/services/report_generator.py` dengan prompt `grounded-report-v1` dan `response_schema=grounded_report`. Qwen hanya menghasilkan `GroundedReportDraft` berisi sections; generator membentuk provenance dari respons provider dan korpus aktual, menambahkan disclaimer tetap, lalu memvalidasi sitasi. Pengujian tahap ini menggunakan mock provider tanpa live call atau klaim evaluasi kualitas.
 
+AI-5d4 menyediakan live smoke berikut dari root repository:
+
+```bash
+python backend/scripts/grounded_report_smoke.py
+```
+
+Script membuat korpus dokumentasi nonklinis sementara, menjalankan retrieval aktual, memanggil Qwen, dan memvalidasi sitasi serta provenance. Live smoke berhasil dengan `qwen4-35b-a3b`; fixture dibersihkan otomatis. Hasil ini bukan evaluasi kualitas medis atau evidence faithfulness.
+
 ## Database
 
 Tabel `cases`, `findings`, dan `questions` sudah tersedia lewat migrasi Alembic. API masih menyimpan data di memori sampai `services/cases.py` disambungkan.

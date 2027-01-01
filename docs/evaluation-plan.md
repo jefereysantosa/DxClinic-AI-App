@@ -155,7 +155,7 @@ Pengujian end-to-end lokal memverifikasi bahwa query memperoleh excerpt dan prov
 
 AI-5d1 menyediakan kontrak report dengan sections, sitasi, provenance, dan disclaimer tetap. AI-5d2 menambahkan validasi sitasi terhadap retrieval aktual serta versi/checksum korpus. AI-5d3 menambahkan prompt builder dan generator berbasis gateway Qwen dengan `response_schema=grounded_report`. Generator hanya menerima draft sections dari model, kemudian membentuk provenance/disclaimer dari data aplikasi dan menjalankan validasi grounding.
 
-Mock tests memverifikasi prompt, structured output, penolakan provenance/disclaimer dari model, sitasi yang tidak diambil atau diubah, dan laporan uncertainty tanpa evidence. Belum ada live report generation, evaluasi evidence faithfulness, atau perubahan endpoint case pada tahap ini.
+Mock tests memverifikasi prompt, structured output, penolakan provenance/disclaimer dari model, sitasi yang tidak diambil atau diubah, dan laporan uncertainty tanpa evidence. AI-5d4 menambahkan live smoke `backend/scripts/grounded_report_smoke.py` yang berhasil menghasilkan report dengan sitasi tervalidasi menggunakan `qwen4-35b-a3b` dan korpus dokumentasi sintetis nonklinis. Hasil live tersebut memverifikasi integrasi, bukan kualitas medis atau evidence faithfulness. Endpoint case belum diubah dan final test tetap terkunci.
 
 ## Parameter awal yang ditetapkan
 
