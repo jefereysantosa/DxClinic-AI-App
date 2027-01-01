@@ -2,6 +2,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from app.schemas.case import AnalysisResult, AnsweredQuestion, CaseIntake, Finding
+
 SECOND_OPINION_DISCLAIMER = (
     "Ringkasan ini merupakan pendamping telaah untuk konsultasi atau second opinion, "
     "bukan diagnosis final atau pengganti penilaian tenaga medis. Jangan memulai, "
@@ -48,17 +50,35 @@ class GroundedReportSection(_StrictReportModel):
         return self
 
 
+class GroundedReportContext(_StrictReportModel):
+    intake: CaseIntake
+    findings: list[Finding] = Field(default_factory=list, max_length=100)
+    answers: list[AnsweredQuestion] = Field(default_factory=list, max_length=100)
+    analysis: AnalysisResult
+
+
+class GroundedReportDraft(_StrictReportModel):
+    schema_version: Literal["1.0"] = "1.0"
+    sections: list[GroundedReportSection] = Field(min_length=1, max_length=20)
+
+
+class GroundedReportDraftResponse(_StrictReportModel):
+    model_version: str = Field(min_length=1, max_length=100)
+    prompt_version: str = Field(min_length=1, max_length=100)
+    draft: GroundedReportDraft
+    provider_request_id: str | None = Field(default=None, max_length=200)
+
+
 class GroundedReportProvenance(_StrictReportModel):
     model_version: str = Field(min_length=1, max_length=100)
     prompt_version: str = Field(min_length=1, max_length=100)
     corpus_version: str = Field(min_length=1, max_length=100)
     corpus_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     calibration_version: str | None = Field(default=None, min_length=1, max_length=100)
+    provider_request_id: str | None = Field(default=None, max_length=200)
 
 
-class GroundedSecondOpinionReport(_StrictReportModel):
-    schema_version: Literal["1.0"] = "1.0"
-    sections: list[GroundedReportSection] = Field(min_length=1, max_length=20)
+class GroundedSecondOpinionReport(GroundedReportDraft):
     provenance: GroundedReportProvenance
     disclaimer: str = Field(
         default=SECOND_OPINION_DISCLAIMER,

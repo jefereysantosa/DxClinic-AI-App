@@ -16,7 +16,7 @@ class LLMRequest(BaseModel):
     model: str = Field(min_length=1, max_length=200)
     messages: list[LLMMessage] = Field(min_length=1)
     prompt_version: str = Field(min_length=1, max_length=100)
-    response_schema: Literal["case_extraction"] = "case_extraction"
+    response_schema: Literal["case_extraction", "grounded_report"] = "case_extraction"
     temperature: float = Field(default=0.0, ge=0, le=2)
     max_tokens: int = Field(default=2048, ge=1, le=8192)
     reasoning_effort: Literal["none", "minimal", "low", "medium", "high", "xhigh", "max"] | None = (

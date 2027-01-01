@@ -66,6 +66,8 @@ Smoke script hanya mencetak model/prompt version, request ID, dan extraction dar
 
 Kontrak internal grounded report tersedia di `app/schemas/report.py`: `GroundedSecondOpinionReport` memuat blok penjelasan, sitasi evidence, provenance model/prompt/korpus/kalibrasi, dan disclaimer tetap. `app/services/report_grounding.py` memastikan setiap sitasi berasal dari retrieval aktual, excerpt identik, serta versi dan checksum korpus cocok. Validator bersifat fail-closed dan tidak menilai kesetiaan semantik klaim. Endpoint `SecondOpinionBrief` yang sudah ada belum diubah.
 
+AI-5d3 menambahkan `app/services/report_generator.py` dengan prompt `grounded-report-v1` dan `response_schema=grounded_report`. Qwen hanya menghasilkan `GroundedReportDraft` berisi sections; generator membentuk provenance dari respons provider dan korpus aktual, menambahkan disclaimer tetap, lalu memvalidasi sitasi. Pengujian tahap ini menggunakan mock provider tanpa live call atau klaim evaluasi kualitas.
+
 ## Database
 
 Tabel `cases`, `findings`, dan `questions` sudah tersedia lewat migrasi Alembic. API masih menyimpan data di memori sampai `services/cases.py` disambungkan.

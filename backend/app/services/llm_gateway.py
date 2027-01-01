@@ -8,6 +8,7 @@ from pydantic import ValidationError
 
 from app.core.llm_config import LLMProviderConfig
 from app.schemas.llm import CaseExtraction, LLMRequest, LLMResponse
+from app.schemas.report import GroundedReportDraft, GroundedReportDraftResponse
 
 
 class LLMError(RuntimeError):
@@ -142,10 +143,21 @@ class QwenGateway:
             raise LLMStructuredOutputError("Structured output Qwen harus berupa objek.")
         return value
 
-    def complete(self, request: LLMRequest) -> LLMResponse:
+    def _structured(self, request: LLMRequest) -> tuple[dict[str, Any], dict[str, Any]]:
         payload = self.provider.complete(request)
         content = self._content(payload)
-        structured = self._json_object(content)
+        return payload, self._json_object(content)
+
+    @staticmethod
+    def _request_id(payload: dict[str, Any]) -> str | None:
+        return str(payload["id"]) if payload.get("id") is not None else None
+
+    def complete(self, request: LLMRequest) -> LLMResponse:
+        if request.response_schema != "case_extraction":
+            raise LLMConfigurationError(
+                "Request ini harus memakai response_schema=case_extraction."
+            )
+        payload, structured = self._structured(request)
         try:
             extraction = CaseExtraction.model_validate(structured)
         except ValidationError as error:
@@ -156,5 +168,24 @@ class QwenGateway:
             model_version=str(payload.get("model", request.model)),
             prompt_version=request.prompt_version,
             extraction=extraction,
-            provider_request_id=(str(payload["id"]) if payload.get("id") is not None else None),
+            provider_request_id=self._request_id(payload),
+        )
+
+    def complete_grounded_report(self, request: LLMRequest) -> GroundedReportDraftResponse:
+        if request.response_schema != "grounded_report":
+            raise LLMConfigurationError(
+                "Request ini harus memakai response_schema=grounded_report."
+            )
+        payload, structured = self._structured(request)
+        try:
+            draft = GroundedReportDraft.model_validate(structured)
+        except ValidationError as error:
+            raise LLMStructuredOutputError(
+                "Structured output Qwen tidak sesuai skema GroundedReportDraft."
+            ) from error
+        return GroundedReportDraftResponse(
+            model_version=str(payload.get("model", request.model)),
+            prompt_version=request.prompt_version,
+            draft=draft,
+            provider_request_id=self._request_id(payload),
         )

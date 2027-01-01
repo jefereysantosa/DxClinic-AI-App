@@ -151,6 +151,12 @@ AI-5c menambahkan loader manifest dan dokumen lokal, validasi review/reviewer/ch
 
 Pengujian end-to-end lokal memverifikasi bahwa query memperoleh excerpt dan provenance dari dokumen yang benar, hasil tanpa kecocokan mengembalikan evidence kosong, dan checksum/review yang tidak valid ditolak. Dokumen pengujian bersifat nonklinis dan sementara; belum ada korpus medis baru yang dikurasi. Hasil ini adalah verifikasi fungsi retrieval, bukan metrik evidence faithfulness, citation accuracy, atau manfaat klinis. Retrieval belum dihubungkan ke gateway/alur case, sehingga direct LLM baseline dan evaluasi RAG tetap menjadi tahap berikutnya. Final test tetap terkunci.
 
+## Grounded report AI-5d1–AI-5d3
+
+AI-5d1 menyediakan kontrak report dengan sections, sitasi, provenance, dan disclaimer tetap. AI-5d2 menambahkan validasi sitasi terhadap retrieval aktual serta versi/checksum korpus. AI-5d3 menambahkan prompt builder dan generator berbasis gateway Qwen dengan `response_schema=grounded_report`. Generator hanya menerima draft sections dari model, kemudian membentuk provenance/disclaimer dari data aplikasi dan menjalankan validasi grounding.
+
+Mock tests memverifikasi prompt, structured output, penolakan provenance/disclaimer dari model, sitasi yang tidak diambil atau diubah, dan laporan uncertainty tanpa evidence. Belum ada live report generation, evaluasi evidence faithfulness, atau perubahan endpoint case pada tahap ini.
+
 ## Parameter awal yang ditetapkan
 
 Parameter berikut disetujui koordinator pada 2026-12-26 untuk proof-of-concept pada data sintetis. Nilai ini merupakan acceptance criteria yang dapat menghasilkan kegagalan evaluasi, bukan klaim bahwa sistem telah memenuhi keselamatan klinis.
