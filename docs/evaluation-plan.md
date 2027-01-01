@@ -171,6 +171,12 @@ Integration dan privacy tests menggunakan dependency override serta mock gateway
 
 Service mendeidentifikasi intake sebelum retrieval/generasi dan baru dipanggil setelah analisis diterima. Error korpus, provider, dan grounding dipetakan ke response aman. Integration tests memakai korpus lokal aktual dengan provider mock serta HTTP case flow; tidak ada live endpoint call pada tahap ini. Full regression mencapai 175 tests yang lulus. Evaluasi kualitas RAG tetap pada AI-5f dan final test tetap terkunci.
 
+## Verifikasi full pipeline AI-5e3
+
+`backend/tests/test_full_pipeline.py` memverifikasi alur HTTP intake → Qwen case extraction mock → koreksi findings → pertanyaan → analisis → grounded report. Test memastikan provenance learning core tetap dipertahankan, sitasi dan provenance report valid, serta identitas tidak muncul pada prompt ekstraksi maupun report.
+
+Regression tambahan mencakup schema OpenAPI untuk `GroundedSecondOpinionBrief`, ketiadaan field kredensial, sanitasi `LLM_INVALID_OUTPUT`/`LLM_UNAVAILABLE`, dan red-flag exit tanpa memanggil provider ekstraksi/report. Seluruh provider menggunakan mock; tidak ada live call. Full regression mencapai 180 tests yang lulus dan final test tetap terkunci.
+
 ## Parameter awal yang ditetapkan
 
 Parameter berikut disetujui koordinator pada 2026-12-26 untuk proof-of-concept pada data sintetis. Nilai ini merupakan acceptance criteria yang dapat menghasilkan kegagalan evaluasi, bukan klaim bahwa sistem telah memenuhi keselamatan klinis.
