@@ -52,12 +52,14 @@ class SequenceOpener:
         return outcome
 
 
-def make_request():
-    return LLMRequest(
-        model="qwen-test",
-        messages=[{"role": "user", "content": "Kasus sintetis batuk."}],
-        prompt_version="prompt-v1",
-    )
+def make_request(**overrides):
+    values = {
+        "model": "qwen-test",
+        "messages": [{"role": "user", "content": "Kasus sintetis batuk."}],
+        "prompt_version": "prompt-v1",
+    }
+    values.update(overrides)
+    return LLMRequest(**values)
 
 
 def make_config(**overrides):
@@ -138,6 +140,16 @@ def test_gateway_rejects_invalid_json_and_invalid_schema():
         QwenGateway(invalid_schema).complete(make_request())
 
 
+def test_gateway_rejects_empty_content_when_reasoning_exhausts_output_budget():
+    payload = provider_payload("")
+    payload["choices"][0]["finish_reason"] = "length"
+    payload["choices"][0]["message"]["reasoning_content"] = "Reasoning sintetis."
+    provider = StaticProvider(payload)
+
+    with pytest.raises(LLMStructuredOutputError, match="bukan JSON"):
+        QwenGateway(provider).complete(make_request())
+
+
 def test_gateway_rejects_incomplete_provider_response():
     provider = StaticProvider({"choices": []})
 
@@ -153,7 +165,7 @@ def test_provider_builds_openai_compatible_request_without_exposing_key():
         make_config(api_key=SecretStr("test-secret")), opener=opener
     )
 
-    result = provider.complete(make_request())
+    result = provider.complete(make_request(max_tokens=1024))
     request, timeout = opener.requests[0]
 
     assert result["id"] == "request-1"
@@ -163,7 +175,21 @@ def test_provider_builds_openai_compatible_request_without_exposing_key():
     payload = json.loads(request.data)
     assert payload["model"] == "qwen-test"
     assert payload["response_format"] == {"type": "json_object"}
+    assert payload["reasoning_effort"] == "none"
+    assert payload["max_tokens"] == 1024
     assert "test-secret" not in request.data.decode()
+
+
+def test_provider_omits_reasoning_effort_when_disabled_in_contract():
+    opener = SequenceOpener(
+        [FakeResponse(200, json.dumps(provider_payload(valid_extraction_text())).encode())]
+    )
+    provider = OpenAICompatibleQwenProvider(make_config(), opener=opener)
+
+    provider.complete(make_request(reasoning_effort=None))
+    request, _ = opener.requests[0]
+
+    assert "reasoning_effort" not in json.loads(request.data)
 
 
 def test_provider_without_key_omits_authorization_header():

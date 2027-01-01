@@ -56,6 +56,8 @@ class OpenAICompatibleQwenProvider:
             "stream": False,
             "response_format": {"type": "json_object"},
         }
+        if request.reasoning_effort is not None:
+            payload["reasoning_effort"] = request.reasoning_effort
         headers = {"Content-Type": "application/json"}
         if self.config.has_credentials:
             headers["Authorization"] = f"Bearer {self.config.api_key.get_secret_value()}"

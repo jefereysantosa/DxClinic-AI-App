@@ -19,6 +19,9 @@ class LLMRequest(BaseModel):
     response_schema: Literal["case_extraction"] = "case_extraction"
     temperature: float = Field(default=0.0, ge=0, le=2)
     max_tokens: int = Field(default=2048, ge=1, le=8192)
+    reasoning_effort: Literal["none", "minimal", "low", "medium", "high", "xhigh", "max"] | None = (
+        "none"
+    )
 
 
 class ExtractedFinding(BaseModel):

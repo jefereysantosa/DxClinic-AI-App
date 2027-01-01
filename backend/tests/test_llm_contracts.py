@@ -16,6 +16,14 @@ def test_llm_request_validates_prompt_and_rejects_unknown_fields():
     assert request.response_schema == "case_extraction"
     assert request.temperature == 0.0
     assert request.max_tokens == 2048
+    assert request.reasoning_effort == "none"
+    with pytest.raises(ValidationError):
+        LLMRequest(
+            model="Qwen/Qwen4-35B-A3B",
+            messages=[{"role": "user", "content": "Batuk"}],
+            prompt_version="prompt-v1",
+            reasoning_effort="adaptive",
+        )
     with pytest.raises(ValidationError):
         LLMRequest(
             model="Qwen/Qwen4-35B-A3B",
