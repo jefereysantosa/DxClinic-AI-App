@@ -252,6 +252,43 @@ Response `200`:
 - Analisis dihitung ulang dari data yang sama, jadi error-nya mengikuti `analysis-runs` (`409`, `422`, dan `503`).
 - Retrieval lokal AI-5c sudah menghasilkan evidence dan provenance, tetapi belum dihubungkan ke endpoint case. Sitasi baru ditambahkan ke response setelah integrasi tersebut dilakukan.
 
+#### Kontrak internal grounded report AI-5d1
+
+`backend/app/schemas/report.py` menyediakan `GroundedSecondOpinionReport` sebagai kontrak internal yang nanti dapat digabungkan dengan brief case pada AI-5e. Endpoint yang aktif belum berubah.
+
+```json
+{
+  "schema_version": "1.0",
+  "sections": [
+    {
+      "kind": "evidence_explanation",
+      "content": "Penjelasan yang merujuk pada evidence aktual.",
+      "citations": [
+        {
+          "source_id": "source-1",
+          "chunk_id": "source-1:chunk-0001",
+          "excerpt": "Excerpt yang benar-benar diambil."
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "model_version": "qwen4-35b-a3b",
+    "prompt_version": "grounded-report-v1",
+    "corpus_version": "corpus-v1",
+    "corpus_sha256": "<64 karakter hex lowercase>",
+    "calibration_version": "uncertainty-v1"
+  },
+  "disclaimer": "Ringkasan ini merupakan pendamping telaah untuk konsultasi atau second opinion, bukan diagnosis final atau pengganti penilaian tenaga medis. Jangan memulai, menghentikan, atau mengubah pengobatan tanpa berkonsultasi dengan tenaga medis."
+}
+```
+
+- `kind` mendukung `case_summary`, `evidence_explanation`, `initial_diagnosis_review`, `discussion_points`, `uncertainty`, dan `safety`.
+- `evidence_explanation` wajib memiliki sitasi. Satu chunk hanya boleh muncul sekali per bagian, tetapi dapat digunakan kembali pada bagian lain.
+- Disclaimer bersifat tetap dan perubahan oleh generator ditolak.
+- `corpus_sha256` menghubungkan laporan dengan manifest korpus yang digunakan.
+- Field asing ditolak. Pencocokan `source_id`, `chunk_id`, dan excerpt terhadap `RetrievedEvidence` aktual divalidasi pada AI-5d2.
+
 ## Kontrak yang direncanakan
 
 Endpoint berikut adalah arah integrasi untuk pembagian kerja; implementasinya belum tersedia.

@@ -64,6 +64,8 @@ python backend/scripts/qwen_smoke.py
 
 Smoke script hanya mencetak model/prompt version, request ID, dan extraction dari kasus sintetis; API key tidak dicetak. Gateway belum dihubungkan ke alur case pada tahap ini.
 
+Kontrak internal grounded report tersedia di `app/schemas/report.py`: `GroundedSecondOpinionReport` memuat blok penjelasan, sitasi evidence, provenance model/prompt/korpus/kalibrasi, dan disclaimer tetap. `EvidenceCitation` baru berupa referensi terstruktur; kecocokannya dengan retrieval aktual divalidasi pada AI-5d2. Endpoint `SecondOpinionBrief` yang sudah ada belum diubah.
+
 ## Database
 
 Tabel `cases`, `findings`, dan `questions` sudah tersedia lewat migrasi Alembic. API masih menyimpan data di memori sampai `services/cases.py` disambungkan.
