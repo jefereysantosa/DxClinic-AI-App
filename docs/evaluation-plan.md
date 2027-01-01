@@ -183,6 +183,12 @@ AI-5e1 menghubungkan ekstraksi Qwen yang terdeidentifikasi ke intake. AI-5e2 men
 
 Penutupan mencakup 180 Python tests yang lulus. Flutter tests/analyze juga lulus pada verifikasi perluasan response AI-5e2. Live smoke ekstraksi dan report telah berhasil pada AI-5b/AI-5d; endpoint case diuji dengan provider mock. Korpus medis resmi, koneksi active-question selector, persistensi PostgreSQL, dan tampilan khusus grounded report di Flutter tetap menjadi pekerjaan integrasi berikutnya. Evaluasi kualitas RAG dilakukan pada AI-5f dan final test tetap terkunci.
 
+## Harness evaluasi RAG AI-5f1
+
+`dxclinic_ai.evaluation.rag` menyediakan harness berpasangan untuk direct LLM versus RAG. Citation accuracy mencocokkan ID dan excerpt dengan retrieval aktual; unsupported findings dibandingkan dengan confirmed findings. Evidence faithfulness hanya menggunakan `FaithfulnessReview` manusia per sistem/section, bukan kecocokan leksikal otomatis.
+
+Harness menolak case yang tidak berpasangan, output/review duplikat, review di luar section, dan versi yang tidak konsisten. Metrik tanpa sitasi atau review menghasilkan `null`, bukan skor sempurna. Calibration ditolak untuk seleksi RAG, sedangkan test memerlukan unlock protokol. Delapan tests dengan fixture nonklinis lulus. Tahap ini belum menjalankan model atau menghasilkan metrik kualitas aktual; hal tersebut dilakukan pada AI-5f2.
+
 ## Parameter awal yang ditetapkan
 
 Parameter berikut disetujui koordinator pada 2026-12-26 untuk proof-of-concept pada data sintetis. Nilai ini merupakan acceptance criteria yang dapat menghasilkan kegagalan evaluasi, bukan klaim bahwa sistem telah memenuhi keselamatan klinis.

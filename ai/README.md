@@ -273,6 +273,18 @@ Template `knowledge_base/manifests/corpus-template.yaml` kini memuat versi sumbe
 
 Panduan kurasi, validasi, query, dan pembekuan korpus tersedia di `knowledge_base/README.md`.
 
+## AI-5f1: harness evaluasi direct LLM versus RAG
+
+`ai/src/dxclinic_ai/evaluation/rag.py` menyediakan kontrak `EvaluationVignette`, `ReportOutput`, `ReportSection`, `ReportCitation`, dan `FaithfulnessReview` serta fungsi `evaluate_rag_experiment`. Harness membandingkan output `direct_llm` dan `rag` pada case ID yang sama, dengan versi model/prompt/korpus/kalibrasi yang konsisten per sistem.
+
+- `citation_accuracy`: jumlah sitasi dengan `source_id`, `chunk_id`, dan excerpt yang cocok dengan retrieval aktual dibagi seluruh sitasi. Tanpa sitasi, nilainya `null` dan `reports_without_citations` tetap dicatat.
+- `unsupported_finding_rate`: kode hasil model yang tidak ada dalam confirmed findings dibagi seluruh kode hasil model. Count absolut juga disimpan.
+- `evidence_faithfulness`: jumlah supported claims dibagi reviewed claims dari `FaithfulnessReview` per sistem/section. Tanpa review manusia, nilainya `null`; tidak ada heuristik teks yang dianggap sebagai bukti kesetiaan.
+- Direct LLM tidak boleh memakai retrieval/korpus. RAG mencatat corpus version walaupun retrieval kosong.
+- Train/vignette dapat digunakan untuk development. Calibration ditolak untuk seleksi RAG; test memanggil `assert_final_evaluation_ready` dan tetap terkunci oleh protokol.
+
+Pengujian menggunakan fixture nonklinis sintetis dan belum menghasilkan klaim perbandingan kualitas model. Evaluasi aktual serta failure taxonomy dikerjakan pada AI-5f2.
+
 ## Aturan eksperimen
 
 - Split dilakukan pada tingkat kasus dan manifest disimpan sebelum pelatihan.
