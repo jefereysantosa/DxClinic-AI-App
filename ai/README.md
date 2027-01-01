@@ -255,9 +255,10 @@ Gateway Qwen tersedia di `backend/app/services/llm_gateway.py` dengan pemisahan 
 - `OpenAICompatibleQwenProvider` mengirim request ke `/chat/completions`, memakai Authorization Bearer bila API key tersedia, dan menangani timeout/retry untuk timeout, HTTP 429, serta 5xx.
 - `QwenGateway` memvalidasi struktur response dan mengubah content JSON menjadi `CaseExtraction` dengan prompt/model version serta provider request ID.
 - HTTP 401/403/4xx non-retry tidak dicoba ulang, sedangkan response JSON atau schema yang invalid ditolak secara eksplisit.
-- Mock tests menguji request payload, isolasi API key, self-hosted tanpa Authorization, retry, invalid JSON, dan structured output tanpa koneksi eksternal.
+- Mock tests menguji request payload, isolasi API key, self-hosted tanpa Authorization, retry, invalid JSON, structured output, dan respons kosong ketika reasoning menghabiskan token output tanpa koneksi eksternal.
+- `LLMRequest.reasoning_effort` menggunakan default `none` untuk structured extraction. Provider mengirimkannya sebagai parameter request; nilai `None` menghilangkan parameter untuk provider yang tidak mendukungnya.
 
-Live smoke script tersedia di `backend/scripts/qwen_smoke.py` dan hanya dijalankan setelah API key serta base URL diisi pada `.env` root repository. **Live smoke test masih tertunda karena API key belum tersedia.** Gateway belum dihubungkan ke alur case.
+Live smoke script tersedia di `backend/scripts/qwen_smoke.py` dan membaca konfigurasi dari `.env` root repository. Live smoke test telah berhasil menggunakan model `qwen4-35b-a3b`, prompt `qwen-smoke-v2`, `reasoning_effort=none`, dan `max_tokens=1024`. Respons menghasilkan `CaseExtraction` valid dengan temuan `E_201=Batuk`, `value=yes`, `duration=dua hari`, `initial_diagnosis=null`, dan `red_flags=[]`. Sebanyak 134 tests lulus pada verifikasi tersebut. Gateway belum dihubungkan ke alur case.
 
 ## AI-5c: korpus dan retrieval RAG
 

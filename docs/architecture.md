@@ -46,7 +46,7 @@ Red-flag override dapat menghentikan alur pada setiap tahap yang relevan. Peruba
 - API key model berada di backend dan tidak pernah disertakan dalam aplikasi Flutter.
 - Backend memanggil learning core melalui `backend/app/services/learning_core.py`, dengan baseline, uncertainty gate, dan anchor model dari `dxclinic_ai`; hasil dan versi model dicatat.
 - Kontrak LLM berada di `backend/app/schemas/llm.py`, source/corpus/retrieval types di `ai/src/dxclinic_ai/retrieval/types.py`, dan experiment provenance di `ai/src/dxclinic_ai/evaluation/provenance.py`.
-- Qwen gateway berada di `backend/app/services/llm_gateway.py` dengan OpenAI-compatible Chat Completions, retry/timeout, dan structured output validation. Gateway belum dihubungkan ke alur case dan live smoke test masih tertunda sampai API key tersedia.
+- Qwen gateway berada di `backend/app/services/llm_gateway.py` dengan OpenAI-compatible Chat Completions, retry/timeout, dan structured output validation. Structured extraction menggunakan `reasoning_effort=none` secara default. Live smoke test telah terverifikasi dengan `qwen4-35b-a3b` dan prompt `qwen-smoke-v2`; gateway belum dihubungkan ke alur case.
 - Loader korpus lokal memverifikasi status review, reviewer, checksum dokumen, path, dan status frozen. Retrieval TF-IDF cosine menghasilkan excerpt serta provenance sumber/chunk tanpa layanan eksternal; modul ini belum dihubungkan ke alur case atau generasi laporan.
 - Dokumen yang benar-benar diambil oleh retrieval harus dapat ditelusuri dari laporan melalui ID sumber dan versi korpus.
 - Feedback profesional disimpan untuk evaluasi atau retraining offline setelah persetujuan, bukan online learning otomatis.

@@ -56,7 +56,7 @@ AI-5a menyediakan skema LLM di `app/schemas/llm.py` dan konfigurasi provider di 
 - `DXCLINIC_LLM_API_KEY` — hanya melalui backend dan tidak pernah ditulis ke public config/log.
 - `DXCLINIC_LLM_TIMEOUT_SECONDS`, `DXCLINIC_LLM_MAX_RETRIES`, dan `DXCLINIC_LLM_RETRY_BACKOFF_SECONDS`.
 
-Gateway menggunakan OpenAI-compatible `POST /chat/completions`, timeout/retry untuk timeout/429/5xx, dan validasi `CaseExtraction` pada structured output. Unit test menggunakan mock provider dan tidak memerlukan API key. Setelah key dan base URL diisi pada `.env` root repository, live smoke test dapat dijalankan dari root:
+Gateway menggunakan OpenAI-compatible `POST /chat/completions`, timeout/retry untuk timeout/429/5xx, dan validasi `CaseExtraction` pada structured output. `LLMRequest.reasoning_effort` menggunakan default `none`; nilai `None` menghilangkan parameter tersebut untuk provider yang tidak mendukungnya. Unit test menggunakan mock provider dan tidak memerlukan API key. Setelah key dan base URL diisi pada `.env` root repository, live smoke test dapat dijalankan dari root:
 
 ```bash
 python backend/scripts/qwen_smoke.py

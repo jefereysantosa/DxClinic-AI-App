@@ -141,7 +141,9 @@ Fondasi ini belum memanggil Qwen atau melakukan retrieval nyata, sehingga belum 
 
 AI-5b menambahkan OpenAI-compatible Qwen provider dan gateway dengan timeout/retry, autentikasi backend opsional untuk self-hosted, serta validasi `CaseExtraction`. Mock tests memverifikasi request payload, Authorization, error mapping, invalid JSON, dan schema tanpa memerlukan API key atau koneksi eksternal.
 
-Live smoke script tersedia tetapi belum dijalankan terhadap provider karena key/base URL belum dikonfigurasi. **Live smoke test tetap menjadi kewajiban yang tertunda.** Hasil mock test bukan evaluasi kualitas model atau direct LLM baseline. Gateway belum dihubungkan ke alur case dan final test tetap terkunci.
+Diagnostic live menemukan mode thinking menghabiskan seluruh 512 token output sebagai reasoning sehingga `message.content` kosong dengan `finish_reason=length`. Request diperbaiki menggunakan `reasoning_effort=none`, token smoke 1024, prompt `qwen-smoke-v2`, serta pemetaan evidence sintetis `Batuk=E_201` yang eksplisit. Parser tetap menolak output kosong atau malformed; tidak ada pelonggaran validasi.
+
+Live smoke test kemudian berhasil menggunakan `qwen4-35b-a3b`: `CaseExtraction` valid memuat `E_201=yes`, `duration=dua hari`, `initial_diagnosis=null`, dan `red_flags=[]`. Sebanyak 134 tests lulus pada verifikasi tersebut. Hasil ini adalah verifikasi konektivitas dan kontrak structured output, bukan evaluasi kualitas model atau direct LLM baseline. Gateway belum dihubungkan ke alur case dan final test tetap terkunci.
 
 ## Korpus dan retrieval AI-5c
 
