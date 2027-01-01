@@ -189,6 +189,12 @@ Penutupan mencakup 180 Python tests yang lulus. Flutter tests/analyze juga lulus
 
 Harness menolak case yang tidak berpasangan, output/review duplikat, review di luar section, dan versi yang tidak konsisten. Metrik tanpa sitasi atau review menghasilkan `null`, bukan skor sempurna. Calibration ditolak untuk seleksi RAG, sedangkan test memerlukan unlock protokol. Delapan tests dengan fixture nonklinis lulus. Tahap ini belum menjalankan model atau menghasilkan metrik kualitas aktual; hal tersebut dilakukan pada AI-5f2.
 
+## Evaluasi aktual AI-5f2 — menunggu aset dan review
+
+`rag_runner.py` dan CLI `dxclinic-rag-eval` telah ditambahkan untuk memuat vignettes, outputs, faithfulness reviews, serta failure records dan menulis manifest reprodutif dengan checksum input. Failure taxonomy mencakup extraction error, diagnosis missing, overconfidence, red flag missed, retrieval error, report unfaithful, citation incorrect, dan unsupported finding. Tanpa records, taxonomy ditandai `not_recorded`.
+
+Evaluasi klinis aktual **belum selesai** karena vignette development, korpus medis approved, dan review manusia belum tersedia. Lima test runner memverifikasi nested evidence, reproduksibilitas, CLI, dan taxonomy menggunakan fixture sintetis; hasil tersebut bukan metrik kualitas model. Tidak ada live provider call. Held-out test tetap terkunci.
+
 ## Parameter awal yang ditetapkan
 
 Parameter berikut disetujui koordinator pada 2026-12-26 untuk proof-of-concept pada data sintetis. Nilai ini merupakan acceptance criteria yang dapat menghasilkan kegagalan evaluasi, bukan klaim bahwa sistem telah memenuhi keselamatan klinis.

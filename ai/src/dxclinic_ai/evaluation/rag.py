@@ -112,6 +112,34 @@ class FaithfulnessReview:
             raise ValueError("supported_claim_count harus berada dalam rentang claim_count.")
 
 
+FAILURE_CATEGORIES = (
+    "extraction_error",
+    "diagnosis_missing",
+    "overconfidence",
+    "red_flag_missed",
+    "retrieval_error",
+    "report_unfaithful",
+    "citation_incorrect",
+    "unsupported_finding",
+)
+
+
+@dataclass(frozen=True)
+class FailureRecord:
+    system: SystemName
+    case_id: str
+    category: str
+    reviewer: str
+
+    def __post_init__(self) -> None:
+        _required(self.case_id, "case_id")
+        _required(self.reviewer, "reviewer")
+        if self.system not in {"direct_llm", "rag"}:
+            raise ValueError("Sistem failure record tidak valid.")
+        if self.category not in FAILURE_CATEGORIES:
+            raise ValueError("Kategori failure tidak valid.")
+
+
 def _ratio(numerator: int, denominator: int) -> float | None:
     return numerator / denominator if denominator else None
 
@@ -189,6 +217,7 @@ def evaluate_rag_experiment(
     outputs: tuple[ReportOutput, ...],
     reviews: tuple[FaithfulnessReview, ...],
     protocol_path: Path,
+    failures: tuple[FailureRecord, ...] = (),
 ) -> dict[str, Any]:
     validate_development_protocol(load_yaml(protocol_path))
     if not vignettes:
@@ -230,6 +259,14 @@ def evaluate_rag_experiment(
         review_references.add(reference)
         review_map[review.system].append(review)
 
+    failure_counts = {
+        system: {category: 0 for category in FAILURE_CATEGORIES} for system in by_system
+    }
+    for failure in failures:
+        if failure.case_id not in by_system[failure.system]:
+            raise ValueError("Failure record merujuk case/sistem yang tidak tersedia.")
+        failure_counts[failure.system][failure.category] += 1
+
     metrics = {
         system: _system_metrics(list(system_outputs.values()), vignette_map, review_map[system])
         for system, system_outputs in by_system.items()
@@ -250,4 +287,9 @@ def evaluate_rag_experiment(
         "paired_case_ids": sorted(expected_ids),
         "systems": metrics,
         "rag_minus_direct_llm": comparison,
+        "failure_taxonomy": {
+            "review_status": "recorded" if failures else "not_recorded",
+            "record_count": len(failures),
+            "by_system": failure_counts,
+        },
     }

@@ -39,6 +39,7 @@ Keadaan diperbarui 2 Januari 2027. Centang tugas pada commit yang menyelesaikann
 - [x] Retrieval lokal, validasi sitasi, dan grounded report generator internal
 - [x] Integrasi grounded report ke endpoint brief case (AI-5e2)
 - [x] Full HTTP pipeline, OpenAPI, privacy, dan error regression tests (AI-5e3)
+- [x] Harness dan runner evaluasi RAG dengan failure taxonomy (AI-5f1–AI-5f2)
 - [ ] RAG dan sitasi pedoman pada alur case (menunggu korpus medis resmi yang direview)
 - [ ] Evaluasi akhir pada test set
 

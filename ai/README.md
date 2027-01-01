@@ -285,6 +285,24 @@ Panduan kurasi, validasi, query, dan pembekuan korpus tersedia di `knowledge_bas
 
 Pengujian menggunakan fixture nonklinis sintetis dan belum menghasilkan klaim perbandingan kualitas model. Evaluasi aktual serta failure taxonomy dikerjakan pada AI-5f2.
 
+## AI-5f2: runner dan status evaluasi aktual
+
+`ai/src/dxclinic_ai/evaluation/rag_runner.py` menyediakan loader JSON/YAML untuk vignettes, outputs, reviews, dan failure records, kemudian menulis manifest hasil dengan checksum seluruh input. CLI tersedia sebagai `dxclinic-rag-eval`:
+
+```bash
+dxclinic-rag-eval \
+  --vignettes data/vignettes/development.yaml \
+  --outputs artifacts/evaluation-inputs/rag-outputs.yaml \
+  --reviews artifacts/evaluation-inputs/faithfulness-reviews.yaml \
+  --failures artifacts/evaluation-inputs/failure-records.yaml \
+  --protocol ai/configs/evaluation/protocol.yaml \
+  --output artifacts/evaluations/rag-development-v1.json
+```
+
+`FailureRecord` mendukung kategori `extraction_error`, `diagnosis_missing`, `overconfidence`, `red_flag_missed`, `retrieval_error`, `report_unfaithful`, `citation_incorrect`, dan `unsupported_finding`. Tanpa failure records, manifest menandai `review_status=not_recorded`, bukan mengklaim tidak ada kegagalan.
+
+Evaluasi klinis aktual belum dijalankan karena `data/vignettes` belum memiliki vignette development, korpus medis approved belum tersedia, dan review faithfulness oleh reviewer kompeten belum dicatat. Fixture sintetis hanya memverifikasi runner dan kontrak. Tidak ada live provider call atau perubahan test lock pada tahap ini.
+
 ## Aturan eksperimen
 
 - Split dilakukan pada tingkat kasus dan manifest disimpan sebelum pelatihan.

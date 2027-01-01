@@ -32,6 +32,7 @@ dev = [
 dxclinic-data = "dxclinic_ai.data.cli:main"
 dxclinic-train = "dxclinic_ai.models.cli:main"
 dxclinic-corpus = "dxclinic_ai.retrieval.cli:main"
+dxclinic-rag-eval = "dxclinic_ai.evaluation.rag_runner:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
