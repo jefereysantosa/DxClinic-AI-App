@@ -252,7 +252,7 @@ Response `200`:
 - Analisis dihitung ulang dari data yang sama, jadi error-nya mengikuti `analysis-runs` (`409`, `422`, dan `503`).
 - Retrieval lokal AI-5c sudah menghasilkan evidence dan provenance, tetapi belum dihubungkan ke endpoint case. Sitasi baru ditambahkan ke response setelah integrasi tersebut dilakukan.
 
-#### Kontrak internal grounded report AI-5d1
+#### Kontrak internal grounded report AI-5d
 
 `backend/app/schemas/report.py` menyediakan `GroundedSecondOpinionReport` sebagai kontrak internal yang nanti dapat digabungkan dengan brief case pada AI-5e. Endpoint yang aktif belum berubah.
 

@@ -38,6 +38,21 @@ Tujuan dan consent
   → second-opinion brief dan audit
 ```
 
+## Alur internal grounded report
+
+```text
+GroundedReportContext + LoadedCorpus
+  → retrieval aktual
+  → prompt grounded-report-v1
+  → Qwen grounded_report draft
+  → validasi schema sections dan sitasi
+  → provenance/disclaimer dari aplikasi
+  → validasi retrieval serta versi/checksum korpus
+  → GroundedSecondOpinionReport internal
+```
+
+Alur ini telah diverifikasi dengan mock dan live smoke sintetis. Integrasi ke `SecondOpinionBrief` pada endpoint/UI case merupakan ruang lingkup AI-5e.
+
 Red-flag override dapat menghentikan alur pada setiap tahap yang relevan. Perubahan skor atau peringkat antara blinded dan anchored pass merupakan sinyal sensitivitas framing, bukan bukti kesalahan dokter.
 
 ## Batas integrasi
@@ -48,7 +63,7 @@ Red-flag override dapat menghentikan alur pada setiap tahap yang relevan. Peruba
 - Kontrak LLM berada di `backend/app/schemas/llm.py`, source/corpus/retrieval types di `ai/src/dxclinic_ai/retrieval/types.py`, dan experiment provenance di `ai/src/dxclinic_ai/evaluation/provenance.py`.
 - Kontrak internal `GroundedSecondOpinionReport` berada di `backend/app/schemas/report.py` dengan blok penjelasan, sitasi evidence, versi model/prompt/korpus/kalibrasi, dan disclaimer tetap. `backend/app/services/report_grounding.py` memvalidasi sitasi terhadap retrieval aktual dan provenance korpus. `backend/app/services/report_generator.py` membangun prompt `grounded-report-v1`, menerima draft tervalidasi dari Qwen, dan membentuk provenance/disclaimer secara deterministik. Live smoke `backend/scripts/grounded_report_smoke.py` telah berhasil dengan korpus sintetis nonklinis; kontrak dan generator belum terhubung ke endpoint case.
 - Qwen gateway berada di `backend/app/services/llm_gateway.py` dengan OpenAI-compatible Chat Completions, retry/timeout, dan structured output validation. Structured extraction menggunakan `reasoning_effort=none` secara default. Live smoke test telah terverifikasi dengan `qwen4-35b-a3b` dan prompt `qwen-smoke-v2`; gateway belum dihubungkan ke alur case.
-- Loader korpus lokal memverifikasi status review, reviewer, checksum dokumen, path, dan status frozen. Retrieval TF-IDF cosine menghasilkan excerpt serta provenance sumber/chunk tanpa layanan eksternal; modul ini belum dihubungkan ke alur case atau generasi laporan.
+- Loader korpus lokal memverifikasi status review, reviewer, checksum dokumen, path, dan status frozen. Retrieval TF-IDF cosine menghasilkan excerpt serta provenance sumber/chunk tanpa layanan eksternal. Retrieval dan gateway telah digunakan bersama pada live smoke generator; keduanya belum terhubung ke alur case aktif.
 - Dokumen yang benar-benar diambil oleh retrieval harus dapat ditelusuri dari laporan melalui ID sumber dan versi korpus.
 - Feedback profesional disimpan untuk evaluasi atau retraining offline setelah persetujuan, bukan online learning otomatis.
 

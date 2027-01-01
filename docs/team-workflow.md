@@ -16,7 +16,7 @@ Setiap anggota harus bisa menjelaskan seluruh sistem, bukan hanya bagiannya.
 
 ## Checklist
 
-Keadaan per 29 Desember 2026. Centang tugas pada commit yang menyelesaikannya.
+Keadaan diperbarui 1 Januari 2027. Centang tugas pada commit yang menyelesaikannya.
 
 ### Hans
 
@@ -34,9 +34,10 @@ Keadaan per 29 Desember 2026. Centang tugas pada commit yang menyelesaikannya.
 - [x] Abstention saat data meragukan
 - [x] Integrasi model ke endpoint analisis
 - [ ] Bagikan tiga file model di luar Git
-- [ ] LLM yang mengubah cerita menjadi gejala (kontrak sudah ada)
+- [ ] LLM yang mengubah cerita menjadi gejala (gateway dan live smoke selesai; integrasi AI-5e)
 - [ ] Sambungkan pemilih pertanyaan ke backend (algoritma sudah ada)
-- [ ] RAG dan sitasi pedoman (kontrak sudah ada)
+- [x] Retrieval lokal, validasi sitasi, dan grounded report generator internal
+- [ ] RAG dan sitasi pedoman pada alur case (integrasi AI-5e)
 - [ ] Evaluasi akhir pada test set
 
 ### Flabianos (Jason)

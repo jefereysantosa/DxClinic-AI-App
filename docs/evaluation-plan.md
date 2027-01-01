@@ -149,13 +149,15 @@ Live smoke test kemudian berhasil menggunakan `qwen4-35b-a3b`: `CaseExtraction` 
 
 AI-5c menambahkan loader manifest dan dokumen lokal, validasi review/reviewer/checksum/path, chunking deterministik dengan offset, retrieval TF-IDF cosine, tie-breaking berdasarkan `chunk_id`, serta CLI `dxclinic-corpus`. Mode `require_frozen` menolak korpus draft untuk penggunaan evaluasi. Hash manifest menjadi `ArtifactVersion` korpus dan mengikat checksum sumber serta konfigurasi chunking/retrieval.
 
-Pengujian end-to-end lokal memverifikasi bahwa query memperoleh excerpt dan provenance dari dokumen yang benar, hasil tanpa kecocokan mengembalikan evidence kosong, dan checksum/review yang tidak valid ditolak. Dokumen pengujian bersifat nonklinis dan sementara; belum ada korpus medis baru yang dikurasi. Hasil ini adalah verifikasi fungsi retrieval, bukan metrik evidence faithfulness, citation accuracy, atau manfaat klinis. Retrieval belum dihubungkan ke gateway/alur case, sehingga direct LLM baseline dan evaluasi RAG tetap menjadi tahap berikutnya. Final test tetap terkunci.
+Pengujian end-to-end lokal memverifikasi bahwa query memperoleh excerpt dan provenance dari dokumen yang benar, hasil tanpa kecocokan mengembalikan evidence kosong, dan checksum/review yang tidak valid ditolak. Dokumen pengujian bersifat nonklinis dan sementara; belum ada korpus medis baru yang dikurasi. Hasil ini adalah verifikasi fungsi retrieval, bukan metrik evidence faithfulness, citation accuracy, atau manfaat klinis. Retrieval dan gateway kemudian dihubungkan secara internal melalui grounded report generator pada AI-5d, tetapi belum ke alur case aktif. Direct LLM baseline dan evaluasi RAG tetap menjadi tahap berikutnya. Final test tetap terkunci.
 
-## Grounded report AI-5d1–AI-5d3
+## Grounded report AI-5d
 
 AI-5d1 menyediakan kontrak report dengan sections, sitasi, provenance, dan disclaimer tetap. AI-5d2 menambahkan validasi sitasi terhadap retrieval aktual serta versi/checksum korpus. AI-5d3 menambahkan prompt builder dan generator berbasis gateway Qwen dengan `response_schema=grounded_report`. Generator hanya menerima draft sections dari model, kemudian membentuk provenance/disclaimer dari data aplikasi dan menjalankan validasi grounding.
 
-Mock tests memverifikasi prompt, structured output, penolakan provenance/disclaimer dari model, sitasi yang tidak diambil atau diubah, dan laporan uncertainty tanpa evidence. AI-5d4 menambahkan live smoke `backend/scripts/grounded_report_smoke.py` yang berhasil menghasilkan report dengan sitasi tervalidasi menggunakan `qwen4-35b-a3b` dan korpus dokumentasi sintetis nonklinis. Hasil live tersebut memverifikasi integrasi, bukan kualitas medis atau evidence faithfulness. Endpoint case belum diubah dan final test tetap terkunci.
+Mock tests memverifikasi prompt, structured output, penolakan provenance/disclaimer dari model, sitasi yang tidak diambil atau diubah, dan laporan uncertainty tanpa evidence. AI-5d4 menambahkan live smoke `backend/scripts/grounded_report_smoke.py` yang berhasil menghasilkan report dengan sitasi tervalidasi menggunakan `qwen4-35b-a3b` dan korpus dokumentasi sintetis nonklinis. AI-5d5 menyelaraskan dokumentasi arsitektur, kontrak, keselamatan, demo, dan pembagian kerja.
+
+Penutupan AI-5d mencakup 157 Python tests yang lulus serta live smoke yang berhasil. Hasil ini memverifikasi kontrak dan integrasi internal, bukan kualitas medis, evidence faithfulness, atau citation accuracy semantik. Endpoint/UI case belum diubah; integrasi dilakukan pada AI-5e, evaluasi kualitas pada AI-5f, dan final test tetap terkunci.
 
 ## Parameter awal yang ditetapkan
 

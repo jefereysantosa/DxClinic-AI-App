@@ -2,6 +2,19 @@
 
 Dokumen ini adalah template persiapan demo. Demo dijalankan setelah full pipeline dapat digunakan end-to-end dan seluruh versi eksperimen telah dibekukan.
 
+## Status verifikasi internal
+
+Kontrak grounded report, prompt builder, generator, dan validator sitasi telah tersedia. Dua smoke berikut dapat dijalankan dari root setelah `.env` lokal dan akses model dikonfigurasi:
+
+```bash
+python backend/scripts/qwen_smoke.py
+python backend/scripts/grounded_report_smoke.py
+```
+
+Keduanya memakai kasus sintetis. Smoke kedua membuat korpus dokumentasi nonklinis sementara, menjalankan retrieval aktual, lalu memvalidasi report dan sitasi. Versi yang telah diverifikasi adalah `qwen4-35b-a3b`, `qwen-smoke-v2`, dan `grounded-report-v1`. Smoke ini bukan demo klinis dan tidak menggantikan evaluasi AI-5f.
+
+Integrasi grounded report ke endpoint/UI case dijadwalkan pada AI-5e. Sampai integrasi tersebut selesai, telusuri hasil melalui output smoke, bukan melalui layar aplikasi.
+
 ## Prasyarat
 
 - Gunakan kasus uji sintetis/deidentified yang telah direview; jangan gunakan data pasien nyata.
@@ -19,7 +32,7 @@ Dokumen ini adalah template persiapan demo. Demo dijalankan setelah full pipelin
 6. Tunjukkan active questions dan alasan pemilihan pertanyaan.
 7. Jalankan anchored pass serta bandingkan bukti, peringkat, dan `Δd` tanpa menyimpulkan bahwa dokter salah.
 8. Tunjukkan prediction set, OOD warning, dan kondisi abstention.
-9. Buka second-opinion brief dan telusuri sitasi ke dokumen yang benar-benar diambil.
+9. Setelah integrasi AI-5e tersedia, buka second-opinion brief dan telusuri sitasi ke dokumen yang benar-benar diambil.
 10. Tutup dengan hasil baseline/ablation, failure taxonomy, hasil negatif, dan batas generalisasi.
 
 ## Log reproduksibilitas

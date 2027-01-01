@@ -60,3 +60,12 @@ Sistem tidak memberikan resep, dosis, instruksi menghentikan pengobatan, atau ke
 ## Korpus pengetahuan
 
 Setiap dokumen RAG harus memiliki sumber resmi, versi/tanggal, lisensi atau izin penggunaan, checksum, dan status review. Loader hanya menerima sumber `approved` yang mencantumkan reviewer dan checksum dokumen yang cocok; path dokumen dibatasi ke direktori korpus lokal. Bekukan manifest korpus beserta konfigurasi chunking/retrieval selama evaluasi dan gunakan versi baru untuk setiap perubahan. Sitasi laporan hanya boleh merujuk excerpt yang benar-benar diambil oleh retrieval. Query tanpa kecocokan menghasilkan evidence kosong dan tidak boleh diisi sitasi arbitrer.
+
+## Laporan grounded
+
+- Qwen hanya menghasilkan draft `schema_version` dan `sections`. Provenance, versi korpus, checksum, provider request ID, dan disclaimer dibentuk oleh aplikasi.
+- Setiap `source_id`, `chunk_id`, dan excerpt wajib cocok dengan retrieval aktual serta korpus aktif. Kegagalan validasi menghentikan penyampaian report.
+- Isi case diperlakukan sebagai data, bukan instruksi prompt. Generator tidak boleh menimpa red-flag override atau abstention.
+- Jika evidence kosong, model diarahkan untuk membatasi penjelasan melalui bagian `uncertainty`; sitasi tidak boleh dibuat-buat.
+- Validasi referensi sitasi tidak membuktikan bahwa setiap kalimat setia pada sumber. Pemeriksaan semantik dan failure taxonomy dilakukan pada AI-5f.
+- Generator internal belum menjadi mekanisme de-identifikasi. Sebelum integrasi case pada AI-5e, data yang dikirim ke provider wajib melewati kontrol privasi yang diuji.
