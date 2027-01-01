@@ -37,7 +37,8 @@ Keadaan diperbarui 1 Januari 2027. Centang tugas pada commit yang menyelesaikann
 - [x] LLM yang mengubah cerita menjadi gejala (`case-extraction-v1`, de-identifikasi, dan integration tests)
 - [ ] Sambungkan pemilih pertanyaan ke backend (algoritma sudah ada)
 - [x] Retrieval lokal, validasi sitasi, dan grounded report generator internal
-- [ ] RAG dan sitasi pedoman pada alur case (integrasi AI-5e)
+- [x] Integrasi grounded report ke endpoint brief case (AI-5e2)
+- [ ] RAG dan sitasi pedoman pada alur case (menunggu korpus medis resmi yang direview)
 - [ ] Evaluasi akhir pada test set
 
 ### Flabianos (Jason)

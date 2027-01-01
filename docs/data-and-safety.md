@@ -70,4 +70,4 @@ Setiap dokumen RAG harus memiliki sumber resmi, versi/tanggal, lisensi atau izin
 - Isi case diperlakukan sebagai data, bukan instruksi prompt. Generator tidak boleh menimpa red-flag override atau abstention.
 - Jika evidence kosong, model diarahkan untuk membatasi penjelasan melalui bagian `uncertainty`; sitasi tidak boleh dibuat-buat.
 - Validasi referensi sitasi tidak membuktikan bahwa setiap kalimat setia pada sumber. Pemeriksaan semantik dan failure taxonomy dilakukan pada AI-5f.
-- Generator internal belum menjadi mekanisme de-identifikasi. Sebelum integrasi case pada AI-5e, data yang dikirim ke provider wajib melewati kontrol privasi yang diuji.
+- Generator bukan mekanisme de-identifikasi mandiri. `CaseReportService` memanggil `deidentify_intake` sebelum retrieval dan generasi pada alur case. Analisis dan red-flag gate diselesaikan sebelum generator dipanggil.

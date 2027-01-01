@@ -70,7 +70,11 @@ Smoke script hanya mencetak model/prompt version, request ID, dan extraction dar
 
 Red-flag exit tidak memanggil extractor. Kegagalan provider menghasilkan `503 LLM_UNAVAILABLE`, sedangkan output invalid menghasilkan `502 LLM_INVALID_OUTPUT`; tidak ada fallback ke findings contoh. Data asli tetap berada pada penyimpanan case lokal, sedangkan prompt memakai versi terdeidentifikasi. Tests menggunakan FastAPI dependency override sehingga tidak ada live call dalam regression suite.
 
-Kontrak internal grounded report tersedia di `app/schemas/report.py`: `GroundedSecondOpinionReport` memuat blok penjelasan, sitasi evidence, provenance model/prompt/korpus/kalibrasi, dan disclaimer tetap. `app/services/report_grounding.py` memastikan setiap sitasi berasal dari retrieval aktual, excerpt identik, serta versi dan checksum korpus cocok. Validator bersifat fail-closed dan tidak menilai kesetiaan semantik klaim. Endpoint `SecondOpinionBrief` yang sudah ada belum diubah.
+Kontrak grounded report tersedia di `app/schemas/report.py`: `GroundedSecondOpinionReport` memuat blok penjelasan, sitasi evidence, provenance model/prompt/korpus/kalibrasi, dan disclaimer tetap. `app/services/report_grounding.py` memastikan setiap sitasi berasal dari retrieval aktual, excerpt identik, serta versi dan checksum korpus cocok. Validator bersifat fail-closed dan tidak menilai kesetiaan semantik klaim.
+
+AI-5e2 menambahkan `app/services/case_reports.py` dan `GroundedSecondOpinionBrief`. `GET /cases/{case_id}/second-opinion-brief` kini memuat `grounded_report_status` (`not_configured` atau `ready`) serta `grounded_report` opsional. Field lama tetap tersedia untuk kompatibilitas mobile.
+
+Report diaktifkan dengan `DXCLINIC_CORPUS_MANIFEST_PATH`, misalnya `knowledge_base/manifests/corpus.yaml` pada backend lokal atau `/app/knowledge_base/manifests/corpus.yaml` pada Docker. `infra/compose.yaml` memasang `knowledge_base` secara read-only. `CaseReportService` mendeidentifikasi intake, menjalankan retrieval lokal, lalu memanggil generator. Kegagalan korpus, Qwen, dan grounding dipetakan ke error aman tanpa mengubah hasil learning core.
 
 AI-5d3 menambahkan `app/services/report_generator.py` dengan prompt `grounded-report-v1` dan `response_schema=grounded_report`. Qwen hanya menghasilkan `GroundedReportDraft` berisi sections; generator membentuk provenance dari respons provider dan korpus aktual, menambahkan disclaimer tetap, lalu memvalidasi sitasi. Pengujian tahap ini menggunakan mock provider tanpa live call atau klaim evaluasi kualitas.
 

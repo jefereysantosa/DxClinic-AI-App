@@ -165,6 +165,12 @@ Penutupan AI-5d mencakup 157 Python tests yang lulus serta live smoke yang berha
 
 Integration dan privacy tests menggunakan dependency override serta mock gateway; tidak ada live endpoint call pada tahap ini. Full regression mencapai 167 tests yang lulus. Integrasi grounded report ke alur case tetap dikerjakan pada AI-5e2 dan final test tetap terkunci.
 
+## Integrasi grounded report AI-5e2
+
+`CaseReportService` menghubungkan retrieval dan `GroundedReportGenerator` ke `GET /cases/{case_id}/second-opinion-brief`. `GroundedSecondOpinionBrief` mempertahankan field response lama serta menambahkan `grounded_report_status` dan `grounded_report`. Tanpa `DXCLINIC_CORPUS_MANIFEST_PATH`, response secara eksplisit berstatus `not_configured`; report yang berhasil divalidasi berstatus `ready`.
+
+Service mendeidentifikasi intake sebelum retrieval/generasi dan baru dipanggil setelah analisis diterima. Error korpus, provider, dan grounding dipetakan ke response aman. Integration tests memakai korpus lokal aktual dengan provider mock serta HTTP case flow; tidak ada live endpoint call pada tahap ini. Full regression mencapai 175 tests yang lulus. Evaluasi kualitas RAG tetap pada AI-5f dan final test tetap terkunci.
+
 ## Parameter awal yang ditetapkan
 
 Parameter berikut disetujui koordinator pada 2026-12-26 untuk proof-of-concept pada data sintetis. Nilai ini merupakan acceptance criteria yang dapat menghasilkan kegagalan evaluasi, bukan klaim bahwa sistem telah memenuhi keselamatan klinis.

@@ -102,6 +102,8 @@ def test_brief_contains_what_the_user_confirmed_and_the_same_result():
     assert [item["answer"] for item in body["answers"]] == ["no", "no", "no"]
     assert body["analysis"]["differentials"] == result["differentials"]
     assert body["analysis"]["reflection"] == result["reflection"]
+    assert body["grounded_report_status"] == "not_configured"
+    assert body["grounded_report"] is None
 
 
 def test_brief_is_available_when_abstained_but_not_before_the_questions():

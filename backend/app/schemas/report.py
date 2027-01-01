@@ -2,7 +2,13 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from app.schemas.case import AnalysisResult, AnsweredQuestion, CaseIntake, Finding
+from app.schemas.case import (
+    AnalysisResult,
+    AnsweredQuestion,
+    CaseIntake,
+    Finding,
+)
+from app.schemas.case import SecondOpinionBrief as CaseSecondOpinionBrief
 
 SECOND_OPINION_DISCLAIMER = (
     "Ringkasan ini merupakan pendamping telaah untuk konsultasi atau second opinion, "
@@ -92,3 +98,8 @@ class GroundedSecondOpinionReport(GroundedReportDraft):
         if disclaimer != SECOND_OPINION_DISCLAIMER:
             raise ValueError("Disclaimer second opinion tidak boleh diubah.")
         return disclaimer
+
+
+class GroundedSecondOpinionBrief(CaseSecondOpinionBrief):
+    grounded_report_status: Literal["not_configured", "ready"] = "not_configured"
+    grounded_report: GroundedSecondOpinionReport | None = None

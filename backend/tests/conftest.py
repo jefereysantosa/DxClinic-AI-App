@@ -3,6 +3,7 @@ import pytest
 from app.main import app
 from app.schemas.case import Finding
 from app.services.case_extraction import get_case_extractor
+from app.services.case_reports import get_case_report_service
 
 
 class StubCaseExtractor:
@@ -15,8 +16,15 @@ class StubCaseExtractor:
         ]
 
 
+class StubCaseReportService:
+    def generate(self, context):
+        return None
+
+
 @pytest.fixture(autouse=True)
 def stub_case_extraction():
     app.dependency_overrides[get_case_extractor] = lambda: StubCaseExtractor()
+    app.dependency_overrides[get_case_report_service] = lambda: StubCaseReportService()
     yield
     app.dependency_overrides.pop(get_case_extractor, None)
+    app.dependency_overrides.pop(get_case_report_service, None)

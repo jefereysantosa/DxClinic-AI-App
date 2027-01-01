@@ -11,9 +11,10 @@ from app.schemas.case import (
     IntakeResult,
     NextQuestion,
     Question,
-    SecondOpinionBrief,
 )
+from app.schemas.report import GroundedReportContext, GroundedSecondOpinionBrief
 from app.services.case_extraction import CaseExtractor
+from app.services.case_reports import CaseReportService
 from app.services.learning_core import get_learning_core
 from app.services.question_selection import next_sample_question
 
@@ -119,17 +120,29 @@ def run_analysis(case_id: UUID) -> AnalysisRun:
     return AnalysisRun(case_id=case_id, status=status, **dict(result))
 
 
-def second_opinion_brief(case_id: UUID) -> SecondOpinionBrief:
+def second_opinion_brief(
+    case_id: UUID, report_service: CaseReportService
+) -> GroundedSecondOpinionBrief:
     # Dihitung ulang dari data yang sama, jadi isinya selalu cocok dengan layar hasil.
     analysis = run_analysis(case_id)
-    return SecondOpinionBrief(
+    answers = [
+        AnsweredQuestion(text=item.text, answer=_answers[case_id][item.question_id])
+        for item in _questions[case_id]
+    ]
+    context = GroundedReportContext(
+        intake=_intakes[case_id],
+        findings=_findings[case_id],
+        answers=answers,
+        analysis=analysis,
+    )
+    grounded_report = report_service.generate(context)
+    return GroundedSecondOpinionBrief(
         case_id=case_id,
         status=analysis.status,
         intake=_intakes[case_id],
         findings=_findings[case_id],
-        answers=[
-            AnsweredQuestion(text=item.text, answer=_answers[case_id][item.question_id])
-            for item in _questions[case_id]
-        ],
+        answers=answers,
         analysis=analysis.model_dump(exclude={"case_id", "status"}),
+        grounded_report_status="ready" if grounded_report else "not_configured",
+        grounded_report=grounded_report,
     )

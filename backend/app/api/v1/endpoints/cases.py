@@ -12,10 +12,11 @@ from app.schemas.case import (
     IntakeResult,
     NextQuestion,
     QuestionAnswer,
-    SecondOpinionBrief,
 )
+from app.schemas.report import GroundedSecondOpinionBrief
 from app.services import cases
 from app.services.case_extraction import CaseExtractor, get_case_extractor
+from app.services.case_reports import CaseReportService, get_case_report_service
 
 router = APIRouter()
 
@@ -58,6 +59,9 @@ def run_analysis(case_id: UUID) -> AnalysisRun:
     return cases.run_analysis(case_id)
 
 
-@router.get("/cases/{case_id}/second-opinion-brief", response_model=SecondOpinionBrief)
-def second_opinion_brief(case_id: UUID) -> SecondOpinionBrief:
-    return cases.second_opinion_brief(case_id)
+@router.get("/cases/{case_id}/second-opinion-brief", response_model=GroundedSecondOpinionBrief)
+def second_opinion_brief(
+    case_id: UUID,
+    report_service: Annotated[CaseReportService, Depends(get_case_report_service)],
+) -> GroundedSecondOpinionBrief:
+    return cases.second_opinion_brief(case_id, report_service)

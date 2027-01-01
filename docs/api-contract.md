@@ -15,7 +15,9 @@ Semua request dan response menggunakan JSON kecuali unggahan pemeriksaan yang ko
 | `409` | `INVALID_STATE` | Langkah dipanggil di luar urutannya |
 | `422` | `VALIDATION_ERROR` | Isian kurang atau tidak sesuai. `message` hanya menyebut nama field, bukan isinya |
 | `502` | `LLM_INVALID_OUTPUT` | Respons atau structured output model tidak valid |
+| `502` | `GROUNDING_VALIDATION_FAILED` | Sitasi tidak cocok dengan retrieval aktual |
 | `503` | `LLM_UNAVAILABLE` | Ekstraksi AI/provider belum tersedia |
+| `503` | `CORPUS_UNAVAILABLE` | Manifest/dokumen korpus belum tersedia atau tidak valid |
 | `503` | `MODEL_UNAVAILABLE` | Artefak model atau codebook belum tersedia |
 
 ## Endpoint yang sudah tersedia
@@ -248,17 +250,20 @@ Response `200`:
   "intake": { "age": 45, "sex": "male", "story": "Batuk tiga minggu", "initial_diagnosis": "Bronkitis" },
   "findings": [{ "feature_code": "E_201", "label": "Batuk", "value": "yes", "duration": "3 minggu" }],
   "answers": [{ "text": "Apakah Anda merokok?", "answer": "no" }],
-  "analysis": { "differentials": [], "reflection": null, "uncertainty": null, "provenance": { "model_version": "naive-bayes-v1" } }
+  "analysis": { "differentials": [], "reflection": null, "uncertainty": null, "provenance": { "model_version": "naive-bayes-v1" } },
+  "grounded_report_status": "not_configured",
+  "grounded_report": null
 }
 ```
 
 - `intake` berisi semua field dari `PATCH /intake`, dan `analysis` sama dengan response `analysis-runs`. Contoh di atas dipersingkat.
 - Analisis dihitung ulang dari data yang sama, jadi error-nya mengikuti `analysis-runs` (`409`, `422`, dan `503`).
-- Retrieval lokal AI-5c sudah menghasilkan evidence dan provenance, tetapi belum dihubungkan ke endpoint case. Sitasi baru ditambahkan ke response setelah integrasi tersebut dilakukan.
+- AI-5e2 menambahkan `GroundedSecondOpinionBrief` sebagai perluasan response lama. `grounded_report_status=not_configured` dan `grounded_report=null` digunakan bila `DXCLINIC_CORPUS_MANIFEST_PATH` kosong. Setelah korpus dikonfigurasi dan report berhasil divalidasi, status menjadi `ready` dan field memuat kontrak di bawah.
+- Kegagalan korpus menghasilkan `503 CORPUS_UNAVAILABLE`; kegagalan validasi sitasi menghasilkan `502 GROUNDING_VALIDATION_FAILED`; kegagalan Qwen mengikuti `LLM_UNAVAILABLE` atau `LLM_INVALID_OUTPUT`.
 
-#### Kontrak internal grounded report AI-5d
+#### Kontrak grounded report AI-5d–AI-5e2
 
-`backend/app/schemas/report.py` menyediakan `GroundedSecondOpinionReport` sebagai kontrak internal yang nanti dapat digabungkan dengan brief case pada AI-5e. Endpoint yang aktif belum berubah.
+`backend/app/schemas/report.py` menyediakan `GroundedSecondOpinionReport` yang digunakan sebagai `grounded_report` opsional pada brief case. Field `case_id`, `status`, `intake`, `findings`, `answers`, dan `analysis` tetap tersedia.
 
 ```json
 {

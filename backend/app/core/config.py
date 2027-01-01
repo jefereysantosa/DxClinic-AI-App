@@ -27,6 +27,7 @@ class Settings(BaseSettings):
     baseline_model_path: str = "artifacts/models/naive-bayes-v1/model.joblib"
     uncertainty_gate_path: str = "artifacts/models/uncertainty-gate-v1/uncertainty_gate.joblib"
     dual_pass_active_model_path: str = "artifacts/models/dual-pass-active-v1/active_learning.joblib"
+    corpus_manifest_path: str | None = None
 
 
 @lru_cache

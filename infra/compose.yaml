@@ -33,8 +33,10 @@ services:
       DXCLINIC_BASELINE_MODEL_PATH: /app/artifacts/models/naive-bayes-v1/model.joblib
       DXCLINIC_UNCERTAINTY_GATE_PATH: /app/artifacts/models/uncertainty-gate-v1/uncertainty_gate.joblib
       DXCLINIC_DUAL_PASS_ACTIVE_MODEL_PATH: /app/artifacts/models/dual-pass-active-v1/active_learning.joblib
+      DXCLINIC_CORPUS_MANIFEST_PATH: ${DXCLINIC_CORPUS_MANIFEST_PATH:-}
     volumes:
       - ../artifacts:/app/artifacts:ro
+      - ../knowledge_base:/app/knowledge_base:ro
     ports:
       - "${BACKEND_PORT:-8000}:8000"
     depends_on:
