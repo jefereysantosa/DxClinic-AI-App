@@ -261,7 +261,7 @@ Response `200`:
 - AI-5e2 menambahkan `GroundedSecondOpinionBrief` sebagai perluasan response lama. `grounded_report_status=not_configured` dan `grounded_report=null` digunakan bila `DXCLINIC_CORPUS_MANIFEST_PATH` kosong. Setelah korpus dikonfigurasi dan report berhasil divalidasi, status menjadi `ready` dan field memuat kontrak di bawah.
 - Kegagalan korpus menghasilkan `503 CORPUS_UNAVAILABLE`; kegagalan validasi sitasi menghasilkan `502 GROUNDING_VALIDATION_FAILED`; kegagalan Qwen mengikuti `LLM_UNAVAILABLE` atau `LLM_INVALID_OUTPUT`.
 
-#### Kontrak grounded report AI-5d–AI-5e2
+#### Kontrak grounded report AI-5d–AI-5e
 
 `backend/app/schemas/report.py` menyediakan `GroundedSecondOpinionReport` yang digunakan sebagai `grounded_report` opsional pada brief case. Field `case_id`, `status`, `intake`, `findings`, `answers`, dan `analysis` tetap tersedia.
 
@@ -297,7 +297,7 @@ Response `200`:
 - Disclaimer bersifat tetap dan perubahan oleh generator ditolak.
 - `corpus_sha256` menghubungkan laporan dengan manifest korpus yang digunakan.
 - Field asing ditolak. `validate_report_grounding` di `backend/app/services/report_grounding.py` mencocokkan `source_id`, `chunk_id`, dan excerpt dengan hasil retrieval aktual serta memverifikasi versi/checksum korpus. Evidence yang diambil tetapi tidak dikutip diperbolehkan. Validasi ini membuktikan referensi sitasi, bukan kesetiaan makna setiap klaim; evaluasi semantik dilakukan pada AI-5f.
-- AI-5d3 menambahkan `GroundedReportDraft` untuk output Qwen yang hanya berisi `schema_version` dan `sections`. `GroundedReportGenerator` memakai `response_schema=grounded_report`, lalu membentuk provenance dan disclaimer dari data aplikasi. Provider request ID dicatat pada provenance. Draft yang mencoba menambahkan provenance/disclaimer sendiri ditolak. AI-5d4 kemudian memverifikasi jalur ini secara live melalui `backend/scripts/grounded_report_smoke.py` dengan fixture sintetis nonklinis; verifikasi tersebut bukan evaluasi kualitas laporan medis.
+- AI-5d3 menambahkan `GroundedReportDraft` untuk output Qwen yang hanya berisi `schema_version` dan `sections`. `GroundedReportGenerator` memakai `response_schema=grounded_report`, lalu membentuk provenance dan disclaimer dari data aplikasi. Provider request ID dicatat pada provenance. Draft yang mencoba menambahkan provenance/disclaimer sendiri ditolak. AI-5d4 kemudian memverifikasi jalur ini secara live melalui `backend/scripts/grounded_report_smoke.py` dengan fixture sintetis nonklinis; verifikasi tersebut bukan evaluasi kualitas laporan medis. AI-5e3 memverifikasi kontrak OpenAPI dan full HTTP pipeline dengan provider mock, termasuk privacy serta sanitasi error.
 
 ## Kontrak yang direncanakan
 

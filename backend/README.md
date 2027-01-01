@@ -76,6 +76,8 @@ AI-5e2 menambahkan `app/services/case_reports.py` dan `GroundedSecondOpinionBrie
 
 Report diaktifkan dengan `DXCLINIC_CORPUS_MANIFEST_PATH`, misalnya `knowledge_base/manifests/corpus.yaml` pada backend lokal atau `/app/knowledge_base/manifests/corpus.yaml` pada Docker. `infra/compose.yaml` memasang `knowledge_base` secara read-only. `CaseReportService` mendeidentifikasi intake, menjalankan retrieval lokal, lalu memanggil generator. Kegagalan korpus, Qwen, dan grounding dipetakan ke error aman tanpa mengubah hasil learning core.
 
+AI-5e3 menambahkan `backend/tests/test_full_pipeline.py` untuk memverifikasi intake → ekstraksi → koreksi → pertanyaan → analisis → grounded report melalui HTTP dengan provider mock. Regression mencakup OpenAPI, privacy lintas prompt, sanitasi error, dan red-flag exit tanpa provider call. Jalankan fokusnya dengan `python -m pytest backend/tests/test_full_pipeline.py`. Tidak ada live endpoint call pada verifikasi tersebut.
+
 AI-5d3 menambahkan `app/services/report_generator.py` dengan prompt `grounded-report-v1` dan `response_schema=grounded_report`. Qwen hanya menghasilkan `GroundedReportDraft` berisi sections; generator membentuk provenance dari respons provider dan korpus aktual, menambahkan disclaimer tetap, lalu memvalidasi sitasi. Pengujian tahap ini menggunakan mock provider tanpa live call atau klaim evaluasi kualitas.
 
 AI-5d4 menyediakan live smoke berikut dari root repository:

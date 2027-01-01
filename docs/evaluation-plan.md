@@ -177,6 +177,12 @@ Service mendeidentifikasi intake sebelum retrieval/generasi dan baru dipanggil s
 
 Regression tambahan mencakup schema OpenAPI untuk `GroundedSecondOpinionBrief`, ketiadaan field kredensial, sanitasi `LLM_INVALID_OUTPUT`/`LLM_UNAVAILABLE`, dan red-flag exit tanpa memanggil provider ekstraksi/report. Seluruh provider menggunakan mock; tidak ada live call. Full regression mencapai 180 tests yang lulus dan final test tetap terkunci.
 
+## Penutupan AI-5e4
+
+AI-5e1 menghubungkan ekstraksi Qwen yang terdeidentifikasi ke intake. AI-5e2 menghubungkan retrieval dan grounded report ke brief case dengan status konfigurasi eksplisit. AI-5e3 memverifikasi full HTTP pipeline, OpenAPI, privacy, sanitasi error, dan red-flag bypass. AI-5e4 menyelaraskan kontrak, arsitektur, demo, backend guide, dan checklist tim.
+
+Penutupan mencakup 180 Python tests yang lulus. Flutter tests/analyze juga lulus pada verifikasi perluasan response AI-5e2. Live smoke ekstraksi dan report telah berhasil pada AI-5b/AI-5d; endpoint case diuji dengan provider mock. Korpus medis resmi, koneksi active-question selector, persistensi PostgreSQL, dan tampilan khusus grounded report di Flutter tetap menjadi pekerjaan integrasi berikutnya. Evaluasi kualitas RAG dilakukan pada AI-5f dan final test tetap terkunci.
+
 ## Parameter awal yang ditetapkan
 
 Parameter berikut disetujui koordinator pada 2026-12-26 untuk proof-of-concept pada data sintetis. Nilai ini merupakan acceptance criteria yang dapat menghasilkan kegagalan evaluasi, bukan klaim bahwa sistem telah memenuhi keselamatan klinis.

@@ -16,7 +16,7 @@ Setiap anggota harus bisa menjelaskan seluruh sistem, bukan hanya bagiannya.
 
 ## Checklist
 
-Keadaan diperbarui 1 Januari 2027. Centang tugas pada commit yang menyelesaikannya.
+Keadaan diperbarui 2 Januari 2027. Centang tugas pada commit yang menyelesaikannya.
 
 ### Hans
 
@@ -24,7 +24,7 @@ Keadaan diperbarui 1 Januari 2027. Centang tugas pada commit yang menyelesaikann
 - [x] API untuk semua layar tersebut
 - [x] Arahan IGD dari daftar tanda bahaya dan dari pertanyaan lanjutan
 - [ ] Layar Hasil memakai model asli (menunggu file model)
-- [ ] Periksa temuan dan Pertanyaan memakai AI asli (menunggu LLM dan pemilih pertanyaan)
+- [ ] Periksa temuan dan Pertanyaan memakai AI asli (LLM ekstraksi tersedia; pemilih pertanyaan belum terhubung)
 - [ ] Tombol "Lanjutkan yang lalu" (menunggu database)
 
 ### Jeferey
@@ -38,6 +38,7 @@ Keadaan diperbarui 1 Januari 2027. Centang tugas pada commit yang menyelesaikann
 - [ ] Sambungkan pemilih pertanyaan ke backend (algoritma sudah ada)
 - [x] Retrieval lokal, validasi sitasi, dan grounded report generator internal
 - [x] Integrasi grounded report ke endpoint brief case (AI-5e2)
+- [x] Full HTTP pipeline, OpenAPI, privacy, dan error regression tests (AI-5e3)
 - [ ] RAG dan sitasi pedoman pada alur case (menunggu korpus medis resmi yang direview)
 - [ ] Evaluasi akhir pada test set
 

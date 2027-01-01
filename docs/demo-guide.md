@@ -13,7 +13,13 @@ python backend/scripts/grounded_report_smoke.py
 
 Keduanya memakai kasus sintetis. Smoke kedua membuat korpus dokumentasi nonklinis sementara, menjalankan retrieval aktual, lalu memvalidasi report dan sitasi. Versi yang telah diverifikasi adalah `qwen4-35b-a3b`, `qwen-smoke-v2`, dan `grounded-report-v1`. Smoke ini bukan demo klinis dan tidak menggantikan evaluasi AI-5f.
 
-AI-5e2 telah menambahkan grounded report opsional pada endpoint brief. Aktivasi memerlukan `DXCLINIC_CORPUS_MANIFEST_PATH` yang menunjuk ke manifest tervalidasi. Tampilan field baru di layar aplikasi menunggu integrasi mobile berikutnya; output smoke tetap tersedia untuk verifikasi internal.
+AI-5e2 telah menambahkan grounded report opsional pada endpoint brief. Untuk backend lokal, aktifkan dengan:
+
+```env
+DXCLINIC_CORPUS_MANIFEST_PATH=knowledge_base/manifests/corpus.yaml
+```
+
+Pada Docker Compose, gunakan `/app/knowledge_base/manifests/corpus.yaml`. Tanpa konfigurasi tersebut, response berstatus `not_configured`; setelah report lolos validasi, status menjadi `ready`. OpenAPI sudah memuat field baru, sedangkan tampilan khususnya di Flutter menunggu pembaruan UI berikutnya. Output smoke tetap tersedia untuk verifikasi internal.
 
 ## Prasyarat
 

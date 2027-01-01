@@ -51,7 +51,7 @@ GroundedReportContext + LoadedCorpus
   → GroundedSecondOpinionReport internal
 ```
 
-Alur ini telah diverifikasi dengan mock dan live smoke sintetis. Integrasi ke `SecondOpinionBrief` pada endpoint/UI case merupakan ruang lingkup AI-5e.
+Alur ini telah diverifikasi dengan mock dan live smoke sintetis. AI-5e menghubungkannya ke `GroundedSecondOpinionBrief` pada endpoint case. Field `grounded_report` tersedia di OpenAPI, sedangkan tampilan khusus field tersebut di Flutter menunggu pembaruan UI berikutnya.
 
 Red-flag override dapat menghentikan alur pada setiap tahap yang relevan. Perubahan skor atau peringkat antara blinded dan anchored pass merupakan sinyal sensitivitas framing, bukan bukti kesalahan dokter.
 
