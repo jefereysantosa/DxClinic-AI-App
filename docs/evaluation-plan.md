@@ -193,7 +193,7 @@ Harness menolak case yang tidak berpasangan, output/review duplikat, review di l
 
 `rag_runner.py` dan CLI `dxclinic-rag-eval` telah ditambahkan untuk memuat vignettes, outputs, faithfulness reviews, serta failure records dan menulis manifest reprodutif dengan checksum input. Failure taxonomy mencakup extraction error, diagnosis missing, overconfidence, red flag missed, retrieval error, report unfaithful, citation incorrect, dan unsupported finding. Tanpa records, taxonomy ditandai `not_recorded`.
 
-Evaluasi klinis aktual **belum selesai** karena vignette development, korpus medis approved, dan review manusia belum tersedia. Lima test runner memverifikasi nested evidence, reproduksibilitas, CLI, dan taxonomy menggunakan fixture sintetis; hasil tersebut bukan metrik kualitas model. Tidak ada live provider call. Held-out test tetap terkunci.
+Evaluasi klinis aktual **belum selesai** karena vignette development approved, korpus medis approved, dan review manusia belum tersedia. Commit 1 perbaikan telah menambahkan generator `derived_synthetic` dan menghasilkan delapan draft dari DDXPlus train dengan provenance serta checksum tervalidasi. Draft berstatus `pending` di `artifacts/vignettes` dan belum menjadi data evaluasi reviewed. Lima test runner dan enam test generator memverifikasi kontrak menggunakan fixture serta arsip train aktual; hasil tersebut bukan metrik kualitas model. Tidak ada live provider call. Held-out test tetap terkunci.
 
 ## Parameter awal yang ditetapkan
 

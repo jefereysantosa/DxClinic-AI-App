@@ -16,3 +16,13 @@ Direktori ini menyimpan data lokal dan metadata eksperimen. Jangan memasukkan da
 Simpan data mentah sebagai read-only dan turunkan data interim/processed melalui pipeline yang dapat direproduksi. Split manifest harus menyebut versi dataset, unit pemisahan, seed, dan waktu pembuatan. Calibration tidak dipakai untuk seleksi model akhir; test tidak dipakai untuk pelatihan atau penyetelan.
 
 DDXPlus dibatasi pada interpretasi proof-of-concept 49 patologi. Rilis English v2 tersedia dengan lisensi CC BY 4.0; sumber, checksum, dan atribusi tercatat pada `manifests/ddxplus.dataset-card.yaml` serta `manifests/ddxplus.inventory.json`. Gunakan `dxclinic-data download`, `inventory`, dan `prepare` dari root repository untuk mengulang pipeline. MIMIC-CDM memerlukan credentialing dan pemeriksaan lisensi sebelum diunduh. Lihat `../docs/data-and-safety.md` untuk aturan lengkap.
+
+## Draft vignette turunan
+
+`dxclinic-data vignettes` menyusun narasi `derived_synthetic` dari field terstruktur DDXPlus train dengan seed tetap. Perintah default:
+
+```bash
+dxclinic-data vignettes --sample-count 8
+```
+
+Draft ditulis ke `artifacts/vignettes/ddxplus-derived-development-v1.yaml` dan diabaikan Git. Manifest menyimpan case/row sumber, checksum train dan metadata, confirmed findings, serta field yang tidak diinferensikan. Pathology dan diferensial tidak dimasukkan ke narasi. Status awal selalu `pending` dengan `reviewer=null`; draft belum boleh diperlakukan sebagai vignette reviewed. Setelah review manual, data yang disetujui baru dapat dicatat pada `data/vignettes` melalui tahap tersendiri.

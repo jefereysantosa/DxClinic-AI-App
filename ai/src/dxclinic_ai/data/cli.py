@@ -4,6 +4,7 @@ from pathlib import Path
 from dxclinic_ai.data.config import DataConfig, load_yaml
 from dxclinic_ai.data.preprocessing import prepare_dataset
 from dxclinic_ai.data.source import build_inventory, download_dataset, verify_raw_files
+from dxclinic_ai.data.vignettes import generate_ddxplus_vignettes
 from dxclinic_ai.evaluation.protocol import (
     pending_test_requirements,
     validate_development_protocol,
@@ -39,6 +40,18 @@ def build_parser() -> argparse.ArgumentParser:
     prepare.add_argument("--force", action="store_true")
 
     subparsers.add_parser("check-config", help="Validate configs without requiring raw data")
+
+    vignettes = subparsers.add_parser(
+        "vignettes",
+        help="Generate pending-review derived vignettes from DDXPlus train",
+    )
+    vignettes.add_argument("--sample-count", type=int, default=8)
+    vignettes.add_argument("--seed", type=int, default=2026)
+    vignettes.add_argument(
+        "--output",
+        type=Path,
+        default=Path("artifacts/vignettes/ddxplus-derived-development-v1.yaml"),
+    )
     return parser
 
 
@@ -70,6 +83,18 @@ def main(argv: list[str] | None = None) -> int:
         manifest = prepare_dataset(config, args.force)
         print(f"Preprocessing status: {manifest['status']}")
         print(f"Total cases: {manifest['total_case_count']}")
+        return 0
+
+    if args.command == "vignettes":
+        manifest = generate_ddxplus_vignettes(
+            config,
+            output_path=args.output,
+            sample_count=args.sample_count,
+            seed=args.seed,
+        )
+        print(f"Derived vignettes: {len(manifest['vignettes'])}")
+        print("Review status: pending")
+        print(f"Draft manifest: {args.output}")
         return 0
 
     if args.command == "check-config":
