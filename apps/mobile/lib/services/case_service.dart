@@ -20,6 +20,9 @@ class CaseService {
   static const _headers = {'Content-Type': 'application/json'};
   static const _timeout = Duration(seconds: 15);
 
+  /// Backend menunggu LLM sampai 60 detik per percobaan, lalu mengulang.
+  static const _llmTimeout = Duration(minutes: 2);
+
   final http.Client _client;
 
   Future<ClinicCase> createCase() async {
@@ -45,7 +48,7 @@ class CaseService {
           headers: _headers,
           body: jsonEncode(intake.toJson()),
         )
-        .timeout(_timeout);
+        .timeout(_llmTimeout);
     _checkSaved(response);
     final body = jsonDecode(response.body) as Map<String, dynamic>;
     return [
@@ -116,7 +119,7 @@ class CaseService {
         .get(
           Uri.parse('${ApiConfig.baseUrl}/cases/$caseId/second-opinion-brief'),
         )
-        .timeout(_timeout);
+        .timeout(_llmTimeout);
     _checkSaved(response);
     return SecondOpinionBrief.fromJson(
       jsonDecode(response.body) as Map<String, dynamic>,

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:dxclinic_mobile/models/case_intake.dart';
@@ -74,6 +75,32 @@ void main() {
       expect(viewModel.errorMessage, isNot(contains('Periksa koneksi')));
     });
   }
+
+  testWidgets('AI yang menjawab setelah satu menit tetap ditunggu', (
+    tester,
+  ) async {
+    final viewModel = filled((_) async {
+      await Future<void>.delayed(const Duration(seconds: 65));
+      return http.Response('{"findings":[]}', 200);
+    });
+
+    final submitted = viewModel.submit();
+    await tester.pump(const Duration(seconds: 65));
+    expect(await submitted, isEmpty);
+    expect(viewModel.errorMessage, isNull);
+  });
+
+  testWidgets('AI yang tidak pernah menjawab akhirnya berhenti ditunggu', (
+    tester,
+  ) async {
+    final viewModel = filled((_) => Completer<http.Response>().future);
+
+    final submitted = viewModel.submit();
+    await tester.pump(const Duration(minutes: 2));
+    expect(await submitted, isNull);
+    expect(viewModel.errorMessage, isNotNull);
+    expect(viewModel.isLoading, isFalse);
+  });
 
   test('tanda bahaya dan "Tidak ada" tidak bisa dipilih bersamaan', () {
     final viewModel = filled((_) async => http.Response('{"findings":[]}', 200))
