@@ -103,10 +103,9 @@ class _ResultView extends StatelessWidget {
                   ),
                 Padding(
                   padding: const EdgeInsets.all(24),
-                  // shortcut: hapus kalimat data contoh saat model AI tersambung.
                   child: Text(
                     'Lainnya: skor ${result.otherScore}. Skor model, bukan '
-                    'peluang Anda sakit. Skor ini masih data contoh.',
+                    'peluang Anda sakit.',
                     style: Theme.of(context).textTheme.bodyMedium
                         ?.copyWith(color: AppColors.inkSecondary),
                   ),

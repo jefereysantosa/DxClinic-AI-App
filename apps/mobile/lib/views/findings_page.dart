@@ -122,10 +122,9 @@ class _FindingsPageState extends State<FindingsPage> {
           const Divider(height: 1, color: AppColors.tealSoft),
           Padding(
             padding: const EdgeInsets.all(24),
-            // shortcut: ganti dengan "AI mengambil daftar ini dari cerita Anda." saat ekstraksi LLM tersambung.
             child: Text(
-              'Ini masih data contoh, belum dibaca dari cerita Anda. Ubah '
-              'kalau ada yang salah.',
+              'AI mengambil daftar ini dari cerita Anda. Ubah kalau ada yang '
+              'salah.',
               style: textTheme.bodyMedium?.copyWith(
                 color: AppColors.inkSecondary,
               ),
