@@ -28,7 +28,10 @@ void main() {
     String status = 'done',
     String? diagnosis = 'Bronkitis',
     String? medications,
+    Map<String, Object?>? report,
   }) => {
+    'grounded_report_status': report == null ? 'not_configured' : 'ready',
+    'grounded_report': report,
     'status': status,
     'intake': {
       'age': 45,
@@ -72,6 +75,45 @@ void main() {
       'provenance': {'model_version': 'sample'},
     },
   };
+
+  Map<String, Object?> report({
+    String excerpt = 'Batuk lebih dari dua pekan.',
+  }) {
+    Map<String, Object?> cite(int chunk) => {
+      'source_id': 'panduan-batuk',
+      'chunk_id': 'panduan-batuk:chunk-000$chunk',
+      'excerpt': chunk == 1 ? excerpt : 'Catat lama keluhan.',
+    };
+    return {
+      'schema_version': '1.0',
+      'sections': [
+        {
+          'kind': 'evidence_explanation',
+          'content': 'Lama batuk perlu dicatat.',
+          'citations': [cite(1), cite(2)],
+        },
+        {
+          'kind': 'discussion_points',
+          'content': 'Tanyakan pemeriksaan dahak.',
+          'citations': [cite(2)],
+        },
+        {
+          'kind': 'uncertainty',
+          'content': 'Hasil rontgen belum ada.',
+          'citations': <Object>[],
+        },
+      ],
+      'provenance': {
+        'model_version': 'qwen-test',
+        'prompt_version': 'grounded-report-v1',
+        'corpus_version': 'corpus-v1',
+        'corpus_sha256': 'a' * 64,
+        'calibration_version': null,
+        'provider_request_id': null,
+      },
+      'disclaimer': 'Bukan diagnosis final.',
+    };
+  }
 
   Future<void> openSummary(
     WidgetTester tester,
@@ -122,6 +164,39 @@ void main() {
     await tester.tap(find.text('Simpan ringkasan'));
     await tester.pumpAndSettle();
     expect(pdf.saved, isNotNull);
+  });
+
+  testWidgets('laporan AI tampil dengan nomor dan kutipan sumber', (
+    tester,
+  ) async {
+    await openSummary(tester, respond(brief(report: report())));
+
+    for (final text in [
+      'Penjelasan AI',
+      'Penjelasan dari sumber',
+      'Lama batuk perlu dicatat. [1] [2]',
+      'Tanyakan pemeriksaan dahak. [2]',
+      'Hasil rontgen belum ada.',
+      '[1] panduan-batuk',
+      '[2] panduan-batuk',
+    ]) {
+      expect(find.text(text), findsOneWidget, reason: text);
+    }
+    expect(find.textContaining('Bukan diagnosis final.'), findsOneWidget);
+    expect(find.textContaining('qwen-test'), findsOneWidget);
+
+    expect(find.textContaining('dua pekan'), findsNothing);
+    await tester.ensureVisible(find.text('[1] panduan-batuk'));
+    await tester.tap(find.text('[1] panduan-batuk'));
+    await tester.pumpAndSettle();
+    expect(find.text('"Batuk lebih dari dua pekan."'), findsOneWidget);
+  });
+
+  testWidgets('tanpa laporan AI bagiannya tidak muncul', (tester) async {
+    await openSummary(tester, respond(brief()));
+
+    expect(find.text('Penjelasan AI'), findsNothing);
+    expect(find.text('Sumber yang dikutip'), findsNothing);
   });
 
   testWidgets('tanpa diagnosis awal tidak menyebut urutan berubah', (
@@ -177,7 +252,7 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
-    await openSummary(tester, respond(brief()));
+    await openSummary(tester, respond(brief(report: report())));
     expect(find.text('Simpan ringkasan'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -188,6 +263,7 @@ void main() {
     final data = brief(
       diagnosis: 'Kata dokter \u201cbronkitis\u201d\u2026',
       medications: 'Obat batuk dari apotek. ' * 400,
+      report: report(excerpt: 'Batuk lebih dari dua pekan. ' * 170),
     );
     final bytes = await tester.runAsync(
       () => BriefPdfService().build(

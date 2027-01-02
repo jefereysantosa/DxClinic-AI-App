@@ -1,6 +1,7 @@
 import 'package:dxclinic_mobile/models/analysis_result.dart';
 import 'package:dxclinic_mobile/models/case_intake.dart';
 import 'package:dxclinic_mobile/models/finding.dart';
+import 'package:dxclinic_mobile/models/grounded_report.dart';
 import 'package:dxclinic_mobile/models/question.dart';
 
 typedef BriefSection = ({String title, List<String> lines});
@@ -13,6 +14,7 @@ class SecondOpinionBrief {
     required this.answers,
     required this.result,
     required this.modelVersion,
+    this.report,
   });
 
   factory SecondOpinionBrief.fromJson(Map<String, dynamic> json) {
@@ -34,6 +36,10 @@ class SecondOpinionBrief {
       ],
       result: AnalysisResult.fromJson({...analysis, 'status': json['status']}),
       modelVersion: provenance['model_version'] as String,
+      report: switch (json['grounded_report']) {
+        final Map<String, dynamic> report => GroundedReport.fromJson(report),
+        _ => null,
+      },
     );
   }
 
@@ -42,6 +48,9 @@ class SecondOpinionBrief {
   final List<({String question, Answer answer})> answers;
   final AnalysisResult result;
   final String modelVersion;
+
+  /// Kosong bila kumpulan sumber belum dipasang di backend.
+  final GroundedReport? report;
 
   String get patient => '${intake.sex.label}, ${intake.age} tahun';
 
