@@ -11,6 +11,9 @@ import 'package:http/http.dart' as http;
 
 class CaseNotFoundException implements Exception {}
 
+/// Server terhubung, tetapi model atau LLM-nya gagal (502 dan 503).
+class AiUnavailableException implements Exception {}
+
 class CaseService {
   CaseService({http.Client? client}) : _client = client ?? http.Client();
 
@@ -122,6 +125,9 @@ class CaseService {
 
   void _checkSaved(http.Response response, {int expected = 200}) {
     if (response.statusCode == 404) throw CaseNotFoundException();
+    if (response.statusCode == 502 || response.statusCode == 503) {
+      throw AiUnavailableException();
+    }
     if (response.statusCode != expected) {
       throw http.ClientException('HTTP ${response.statusCode}');
     }

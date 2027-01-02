@@ -7,8 +7,13 @@ String requestErrorMessage(
   String fallback = 'Belum tersimpan. Periksa koneksi, lalu coba lagi.',
 }) {
   debugPrint('Permintaan gagal: $error');
-  return error is CaseNotFoundException
-      ? 'Kasus ini sudah tidak ada di server. Kembali ke halaman awal, lalu '
-            'pilih Keluhan baru.'
-      : fallback;
+  return switch (error) {
+    CaseNotFoundException() =>
+      'Kasus ini sudah tidak ada di server. Kembali ke halaman awal, lalu '
+          'pilih Keluhan baru.',
+    AiUnavailableException() =>
+      'Layanan AI di server belum siap. Koneksi Anda tidak bermasalah. '
+          'Tunggu sebentar, lalu coba lagi.',
+    _ => fallback,
+  };
 }

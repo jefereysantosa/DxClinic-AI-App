@@ -65,6 +65,16 @@ void main() {
     expect(viewModel.isLoading, isFalse);
   });
 
+  for (final status in [502, 503]) {
+    test('AI yang gagal ($status) tidak disebut masalah koneksi', () async {
+      final viewModel = filled((_) async => http.Response('{}', status));
+
+      expect(await viewModel.submit(), isNull);
+      expect(viewModel.errorMessage, contains('Layanan AI'));
+      expect(viewModel.errorMessage, isNot(contains('Periksa koneksi')));
+    });
+  }
+
   test('tanda bahaya dan "Tidak ada" tidak bisa dipilih bersamaan', () {
     final viewModel = filled((_) async => http.Response('{"findings":[]}', 200))
       ..setNoRedFlags(false);
