@@ -2,6 +2,7 @@ import argparse
 from pathlib import Path
 
 from dxclinic_ai.data.config import DataConfig, load_yaml
+from dxclinic_ai.data.guidelines import ingest_guidelines
 from dxclinic_ai.data.preprocessing import prepare_dataset
 from dxclinic_ai.data.source import build_inventory, download_dataset, verify_raw_files
 from dxclinic_ai.data.vignettes import generate_ddxplus_vignettes
@@ -52,6 +53,23 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=Path("artifacts/vignettes/ddxplus-derived-development-v1.yaml"),
     )
+
+    guidelines = subparsers.add_parser(
+        "guidelines",
+        help="Download permitted guideline candidates into a pending-review manifest",
+    )
+    guidelines.add_argument(
+        "--registry",
+        type=Path,
+        default=Path("knowledge_base/manifests/guideline-candidates.yaml"),
+    )
+    guidelines.add_argument("--corpus-dir", type=Path, default=Path("knowledge_base/corpus"))
+    guidelines.add_argument(
+        "--output",
+        type=Path,
+        default=Path("artifacts/guidelines/cdc-respiratory-candidate-v1.yaml"),
+    )
+    guidelines.add_argument("--timeout-seconds", type=float, default=30.0)
     return parser
 
 
@@ -95,6 +113,22 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Derived vignettes: {len(manifest['vignettes'])}")
         print("Review status: pending")
         print(f"Draft manifest: {args.output}")
+        return 0
+
+    if args.command == "guidelines":
+
+        def resolve(path: Path) -> Path:
+            return path if path.is_absolute() else config.root / path
+
+        result = ingest_guidelines(
+            registry_path=resolve(args.registry),
+            corpus_dir=resolve(args.corpus_dir),
+            output_path=resolve(args.output),
+            timeout_seconds=args.timeout_seconds,
+        )
+        print(f"Ingested guideline candidates: {len(result['documents'])}")
+        print("Review status: pending")
+        print(f"Draft corpus manifest: {args.output}")
         return 0
 
     if args.command == "check-config":

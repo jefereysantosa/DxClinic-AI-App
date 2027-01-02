@@ -43,3 +43,15 @@ dxclinic-corpus --manifest knowledge_base/manifests/corpus-frozen.yaml --require
 Hash manifest menjadi checksum pada `ArtifactVersion` korpus dan mengikat metadata sumber, checksum dokumen, chunking, serta parameter retrieval. Perubahan setelah pembekuan memerlukan versi korpus baru dan pencatatan post-hoc.
 
 Jangan menyalin dokumen berhak cipta atau korpus berbayar ke repository tanpa izin. Retrieval saat ini tersedia sebagai modul lokal dan belum dihubungkan ke alur case atau generasi laporan.
+
+## Ingestion kandidat pedoman
+
+`manifests/guideline-candidates.yaml` mencatat kandidat CDC beserta versi, permission URL, dan status `download_allowed`. Jalankan:
+
+```bash
+dxclinic-data guidelines
+```
+
+Pipeline hanya mengunduh kandidat dengan izin eksplisit, mengekstrak HTML/plain-text tanpa dependency tambahan, menambahkan atribusi/non-endorsement, menghitung checksum, dan menulis teks ke `corpus/`. Draft manifest ditulis ke `artifacts/guidelines/cdc-respiratory-candidate-v1.yaml` dengan `status=draft`, semua sumber `pending`, dan `reviewer=null`. Loader evaluasi menolak manifest tersebut sampai review Commit 4 selesai. PDF ditolak secara eksplisit sampai jalur ekstraksi PDF disetujui.
+
+Dua kandidat CDC saat ini telah berhasil diingest dengan checksum terverifikasi. Keberhasilan ingestion bukan approval klinis atau izin akhir tim. Kebijakan penggunaan CDC mengikuti `permission_url` pada registry; materi pihak ketiga tidak diasumsikan berada dalam public domain.

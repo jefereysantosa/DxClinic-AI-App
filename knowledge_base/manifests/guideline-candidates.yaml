@@ -1,0 +1,28 @@
+corpus_version: cdc-respiratory-candidate-v1
+candidates:
+  - source_id: cdc-acute-bronchitis-basics
+    title: Chest Cold (Acute Bronchitis) Basics
+    publisher: Centers for Disease Control and Prevention (CDC)
+    url: https://www.cdc.gov/acute-bronchitis/about/index.html
+    version: 2025-07-02-reviewed-2026-12-16
+    permission_url: https://www.cdc.gov/other/agencymaterials.html
+    license_or_permission: CDC public domain; attribution/non-endorsement required; third-party material excluded
+    download_allowed: true
+    published_at: "2024-05-15"
+    accessed_at: "2027-01-02"
+    language: en
+    review_status: pending
+    reviewer: null
+  - source_id: cdc-adult-outpatient-clinical-care
+    title: Outpatient Clinical Care for Adults
+    publisher: Centers for Disease Control and Prevention (CDC)
+    url: https://www.cdc.gov/antibiotic-use/hcp/clinical-care/adult-outpatient.html
+    version: accessed-2027-01-02
+    permission_url: https://www.cdc.gov/other/agencymaterials.html
+    license_or_permission: CDC public domain; attribution/non-endorsement required; third-party material excluded
+    download_allowed: true
+    published_at: null
+    accessed_at: "2027-01-02"
+    language: en
+    review_status: pending
+    reviewer: null

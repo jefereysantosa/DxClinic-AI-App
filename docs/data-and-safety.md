@@ -61,7 +61,7 @@ Sistem tidak memberikan resep, dosis, instruksi menghentikan pengobatan, atau ke
 
 ## Korpus pengetahuan
 
-Setiap dokumen RAG harus memiliki sumber resmi, versi/tanggal, lisensi atau izin penggunaan, checksum, dan status review. Loader hanya menerima sumber `approved` yang mencantumkan reviewer dan checksum dokumen yang cocok; path dokumen dibatasi ke direktori korpus lokal. Bekukan manifest korpus beserta konfigurasi chunking/retrieval selama evaluasi dan gunakan versi baru untuk setiap perubahan. Sitasi laporan hanya boleh merujuk excerpt yang benar-benar diambil oleh retrieval. Query tanpa kecocokan menghasilkan evidence kosong dan tidak boleh diisi sitasi arbitrer.
+Setiap dokumen RAG harus memiliki sumber resmi, versi/tanggal, lisensi atau izin penggunaan, checksum, dan status review. Loader hanya menerima sumber `approved` yang mencantumkan reviewer dan checksum dokumen yang cocok; path dokumen dibatasi ke direktori korpus lokal. Bekukan manifest korpus beserta konfigurasi chunking/retrieval selama evaluasi dan gunakan versi baru untuk setiap perubahan. Sitasi laporan hanya boleh merujuk excerpt yang benar-benar diambil oleh retrieval. Query tanpa kecocokan menghasilkan evidence kosong dan tidak boleh diisi sitasi arbitrer. Kandidat hasil ingestion tetap `pending`; izin unduh, atribusi, dan checksum tidak dianggap sebagai approval klinis.
 
 ## Laporan grounded
 
