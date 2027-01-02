@@ -5,6 +5,7 @@ from dxclinic_ai.data.config import DataConfig, load_yaml
 from dxclinic_ai.data.guidelines import ingest_guidelines
 from dxclinic_ai.data.preprocessing import prepare_dataset
 from dxclinic_ai.data.source import build_inventory, download_dataset, verify_raw_files
+from dxclinic_ai.data.vignette_review import apply_vignette_reviews, create_review_pack
 from dxclinic_ai.data.vignettes import generate_ddxplus_vignettes
 from dxclinic_ai.evaluation.protocol import (
     pending_test_requirements,
@@ -70,6 +71,38 @@ def build_parser() -> argparse.ArgumentParser:
         default=Path("artifacts/guidelines/cdc-respiratory-candidate-v1.yaml"),
     )
     guidelines.add_argument("--timeout-seconds", type=float, default=30.0)
+
+    review_pack = subparsers.add_parser(
+        "vignette-review-pack",
+        help="Create a per-case human review pack for pending derived vignettes",
+    )
+    review_pack.add_argument(
+        "--draft",
+        type=Path,
+        default=Path("artifacts/vignettes/ddxplus-derived-development-v1.yaml"),
+    )
+    review_pack.add_argument(
+        "--output",
+        type=Path,
+        default=Path("artifacts/vignettes/ddxplus-derived-development-v1.review.yaml"),
+    )
+
+    apply_review = subparsers.add_parser(
+        "apply-vignette-review",
+        help="Write approved vignettes after all human decisions are complete",
+    )
+    apply_review.add_argument(
+        "--draft",
+        type=Path,
+        default=Path("artifacts/vignettes/ddxplus-derived-development-v1.yaml"),
+    )
+    apply_review.add_argument("--reviews", type=Path, required=True)
+    apply_review.add_argument(
+        "--output",
+        type=Path,
+        default=Path("data/vignettes/ddxplus-derived-development-v1.yaml"),
+    )
+    apply_review.add_argument("--version", default="ddxplus-derived-development-v1")
     return parser
 
 
@@ -129,6 +162,33 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Ingested guideline candidates: {len(result['documents'])}")
         print("Review status: pending")
         print(f"Draft corpus manifest: {args.output}")
+        return 0
+
+    if args.command == "vignette-review-pack":
+        draft = args.draft if args.draft.is_absolute() else config.root / args.draft
+        output = args.output if args.output.is_absolute() else config.root / args.output
+        pack = create_review_pack(draft, output)
+        print(f"Vignettes awaiting review: {len(pack['reviews'])}")
+        print(f"Review pack: {args.output}")
+        return 0
+
+    if args.command == "apply-vignette-review":
+        paths = {
+            name: value if value.is_absolute() else config.root / value
+            for name, value in {
+                "draft": args.draft,
+                "reviews": args.reviews,
+                "output": args.output,
+            }.items()
+        }
+        manifest = apply_vignette_reviews(
+            draft_path=paths["draft"],
+            reviews_path=paths["reviews"],
+            output_path=paths["output"],
+            vignette_version=args.version,
+        )
+        print(f"Approved vignettes: {len(manifest['vignettes'])}")
+        print(f"Reviewed manifest: {args.output}")
         return 0
 
     if args.command == "check-config":

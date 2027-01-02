@@ -26,3 +26,18 @@ dxclinic-data vignettes --sample-count 8
 ```
 
 Draft ditulis ke `artifacts/vignettes/ddxplus-derived-development-v1.yaml` dan diabaikan Git. Manifest menyimpan case/row sumber, checksum train dan metadata, confirmed findings, serta field yang tidak diinferensikan. Pathology dan diferensial tidak dimasukkan ke narasi. Status awal selalu `pending` dengan `reviewer=null`; draft belum boleh diperlakukan sebagai vignette reviewed. Setelah review manual, data yang disetujui baru dapat dicatat pada `data/vignettes` melalui tahap tersendiri.
+
+Buat review pack per case dengan:
+
+```bash
+dxclinic-data vignette-review-pack
+```
+
+Reviewer mengisi `decision` (`approved`/`rejected`), `reviewer`, `reviewed_at`, serta opsional `reviewed_content`, `confirmed_finding_codes`, dan `notes` pada `artifacts/vignettes/ddxplus-derived-development-v1.review.yaml`. Reviewer dapat mengoreksi redaksi atau mengurangi kode, tetapi tidak dapat menambah kode di luar kasus sumber. Setelah seluruh keputusan terisi:
+
+```bash
+dxclinic-data apply-vignette-review \
+  --reviews artifacts/vignettes/ddxplus-derived-development-v1.review.yaml
+```
+
+Apply-tool memvalidasi checksum draft, keputusan lengkap, reviewer, dan kode sumber. Hanya case approved yang ditulis ke `data/vignettes/ddxplus-derived-development-v1.yaml`; rejected case dan seluruh lineage tetap dicatat. Review pack aktual telah dibuat dan kedelapan keputusan masih pending, sehingga belum ada vignette reviewed.
